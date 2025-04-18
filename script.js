@@ -67,6 +67,16 @@ document.addEventListener('DOMContentLoaded', function() {
     const scysModal = document.getElementById('scysModal');
     const closeModal = document.getElementById('closeModal');
     
+    // 条款模态框功能
+    const privacyLink = document.getElementById('privacyLink');
+    const privacyModal = document.getElementById('privacyModal');
+    const closePrivacyModal = document.getElementById('closePrivacyModal');
+    
+    // 获取使用条款相关元素
+    const termsLink = document.getElementById('termsLink');
+    const termsModal = document.getElementById('termsModal');
+    const closeTermsModal = document.getElementById('closeTermsModal');
+    
     // 处理粘贴的多行唛头
     processBulkBtn.addEventListener('click', function() {
         const pastedText = bulkPasteArea.value.trim();
@@ -688,6 +698,66 @@ document.addEventListener('DOMContentLoaded', function() {
 
     // 初始化预览
     updatePreview();
+
+    // 打开隐私条款模态框
+    privacyLink.addEventListener('click', function(e) {
+        e.preventDefault();
+        privacyModal.classList.add('show');
+        document.body.style.overflow = 'hidden'; // 防止背景滚动
+    });
+    
+    // 关闭隐私条款模态框
+    closePrivacyModal.addEventListener('click', function() {
+        privacyModal.classList.remove('show');
+        document.body.style.overflow = '';
+    });
+    
+    // 点击隐私条款模态框外部关闭
+    privacyModal.addEventListener('click', function(e) {
+        if (e.target === privacyModal) {
+            privacyModal.classList.remove('show');
+            document.body.style.overflow = '';
+        }
+    });
+    
+    // 打开使用条款模态框
+    termsLink.addEventListener('click', function(e) {
+        e.preventDefault();
+        termsModal.classList.add('show');
+        document.body.style.overflow = 'hidden'; // 防止背景滚动
+    });
+    
+    // 关闭使用条款模态框
+    closeTermsModal.addEventListener('click', function() {
+        termsModal.classList.remove('show');
+        document.body.style.overflow = '';
+    });
+    
+    // 点击使用条款模态框外部关闭
+    termsModal.addEventListener('click', function(e) {
+        if (e.target === termsModal) {
+            termsModal.classList.remove('show');
+            document.body.style.overflow = '';
+        }
+    });
+    
+    // ESC键关闭所有模态框
+    document.addEventListener('keydown', function(e) {
+        if (e.key === 'Escape') {
+            if (privacyModal.classList.contains('show')) {
+                privacyModal.classList.remove('show');
+                document.body.style.overflow = '';
+            }
+            if (termsModal.classList.contains('show')) {
+                termsModal.classList.remove('show');
+                document.body.style.overflow = '';
+            }
+            if (scysModal.classList.contains('show')) {
+                scysModal.classList.remove('show');
+                document.body.style.overflow = '';
+            }
+        }
+    });
 });
 
 // 计算器功能
