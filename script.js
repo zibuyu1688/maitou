@@ -31,7 +31,7 @@ document.addEventListener('DOMContentLoaded', function() {
     const scysLink = document.getElementById('scysLink');
     const scysModal = document.getElementById('scysModal');
     const closeModal = document.getElementById('closeModal');
-
+    
     // 更新纸张尺寸配置
     const paperSizes = {
         // 快递面单尺寸

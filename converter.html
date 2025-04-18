@@ -22,7 +22,10 @@
             <span>Mark Print 唛头侠</span>
         </a>
         <div class="navbar-links">
-            <a href="converter.html" class="navbar-link active">
+            <a href="index.html" class="navbar-link home-btn">
+                <i class="fas fa-home"></i> 首页
+            </a>
+            <a href="converter.html" class="converter-btn active">
                 <i class="fas fa-exchange-alt"></i> 度量衡转换
             </a>
             <a class="scys-btn" id="scysLink">
@@ -334,23 +337,27 @@
                             </div>
                             <div class="card-body">
                                 <div class="voice-control">
-                                    <div class="voice-toggle">
-                                        <label class="toggle-switch">
-                                            <input type="checkbox" id="voiceToggle" checked>
-                                            <span class="toggle-slider"></span>
-                                        </label>
-                                        <label for="voiceToggle">语音播报</label>
+                                    <div class="voice-control-row">
+                                        <div class="voice-toggle">
+                                            <label class="toggle-switch">
+                                                <input type="checkbox" id="voiceToggle" checked>
+                                                <span class="toggle-slider"></span>
+                                            </label>
+                                            <label for="voiceToggle">语音播报</label>
+                                        </div>
                                     </div>
-                                    <div class="voice-volume">
-                                        <label for="voiceVolume">音量：</label>
-                                        <input type="range" id="voiceVolume" min="0" max="1" step="0.1" value="0.8" class="voice-volume-slider">
-                                    </div>
-                                    <div class="voice-language">
-                                        <label for="voiceLanguage">语言：</label>
-                                        <select id="voiceLanguage">
-                                            <option value="zh-CN" selected>中文</option>
-                                            <option value="en-US">英文</option>
-                                        </select>
+                                    <div class="voice-control-row">
+                                        <div class="voice-volume">
+                                            <label for="voiceVolume">音量</label>
+                                            <input type="range" id="voiceVolume" min="0" max="1" step="0.1" value="0.8" class="voice-volume-slider">
+                                        </div>
+                                        <div class="voice-language">
+                                            <label for="voiceLanguage">语言</label>
+                                            <select id="voiceLanguage">
+                                                <option value="zh-CN" selected>中文</option>
+                                                <option value="en-US">英文</option>
+                                            </select>
+                                        </div>
                                     </div>
                                 </div>
                                 <div class="input-group">
