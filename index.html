@@ -165,19 +165,52 @@
         }
 
         .card-header {
-            padding: 1rem 1.25rem;
-            background-color: var(--bg-color);
+            padding: 1.25rem;
+            background: linear-gradient(to right, rgba(59, 130, 246, 0.1), rgba(59, 130, 246, 0.03));
             border-bottom: 1px solid var(--border-color);
             display: flex;
             align-items: center;
-            gap: 0.5rem;
+            gap: 0.75rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card-header::before {
+            content: "";
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 4px;
+            background: linear-gradient(to bottom, var(--primary-color), var(--primary-light));
+            border-radius: 0 2px 2px 0;
+        }
+
+        .card-header i {
+            font-size: 1.25rem;
+            color: var(--primary-color);
+            width: 2rem;
+            height: 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: rgba(59, 130, 246, 0.1);
+            border-radius: 50%;
         }
 
         .card-title {
-            font-size: 1rem;
+            font-size: 1.125rem;
             font-weight: 600;
             color: var(--text-color);
             margin: 0;
+            letter-spacing: -0.01em;
+        }
+
+        .section-subtitle {
+            font-size: 0.875rem;
+            color: var(--text-light);
+            margin-top: 0.25rem;
+            display: block;
         }
 
         .card-body {
@@ -416,11 +449,17 @@
             }
 
             .card-header {
-                padding: 0.75rem 1rem;
+                padding: 1rem;
             }
 
-            .card-body {
-                padding: 1rem;
+            .card-header i {
+                width: 1.75rem;
+                height: 1.75rem;
+                font-size: 1rem;
+            }
+            
+            .card-title {
+                font-size: 1rem;
             }
 
             .grid-settings {
@@ -499,8 +538,11 @@
             }
 
             .card-header {
-                background-color: rgba(15, 23, 42, 0.5);
-                border-color: var(--border-color);
+                background: linear-gradient(to right, rgba(59, 130, 246, 0.15), rgba(30, 41, 59, 0.5));
+            }
+
+            .card-header i {
+                background-color: rgba(59, 130, 246, 0.15);
             }
 
             textarea, select, input[type="number"] {
@@ -765,6 +807,71 @@
         .number-dropdown-item:hover {
             background-color: var(--bg-color);
         }
+
+        /* 组标题样式 */
+        .settings-group {
+            margin-bottom: 2rem;
+        }
+
+        .settings-group-title {
+            font-size: 0.875rem;
+            font-weight: 600;
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 1px dashed rgba(59, 130, 246, 0.2);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .settings-group-title i {
+            font-size: 0.875rem;
+            opacity: 0.8;
+        }
+
+        /* 添加自定义尺寸输入框样式 */
+        .custom-size-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .custom-size-input {
+            display: flex;
+            flex-direction: column;
+            gap: 0.25rem;
+        }
+
+        .custom-size-input label {
+            font-size: 0.75rem;
+            color: var(--text-light);
+            margin-bottom: 0;
+        }
+
+        .custom-size-input input {
+            width: 100%;
+            padding: 0.5rem;
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius);
+            font-size: 0.875rem;
+            background-color: var(--bg-light);
+            color: var(--text-color);
+        }
+
+        .custom-size-input input:focus {
+            border-color: var(--primary-light);
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15);
+            outline: none;
+        }
+
+        @media screen and (max-width: 768px) {
+            .custom-size-grid {
+                grid-template-columns: 1fr;
+                gap: 0.5rem;
+            }
+        }
     </style>
 </head>
 <body>
@@ -803,120 +910,156 @@
                 <div class="left-panel">
                     <div class="card">
                         <div class="card-header">
-                            <i class="fas fa-cog text-primary"></i>
-                            <h2 class="card-title">参数设置</h2>
+                            <i class="fas fa-sliders-h"></i>
+                            <div>
+                                <h2 class="card-title">参数设置</h2>
+                                <span class="section-subtitle">自定义您的唛头打印参数</span>
+                            </div>
                         </div>
                         <div class="card-body">
-                            <div class="input-group">
-                                <label for="content">Mark Content | 唛头内容：</label>
-                                <textarea id="content" placeholder="Please enter mark content | 请输入唛头内容"></textarea>
-                            </div>
-                            <div class="input-group">
-                                <label for="paperSize">Paper Size | 纸张尺寸：</label>
-                                <select id="paperSize">
-                                    <optgroup label="快递面单尺寸">
-                                        <option value="express">快递面单 (7cm x 16cm)</option>
-                                        <option value="express10x15">快递面单 (10cm x 15cm)</option>
-                                        <option value="express15x15">快递面单 (15cm x 15cm)</option>
-                                    </optgroup>
-                                    <optgroup label="标准纸张尺寸">
-                                        <option value="a4">A4 (21cm x 29.7cm)</option>
-                                        <option value="a5">A5 (14.8cm x 21cm)</option>
-                                        <option value="a6">A6 (10.5cm x 14.8cm)</option>
-                                        <option value="b5">B5 (17.6cm x 25cm)</option>
-                                    </optgroup>
-                                    <optgroup label="常用卡片尺寸">
-                                        <option value="businessCard">名片 (9cm x 5cm)</option>
-                                        <option value="postcard">明信片 (14.8cm x 10cm)</option>
-                                    </optgroup>
-                                </select>
-                                <div class="orientation-toggle">
-                                    <div class="orientation-option">
-                                        <input type="radio" id="portrait" name="orientation" value="portrait" checked>
-                                        <label for="portrait">竖版</label>
-                                    </div>
-                                    <div class="orientation-option">
-                                        <input type="radio" id="landscape" name="orientation" value="landscape">
-                                        <label for="landscape">横版</label>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="grid-settings">
+                            <div class="settings-group">
+                                <h3 class="settings-group-title">
+                                    <i class="fas fa-file-alt"></i> 内容与纸张
+                                </h3>
                                 <div class="input-group">
-                                    <label for="rows">Rows | 每页行数：</label>
-                                    <div class="number-input-wrapper">
-                                        <input type="number" id="rows" min="1" max="10" value="1" class="number-input">
-                                        <button type="button" class="number-dropdown-btn" id="rowsDropdownBtn">
-                                            <i class="fas fa-chevron-down"></i>
-                                        </button>
-                                        <div class="number-dropdown" id="rowsDropdown">
-                                            <div class="number-dropdown-item" data-value="1">1</div>
-                                            <div class="number-dropdown-item" data-value="2">2</div>
-                                            <div class="number-dropdown-item" data-value="3">3</div>
-                                            <div class="number-dropdown-item" data-value="4">4</div>
-                                            <div class="number-dropdown-item" data-value="5">5</div>
-                                            <div class="number-dropdown-item" data-value="6">6</div>
-                                            <div class="number-dropdown-item" data-value="7">7</div>
-                                            <div class="number-dropdown-item" data-value="8">8</div>
-                                            <div class="number-dropdown-item" data-value="9">9</div>
-                                            <div class="number-dropdown-item" data-value="10">10</div>
+                                    <label for="content">Mark Content | 唛头内容：</label>
+                                    <textarea id="content" placeholder="Please enter mark content | 请输入唛头内容"></textarea>
+                                </div>
+                                <div class="input-group">
+                                    <label for="paperSize">Paper Size | 纸张尺寸：</label>
+                                    <select id="paperSize">
+                                        <optgroup label="快递面单尺寸">
+                                            <option value="express">快递面单 (7cm x 16cm)</option>
+                                            <option value="express10x15">快递面单 (10cm x 15cm)</option>
+                                            <option value="express15x15">快递面单 (15cm x 15cm)</option>
+                                        </optgroup>
+                                        <optgroup label="标准纸张尺寸">
+                                            <option value="a4">A4 (21cm x 29.7cm)</option>
+                                            <option value="a5">A5 (14.8cm x 21cm)</option>
+                                            <option value="a6">A6 (10.5cm x 14.8cm)</option>
+                                            <option value="b5">B5 (17.6cm x 25cm)</option>
+                                        </optgroup>
+                                        <optgroup label="常用卡片尺寸">
+                                            <option value="businessCard">名片 (9cm x 5cm)</option>
+                                            <option value="postcard">明信片 (14.8cm x 10cm)</option>
+                                        </optgroup>
+                                        <optgroup label="自定义尺寸">
+                                            <option value="custom">自定义尺寸</option>
+                                        </optgroup>
+                                    </select>
+                                    <div id="customSizeInputs" style="display: none; margin-top: 0.75rem;">
+                                        <div class="custom-size-grid">
+                                            <div class="custom-size-input">
+                                                <label for="customWidth">宽度 (cm)：</label>
+                                                <input type="number" id="customWidth" min="1" max="100" step="0.1" value="10" class="number-input">
+                                            </div>
+                                            <div class="custom-size-input">
+                                                <label for="customHeight">高度 (cm)：</label>
+                                                <input type="number" id="customHeight" min="1" max="100" step="0.1" value="10" class="number-input">
+                                            </div>
                                         </div>
                                     </div>
-                                </div>
-                                <div class="input-group">
-                                    <label for="cols">Columns | 每页列数：</label>
-                                    <div class="number-input-wrapper">
-                                        <input type="number" id="cols" min="1" max="10" value="1" class="number-input">
-                                        <button type="button" class="number-dropdown-btn" id="colsDropdownBtn">
-                                            <i class="fas fa-chevron-down"></i>
-                                        </button>
-                                        <div class="number-dropdown" id="colsDropdown">
-                                            <div class="number-dropdown-item" data-value="1">1</div>
-                                            <div class="number-dropdown-item" data-value="2">2</div>
-                                            <div class="number-dropdown-item" data-value="3">3</div>
-                                            <div class="number-dropdown-item" data-value="4">4</div>
-                                            <div class="number-dropdown-item" data-value="5">5</div>
-                                            <div class="number-dropdown-item" data-value="6">6</div>
-                                            <div class="number-dropdown-item" data-value="7">7</div>
-                                            <div class="number-dropdown-item" data-value="8">8</div>
-                                            <div class="number-dropdown-item" data-value="9">9</div>
-                                            <div class="number-dropdown-item" data-value="10">10</div>
+                                    <div class="orientation-toggle">
+                                        <div class="orientation-option">
+                                            <input type="radio" id="portrait" name="orientation" value="portrait" checked>
+                                            <label for="portrait">竖版</label>
+                                        </div>
+                                        <div class="orientation-option">
+                                            <input type="radio" id="landscape" name="orientation" value="landscape">
+                                            <label for="landscape">横版</label>
                                         </div>
                                     </div>
                                 </div>
                             </div>
-                            <div class="input-group">
-                                <label for="copies">Copies | 打印份数：</label>
-                                <div class="number-input-wrapper">
-                                    <input type="number" id="copies" min="1" max="100" value="1" class="number-input">
-                                    <button type="button" class="number-dropdown-btn" id="copiesDropdownBtn">
-                                        <i class="fas fa-chevron-down"></i>
-                                    </button>
-                                    <div class="number-dropdown" id="copiesDropdown">
-                                        <div class="number-dropdown-item" data-value="1">1</div>
-                                        <div class="number-dropdown-item" data-value="5">5</div>
-                                        <div class="number-dropdown-item" data-value="10">10</div>
-                                        <div class="number-dropdown-item" data-value="15">15</div>
-                                        <div class="number-dropdown-item" data-value="20">20</div>
-                                        <div class="number-dropdown-item" data-value="25">25</div>
-                                        <div class="number-dropdown-item" data-value="30">30</div>
-                                        <div class="number-dropdown-item" data-value="35">35</div>
-                                        <div class="number-dropdown-item" data-value="50">50</div>
-                                        <div class="number-dropdown-item" data-value="60">60</div>
-                                        <div class="number-dropdown-item" data-value="70">70</div>
-                                        <div class="number-dropdown-item" data-value="80">80</div>
-                                        <div class="number-dropdown-item" data-value="90">90</div>
-                                        <div class="number-dropdown-item" data-value="100">100</div>
+
+                            <div class="settings-group">
+                                <h3 class="settings-group-title">
+                                    <i class="fas fa-th"></i> 布局设置
+                                </h3>
+                                <div class="grid-settings">
+                                    <div class="input-group">
+                                        <label for="rows">Rows | 每页行数：</label>
+                                        <div class="number-input-wrapper">
+                                            <input type="number" id="rows" min="1" max="10" value="1" class="number-input">
+                                            <button type="button" class="number-dropdown-btn" id="rowsDropdownBtn">
+                                                <i class="fas fa-chevron-down"></i>
+                                            </button>
+                                            <div class="number-dropdown" id="rowsDropdown">
+                                                <div class="number-dropdown-item" data-value="1">1</div>
+                                                <div class="number-dropdown-item" data-value="2">2</div>
+                                                <div class="number-dropdown-item" data-value="3">3</div>
+                                                <div class="number-dropdown-item" data-value="4">4</div>
+                                                <div class="number-dropdown-item" data-value="5">5</div>
+                                                <div class="number-dropdown-item" data-value="6">6</div>
+                                                <div class="number-dropdown-item" data-value="7">7</div>
+                                                <div class="number-dropdown-item" data-value="8">8</div>
+                                                <div class="number-dropdown-item" data-value="9">9</div>
+                                                <div class="number-dropdown-item" data-value="10">10</div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="input-group">
+                                        <label for="cols">Columns | 每页列数：</label>
+                                        <div class="number-input-wrapper">
+                                            <input type="number" id="cols" min="1" max="10" value="1" class="number-input">
+                                            <button type="button" class="number-dropdown-btn" id="colsDropdownBtn">
+                                                <i class="fas fa-chevron-down"></i>
+                                            </button>
+                                            <div class="number-dropdown" id="colsDropdown">
+                                                <div class="number-dropdown-item" data-value="1">1</div>
+                                                <div class="number-dropdown-item" data-value="2">2</div>
+                                                <div class="number-dropdown-item" data-value="3">3</div>
+                                                <div class="number-dropdown-item" data-value="4">4</div>
+                                                <div class="number-dropdown-item" data-value="5">5</div>
+                                                <div class="number-dropdown-item" data-value="6">6</div>
+                                                <div class="number-dropdown-item" data-value="7">7</div>
+                                                <div class="number-dropdown-item" data-value="8">8</div>
+                                                <div class="number-dropdown-item" data-value="9">9</div>
+                                                <div class="number-dropdown-item" data-value="10">10</div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="input-group">
+                                    <label for="copies">Copies | 打印份数：</label>
+                                    <div class="number-input-wrapper">
+                                        <input type="number" id="copies" min="1" max="100" value="1" class="number-input">
+                                        <button type="button" class="number-dropdown-btn" id="copiesDropdownBtn">
+                                            <i class="fas fa-chevron-down"></i>
+                                        </button>
+                                        <div class="number-dropdown" id="copiesDropdown">
+                                            <div class="number-dropdown-item" data-value="1">1</div>
+                                            <div class="number-dropdown-item" data-value="5">5</div>
+                                            <div class="number-dropdown-item" data-value="10">10</div>
+                                            <div class="number-dropdown-item" data-value="15">15</div>
+                                            <div class="number-dropdown-item" data-value="20">20</div>
+                                            <div class="number-dropdown-item" data-value="25">25</div>
+                                            <div class="number-dropdown-item" data-value="30">30</div>
+                                            <div class="number-dropdown-item" data-value="35">35</div>
+                                            <div class="number-dropdown-item" data-value="50">50</div>
+                                            <div class="number-dropdown-item" data-value="60">60</div>
+                                            <div class="number-dropdown-item" data-value="70">70</div>
+                                            <div class="number-dropdown-item" data-value="80">80</div>
+                                            <div class="number-dropdown-item" data-value="90">90</div>
+                                            <div class="number-dropdown-item" data-value="100">100</div>
+                                        </div>
                                     </div>
                                 </div>
                             </div>
-                            <div class="input-group">
-                                <label for="fontSize">Font Size | 字体大小：</label>
-                                <div class="font-size-control">
-                                    <input type="range" id="fontSize" min="12" max="72" value="24">
-                                    <span id="fontSizeValue">24px</span>
+
+                            <div class="settings-group">
+                                <h3 class="settings-group-title">
+                                    <i class="fas fa-font"></i> 字体设置
+                                </h3>
+                                <div class="input-group">
+                                    <label for="fontSize">Font Size | 字体大小：</label>
+                                    <div class="font-size-control">
+                                        <input type="range" id="fontSize" min="12" max="72" value="24">
+                                        <span id="fontSizeValue">24px</span>
+                                    </div>
                                 </div>
                             </div>
+
                             <button id="printBtn" class="btn btn-primary btn-lg btn-block">
                                 <i class="fas fa-print"></i> Print | 打印
                             </button>
@@ -927,7 +1070,10 @@
                     <div class="card">
                         <div class="card-header">
                             <i class="fas fa-eye"></i>
-                            <h2 class="card-title">预览效果</h2>
+                            <div>
+                                <h2 class="card-title">预览效果</h2>
+                                <span class="section-subtitle">实时查看打印效果</span>
+                            </div>
                         </div>
                         <div class="card-body">
                             <div class="preview-box">
@@ -1055,16 +1201,47 @@
                 postcard: { width: '14.8cm', height: '10cm' }
             };
 
+            const customSizeInputs = document.getElementById('customSizeInputs');
+            const customWidth = document.getElementById('customWidth');
+            const customHeight = document.getElementById('customHeight');
+
+            // 监听纸张尺寸选择变化
+            paperSizeSelect.addEventListener('change', function() {
+                if (this.value === 'custom') {
+                    customSizeInputs.style.display = 'block';
+                } else {
+                    customSizeInputs.style.display = 'none';
+                }
+                updatePreview();
+            });
+
+            // 监听自定义尺寸输入变化
+            [customWidth, customHeight].forEach(input => {
+                input.addEventListener('input', updatePreview);
+                input.addEventListener('change', updatePreview);
+            });
+
+            // 更新纸张尺寸配置
+            function getPaperSize() {
+                const paperSizeKey = paperSizeSelect.value;
+                if (paperSizeKey === 'custom') {
+                    return {
+                        width: customWidth.value + 'cm',
+                        height: customHeight.value + 'cm'
+                    };
+                }
+                return paperSizes[paperSizeKey];
+            }
+
             function updatePreview() {
                 const rows = parseInt(rowsInput.value) || 1;
                 const cols = parseInt(colsInput.value) || 1;
                 const content = contentInput.value;
                 const fontSize = fontSizeInput.value + 'px';
-                const paperSizeKey = paperSizeSelect.value;
                 
                 // 获取纸张尺寸并根据方向调整
                 const isLandscape = landscapeRadio.checked;
-                const size = paperSizes[paperSizeKey];
+                const size = getPaperSize();
                 
                 // 更新预览纸张尺寸（根据方向调整宽高）
                 if (isLandscape) {
@@ -1108,7 +1285,7 @@
                 const copies = parseInt(copiesInput.value);
                 const paperSizeKey = paperSizeSelect.value;
                 const isLandscape = landscapeRadio.checked;
-                const size = paperSizes[paperSizeKey];
+                const size = getPaperSize();
                 
                 const printWindow = window.open('', '_blank');
                 const content = contentInput.value;
