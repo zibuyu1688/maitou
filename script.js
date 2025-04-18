@@ -558,73 +558,7 @@ document.addEventListener('DOMContentLoaded', function() {
         const isLandscape = landscapeRadio.checked;
         const size = getPaperSize();
         
-        // 检测是否为移动设备
-        const isMobile = /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent);
-        
-        // 如果是移动设备，显示选择对话框
-        if (isMobile) {
-            // 创建移动端打印选项对话框
-            const printOptionsModal = document.createElement('div');
-            printOptionsModal.className = 'mobile-print-modal show';
-            printOptionsModal.innerHTML = `
-                <div class="mobile-print-options">
-                    <h3>打印选项</h3>
-                    <p>请选择您希望的操作：</p>
-                    <button class="btn btn-primary" id="viewLabelBtn">
-                        <i class="fas fa-eye"></i> 仅查看标签
-                    </button>
-                    <button class="btn btn-primary" id="printLabelBtn">
-                        <i class="fas fa-print"></i> 打印标签
-                    </button>
-                    <button class="btn" id="cancelPrintBtn">
-                        <i class="fas fa-times"></i> 取消
-                    </button>
-                </div>
-            `;
-            
-            document.body.appendChild(printOptionsModal);
-            
-            // 绑定仅查看标签按钮事件
-            document.getElementById('viewLabelBtn').addEventListener('click', function() {
-                document.body.removeChild(printOptionsModal);
-                openLabelViewWindow(rows, cols, copies, isLandscape, size);
-            });
-            
-            // 绑定打印标签按钮事件
-            document.getElementById('printLabelBtn').addEventListener('click', function() {
-                document.body.removeChild(printOptionsModal);
-                openPrintWindow(rows, cols, copies, isLandscape, size);
-            });
-            
-            // 绑定取消按钮事件
-            document.getElementById('cancelPrintBtn').addEventListener('click', function() {
-                document.body.removeChild(printOptionsModal);
-            });
-            
-            // 点击模态框外部关闭
-            printOptionsModal.addEventListener('click', function(e) {
-                if (e.target === printOptionsModal) {
-                    document.body.removeChild(printOptionsModal);
-                }
-            });
-        } else {
-            // 桌面设备直接打开打印窗口
-            openPrintWindow(rows, cols, copies, isLandscape, size);
-        }
-    });
-
-    // 打开查看标签窗口（不调用打印）
-    function openLabelViewWindow(rows, cols, copies, isLandscape, size) {
-        const viewWindow = window.open('', '_blank');
-        const fontSize = fontSizeInput.value;
-        
-        let html = generateLabelHtml(rows, cols, copies, isLandscape, size, fontSize, false);
-        viewWindow.document.write(html);
-        viewWindow.document.close();
-    }
-    
-    // 打开打印窗口并调用打印
-    function openPrintWindow(rows, cols, copies, isLandscape, size) {
+        // 直接打开打印窗口，无论是移动设备还是桌面设备
         const printWindow = window.open('', '_blank');
         const fontSize = fontSizeInput.value;
         
@@ -632,35 +566,62 @@ document.addEventListener('DOMContentLoaded', function() {
         printWindow.document.write(html);
         printWindow.document.close();
         
+        // 尝试强制触发打印对话框
         setTimeout(() => {
-            printWindow.print();
-            // 延迟关闭窗口，以确保打印对话框显示后再关闭窗口
-            setTimeout(() => {
-                printWindow.close();
-            }, 500);
-        }, 250);
-    }
-    
+            try {
+                printWindow.focus(); // 确保窗口获得焦点
+                printWindow.print();
+            } catch (e) {
+                console.error('打印对话框调用失败:', e);
+                alert('请手动点击浏览器的打印按钮进行打印');
+            }
+        }, 500);
+    });
+
     // 生成标签HTML
     function generateLabelHtml(rows, cols, copies, isLandscape, size, fontSize, forPrinting) {
         let html = `
             <html>
             <head>
                 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-                <title>标签预览</title>
+                <title>标签打印</title>
                 <style>
                     @page {
                         size: ${isLandscape ? size.height : size.width} ${isLandscape ? size.width : size.height};
                         margin: 0;
                     }
+                    @media print {
+                        body {
+                            margin: 0;
+                            padding: 0;
+                        }
+                        .print-action {
+                            display: none;
+                        }
+                    }
                     body {
                         margin: 0;
                         padding: 0;
-                        background-color: ${forPrinting ? 'white' : '#f8fafc'};
+                        background-color: white;
+                        font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Microsoft YaHei', sans-serif;
                     }
                     .container {
-                        padding: ${forPrinting ? '0' : '20px'};
+                        padding: 0;
                         max-width: 100%;
+                    }
+                    .print-action {
+                        position: fixed;
+                        top: 10px;
+                        right: 10px;
+                        z-index: 9999;
+                        background-color: #2563eb;
+                        color: white;
+                        border: none;
+                        border-radius: 5px;
+                        padding: 10px 15px;
+                        cursor: pointer;
+                        font-weight: bold;
+                        box-shadow: 0 2px 5px rgba(0,0,0,0.2);
                     }
                     .page {
                         width: ${isLandscape ? size.height : size.width};
@@ -669,9 +630,7 @@ document.addEventListener('DOMContentLoaded', function() {
                         grid-template-columns: repeat(${cols}, 1fr);
                         grid-template-rows: repeat(${rows}, 1fr);
                         page-break-after: always;
-                        margin: ${forPrinting ? '0' : '0 auto 20px'};
-                        background-color: white;
-                        box-shadow: ${forPrinting ? 'none' : '0 4px 6px rgba(0,0,0,0.1)'};
+                        margin: 0;
                     }
                     .cell {
                         display: flex;
@@ -680,7 +639,7 @@ document.addEventListener('DOMContentLoaded', function() {
                         text-align: center;
                         font-size: ${fontSize}px;
                         padding: 5px;
-                        border: ${forPrinting ? 'none' : '1px dashed #ddd'};
+                        border: 1px dashed #ddd;
                     }
                     .table-content {
                         width: 100%;
@@ -708,21 +667,16 @@ document.addEventListener('DOMContentLoaded', function() {
                     .image-text-cell {
                         flex-direction: column;
                     }
-                    .back-button {
-                        display: ${forPrinting ? 'none' : 'block'};
-                        margin: 20px auto;
-                        padding: 10px 20px;
-                        background-color: #2563eb;
-                        color: white;
-                        border: none;
-                        border-radius: 5px;
-                        cursor: pointer;
-                        font-size: 16px;
-                    }
                 </style>
+                <script>
+                    function printContent() {
+                        window.print();
+                    }
+                </script>
             </head>
             <body>
-            <div class="container">`;
+            <div class="container">
+            <button class="print-action" onclick="printContent()">点击打印</button>`;
 
         for (let copy = 0; copy < copies; copy++) {
             html += '<div class="page">';
@@ -792,10 +746,6 @@ document.addEventListener('DOMContentLoaded', function() {
             }
             
             html += '</div>';
-        }
-
-        if (!forPrinting) {
-            html += '<button class="back-button" onclick="window.close()">返回编辑页面</button>';
         }
 
         html += '</div></body></html>';
