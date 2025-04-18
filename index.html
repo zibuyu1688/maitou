@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Print Mark Generator | Mark Print Tool | Shipping Label Maker</title>
+    <meta name="description" content="Free online print mark generator and shipping label maker. Create and print marks, labels for packages, shipping marks. Easy to use mark printing tool.">
+    <meta name="keywords" content="print mark, mark print, shipping label, label maker, print label, package mark, mark generator">
+    <meta name="robots" content="index, follow">
+    <meta property="og:title" content="Print Mark Generator | Shipping Label Maker">
+    <meta property="og:description" content="Free online print mark generator and shipping label maker. Create and print marks easily.">
+    <meta property="og:type" content="website">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        :root {
+            --primary-color: #4CAF50;
+            --primary-dark: #45a049;
+            --text-color: #2c3e50;
+            --border-color: #e9ecef;
+            --bg-color: #f8f9fa;
+            --shadow-color: rgba(0,0,0,0.1);
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Microsoft YaHei', sans-serif;
+            padding: 10px;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            min-height: 100vh;
+            color: var(--text-color);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background-color: rgba(255, 255, 255, 0.95);
+            padding: 20px;
+            border-radius: 15px;
+            box-shadow: 0 10px 20px var(--shadow-color);
+        }
+
+        h1 {
+            text-align: center;
+            margin-bottom: 20px;
+            font-size: 24px;
+            font-weight: 600;
+            color: var(--text-color);
+        }
+
+        .main-content {
+            display: flex;
+            gap: 20px;
+        }
+
+        .left-panel {
+            flex: 1;
+            background-color: var(--bg-color);
+            padding: 15px;
+            border-radius: 10px;
+            box-shadow: inset 0 2px 4px var(--shadow-color);
+        }
+
+        .right-panel {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+        }
+
+        .input-group {
+            margin-bottom: 15px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 6px;
+            font-weight: 600;
+            color: var(--text-color);
+        }
+
+        textarea {
+            width: 100%;
+            padding: 10px;
+            border: 2px solid var(--border-color);
+            border-radius: 8px;
+            resize: vertical;
+            font-size: 16px;
+            transition: border-color 0.3s;
+            min-height: 120px;
+        }
+
+        select, input[type="number"] {
+            width: 100%;
+            padding: 10px;
+            border: 2px solid var(--border-color);
+            border-radius: 8px;
+            font-size: 16px;
+            background-color: white;
+            appearance: none;
+            -webkit-appearance: none;
+        }
+
+        .grid-settings {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+
+        input[type="range"] {
+            width: 100%;
+            height: 8px;
+            background: var(--border-color);
+            border-radius: 4px;
+            outline: none;
+            -webkit-appearance: none;
+        }
+
+        input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            width: 20px;
+            height: 20px;
+            background: var(--primary-color);
+            border-radius: 50%;
+            cursor: pointer;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--primary-dark) 100%);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        button:active {
+            transform: translateY(1px);
+        }
+
+        .preview {
+            width: 100%;
+            display: flex;
+            justify-content: center;
+        }
+
+        .label-paper {
+            background-color: white;
+            box-shadow: 0 4px 8px var(--shadow-color);
+            display: grid;
+            border: 2px solid var(--border-color);
+        }
+
+        .label-cell {
+            border: 1px dashed var(--border-color);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 10px;
+            min-width: 50px;
+            min-height: 50px;
+        }
+
+        @media screen and (max-width: 768px) {
+            .container {
+                padding: 10px;
+                margin: 0;
+                border-radius: 0;
+                box-shadow: none;
+            }
+
+            .main-content {
+                flex-direction: column;
+            }
+
+            h1 {
+                font-size: 20px;
+                margin-bottom: 15px;
+            }
+
+            .left-panel, .right-panel {
+                width: 100%;
+            }
+
+            .preview {
+                margin-top: 15px;
+            }
+
+            .label-paper {
+                max-width: 100%;
+                overflow: auto;
+            }
+
+            .grid-settings {
+                grid-template-columns: 1fr;
+            }
+
+            select, input[type="number"], button {
+                height: 44px; /* 更大的点击区域 */
+            }
+
+            label {
+                font-size: 14px;
+            }
+        }
+
+        @media print {
+            @page {
+                margin: 0;
+            }
+            body {
+                margin: 0;
+            }
+            .container {
+                padding: 0;
+                margin: 0;
+                box-shadow: none;
+            }
+            .left-panel, h1 {
+                display: none;
+            }
+            .right-panel {
+                width: 100%;
+            }
+            .label-paper {
+                border: none;
+                box-shadow: none;
+            }
+            .label-cell {
+                border: none;
+            }
+        }
+
+        /* 深色模式支持 */
+        @media (prefers-color-scheme: dark) {
+            body {
+                background: #1a1a1a;
+                color: #ffffff;
+            }
+
+            .container {
+                background-color: rgba(30, 30, 30, 0.95);
+            }
+
+            .left-panel {
+                background-color: rgba(40, 40, 40, 0.95);
+            }
+
+            textarea, select, input[type="number"] {
+                background-color: #2d2d2d;
+                color: #ffffff;
+                border-color: #3d3d3d;
+            }
+
+            .label-paper {
+                background-color: #2d2d2d;
+                border-color: #3d3d3d;
+            }
+
+            .label-cell {
+                border-color: #3d3d3d;
+                color: #ffffff;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Print Mark Generator | 唛头打印工具</h1>
+        <div class="main-content">
+            <div class="left-panel">
+                <div class="input-group">
+                    <label for="content">Mark Content | 唛头内容：</label>
+                    <textarea id="content" placeholder="Please enter mark content | 请输入唛头内容"></textarea>
+                </div>
+                <div class="input-group">
+                    <label for="paperSize">Paper Size | 纸张尺寸：</label>
+                    <select id="paperSize">
+                        <option value="express">Express Size | 快递尺寸 (7cm x 16cm)</option>
+                        <option value="a4">A4 (21cm x 29.7cm)</option>
+                        <option value="a5">A5 (14.8cm x 21cm)</option>
+                        <option value="b5">B5 (17.6cm x 25cm)</option>
+                    </select>
+                </div>
+                <div class="grid-settings">
+                    <div class="input-group">
+                        <label for="rows">Rows | 每页行数：</label>
+                        <input type="number" id="rows" min="1" max="10" value="1">
+                    </div>
+                    <div class="input-group">
+                        <label for="cols">Columns | 每页列数：</label>
+                        <input type="number" id="cols" min="1" max="10" value="1">
+                    </div>
+                </div>
+                <div class="input-group">
+                    <label for="copies">Copies | 打印份数：</label>
+                    <input type="number" id="copies" min="1" max="100" value="1">
+                </div>
+                <div class="input-group">
+                    <label for="fontSize">Font Size | 字体大小：</label>
+                    <input type="range" id="fontSize" min="12" max="72" value="24">
+                    <span id="fontSizeValue">24px</span>
+                </div>
+                <button id="printBtn">Print | 打印</button>
+            </div>
+            <div class="right-panel">
+                <div class="preview">
+                    <div class="label-paper" id="labelPaper"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const contentInput = document.getElementById('content');
+            const fontSizeInput = document.getElementById('fontSize');
+            const fontSizeValue = document.getElementById('fontSizeValue');
+            const printBtn = document.getElementById('printBtn');
+            const paperSizeSelect = document.getElementById('paperSize');
+            const labelPaper = document.getElementById('labelPaper');
+            const rowsInput = document.getElementById('rows');
+            const colsInput = document.getElementById('cols');
+            const copiesInput = document.getElementById('copies');
+
+            const paperSizes = {
+                express: { width: '7cm', height: '16cm' },
+                a4: { width: '21cm', height: '29.7cm' },
+                a5: { width: '14.8cm', height: '21cm' },
+                b5: { width: '17.6cm', height: '25cm' }
+            };
+
+            function updatePreview() {
+                const rows = parseInt(rowsInput.value) || 1;
+                const cols = parseInt(colsInput.value) || 1;
+                const content = contentInput.value;
+                const fontSize = fontSizeInput.value + 'px';
+                const size = paperSizes[paperSizeSelect.value];
+
+                // 更新预览纸张尺寸
+                labelPaper.style.width = size.width;
+                labelPaper.style.height = size.height;
+
+                // 设置网格布局
+                labelPaper.style.gridTemplateColumns = `repeat(${cols}, 1fr)`;
+                labelPaper.style.gridTemplateRows = `repeat(${rows}, 1fr)`;
+                labelPaper.style.gap = '1px';
+
+                // 清空并重新创建单元格
+                labelPaper.innerHTML = '';
+                for (let i = 0; i < rows * cols; i++) {
+                    const cell = document.createElement('div');
+                    cell.className = 'label-cell';
+                    cell.style.fontSize = fontSize;
+                    cell.textContent = content;
+                    labelPaper.appendChild(cell);
+                }
+            }
+
+            // 监听所有输入变化
+            [contentInput, fontSizeInput, paperSizeSelect, rowsInput, colsInput].forEach(input => {
+                input.addEventListener('input', updatePreview);
+                input.addEventListener('change', updatePreview);
+            });
+
+            // 打印功能
+            printBtn.addEventListener('click', function() {
+                const rows = parseInt(rowsInput.value);
+                const cols = parseInt(colsInput.value);
+                const copies = parseInt(copiesInput.value);
+                const size = paperSizes[paperSizeSelect.value];
+                
+                const printWindow = window.open('', '_blank');
+                const content = contentInput.value;
+                const fontSize = fontSizeInput.value;
+
+                let html = `
+                    <html>
+                    <head>
+                        <style>
+                            @page {
+                                size: ${size.width} ${size.height};
+                                margin: 0;
+                            }
+                            body {
+                                margin: 0;
+                                padding: 0;
+                            }
+                            .page {
+                                width: ${size.width};
+                                height: ${size.height};
+                                display: grid;
+                                grid-template-columns: repeat(${cols}, 1fr);
+                                grid-template-rows: repeat(${rows}, 1fr);
+                                page-break-after: always;
+                            }
+                            .cell {
+                                display: flex;
+                                align-items: center;
+                                justify-content: center;
+                                text-align: center;
+                                font-size: ${fontSize}px;
+                                padding: 5px;
+                            }
+                        </style>
+                    </head>
+                    <body>`;
+
+                for (let copy = 0; copy < copies; copy++) {
+                    html += '<div class="page">';
+                    for (let i = 0; i < rows * cols; i++) {
+                        html += `<div class="cell">${content}</div>`;
+                    }
+                    html += '</div>';
+                }
+
+                html += '</body></html>';
+                printWindow.document.write(html);
+                printWindow.document.close();
+                
+                setTimeout(() => {
+                    printWindow.print();
+                    printWindow.close();
+                }, 250);
+            });
+
+            // 初始化预览
+            updatePreview();
+        });
+    </script>
+</body>
+</html>
