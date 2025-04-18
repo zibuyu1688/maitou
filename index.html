@@ -10,6 +10,7 @@
     <meta property="og:title" content="Print Mark Generator | Shipping Label Maker">
     <meta property="og:description" content="Free online print mark generator and shipping label maker. Create and print marks easily.">
     <meta property="og:type" content="website">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
     <style>
         * {
             margin: 0;
@@ -19,50 +20,140 @@
         }
 
         :root {
-            --primary-color: #4CAF50;
-            --primary-dark: #45a049;
-            --text-color: #2c3e50;
+            --primary-color: #4361ee;
+            --primary-dark: #3a56d4;
+            --secondary-color: #4cc9f0;
+            --accent-color: #4895ef;
+            --text-color: #2b2d42;
+            --text-light: #8d99ae;
             --border-color: #e9ecef;
             --bg-color: #f8f9fa;
+            --bg-light: #ffffff;
             --shadow-color: rgba(0,0,0,0.1);
+            --success-color: #4CAF50;
         }
 
         body {
             font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Microsoft YaHei', sans-serif;
-            padding: 10px;
-            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            padding: 0;
+            margin: 0;
+            background: linear-gradient(135deg, #f5f7fa 0%, #e4edf7 100%);
             min-height: 100vh;
             color: var(--text-color);
         }
 
+        /* 导航栏样式 */
+        .navbar {
+            background-color: #ffffff;
+            padding: 10px 20px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .navbar-logo {
+            display: flex;
+            align-items: center;
+            text-decoration: none;
+            color: var(--text-color);
+        }
+
+        .navbar-logo img {
+            height: 40px;
+            margin-right: 10px;
+        }
+
+        .navbar-logo span {
+            font-size: 20px;
+            font-weight: 600;
+            color: var(--primary-color);
+        }
+
+        .ai365-link {
+            background: linear-gradient(90deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            padding: 8px 15px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+        }
+
+        .ai365-link i {
+            margin-right: 6px;
+        }
+
+        .ai365-link:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.15);
+        }
+
+        /* 内容区样式 */
         .container {
             max-width: 1200px;
-            margin: 0 auto;
-            background-color: rgba(255, 255, 255, 0.95);
-            padding: 20px;
+            margin: 20px auto;
+            background-color: rgba(255, 255, 255, 0.98);
+            padding: 25px;
             border-radius: 15px;
-            box-shadow: 0 10px 20px var(--shadow-color);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+        }
+
+        .app-header {
+            text-align: center;
+            margin-bottom: 30px;
+            position: relative;
+            padding-bottom: 15px;
+        }
+
+        .app-header:after {
+            content: "";
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 3px;
+            background: linear-gradient(90deg, var(--primary-color), var(--secondary-color));
+            border-radius: 3px;
+        }
+
+        .app-logo {
+            width: 60px;
+            height: 60px;
+            margin-bottom: 10px;
         }
 
         h1 {
-            text-align: center;
-            margin-bottom: 20px;
-            font-size: 24px;
-            font-weight: 600;
+            font-size: 26px;
+            font-weight: 700;
             color: var(--text-color);
+            margin: 5px 0;
+        }
+
+        .app-subtitle {
+            color: var(--text-light);
+            font-size: 16px;
+            margin-top: 5px;
         }
 
         .main-content {
             display: flex;
-            gap: 20px;
+            gap: 30px;
         }
 
         .left-panel {
             flex: 1;
-            background-color: var(--bg-color);
-            padding: 15px;
-            border-radius: 10px;
-            box-shadow: inset 0 2px 4px var(--shadow-color);
+            background-color: var(--bg-light);
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.03);
+            border: 1px solid #f0f0f0;
         }
 
         .right-panel {
@@ -72,95 +163,187 @@
             align-items: flex-start;
         }
 
+        .section-title {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 20px;
+            color: var(--primary-color);
+            display: flex;
+            align-items: center;
+        }
+
+        .section-title i {
+            margin-right: 8px;
+            font-size: 20px;
+        }
+
         .input-group {
-            margin-bottom: 15px;
+            margin-bottom: 20px;
         }
 
         label {
             display: block;
-            margin-bottom: 6px;
+            margin-bottom: 8px;
             font-weight: 600;
             color: var(--text-color);
+            font-size: 15px;
         }
 
         textarea {
             width: 100%;
-            padding: 10px;
-            border: 2px solid var(--border-color);
-            border-radius: 8px;
+            padding: 12px;
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
             resize: vertical;
             font-size: 16px;
-            transition: border-color 0.3s;
+            transition: all 0.3s;
             min-height: 120px;
+            background-color: #fcfcfc;
+        }
+
+        textarea:focus {
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(67, 97, 238, 0.1);
+            outline: none;
         }
 
         select, input[type="number"] {
             width: 100%;
-            padding: 10px;
-            border: 2px solid var(--border-color);
-            border-radius: 8px;
-            font-size: 16px;
-            background-color: white;
+            padding: 12px;
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            font-size: 15px;
+            background-color: #fcfcfc;
             appearance: none;
             -webkit-appearance: none;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='%238d99ae' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 12px center;
+            background-size: 16px;
+            transition: all 0.3s;
+        }
+
+        select:focus, input[type="number"]:focus {
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(67, 97, 238, 0.1);
+            outline: none;
         }
 
         .grid-settings {
             display: grid;
             grid-template-columns: 1fr 1fr;
-            gap: 10px;
+            gap: 15px;
+            margin-bottom: 10px;
+        }
+
+        .font-size-control {
+            position: relative;
+            padding-top: 5px;
         }
 
         input[type="range"] {
             width: 100%;
-            height: 8px;
-            background: var(--border-color);
-            border-radius: 4px;
+            height: 6px;
+            background: #e9ecef;
+            border-radius: 10px;
             outline: none;
             -webkit-appearance: none;
+            margin-top: 5px;
         }
 
         input[type="range"]::-webkit-slider-thumb {
             -webkit-appearance: none;
-            width: 20px;
-            height: 20px;
+            width: 24px;
+            height: 24px;
             background: var(--primary-color);
             border-radius: 50%;
             cursor: pointer;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+            border: 2px solid white;
+        }
+
+        #fontSizeValue {
+            position: absolute;
+            right: 0;
+            top: 0;
+            background-color: var(--primary-color);
+            color: white;
+            padding: 3px 8px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 500;
         }
 
         button {
             width: 100%;
-            padding: 12px;
+            padding: 14px;
             background: linear-gradient(135deg, var(--primary-color) 0%, var(--primary-dark) 100%);
             color: white;
             border: none;
-            border-radius: 8px;
+            border-radius: 10px;
             font-size: 16px;
             font-weight: 600;
             cursor: pointer;
-            transition: transform 0.3s, box-shadow 0.3s;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        button i {
+            margin-right: 8px;
+            font-size: 18px;
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(67, 97, 238, 0.3);
         }
 
         button:active {
-            transform: translateY(1px);
+            transform: translateY(0);
+        }
+
+        .preview-container {
+            width: 100%;
+            background-color: var(--bg-light);
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.03);
+            border: 1px solid #f0f0f0;
+        }
+
+        .preview-title {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 20px;
+            color: var(--primary-color);
+            display: flex;
+            align-items: center;
+        }
+
+        .preview-title i {
+            margin-right: 8px;
+            font-size: 20px;
         }
 
         .preview {
             width: 100%;
             display: flex;
             justify-content: center;
+            margin-bottom: 10px;
         }
 
         .label-paper {
             background-color: white;
-            box-shadow: 0 4px 8px var(--shadow-color);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
             display: grid;
-            border: 2px solid var(--border-color);
+            border: 1px solid var(--border-color);
+            transition: all 0.3s;
         }
 
         .label-cell {
-            border: 1px dashed var(--border-color);
+            border: 1px dashed #ddd;
             display: flex;
             align-items: center;
             justify-content: center;
@@ -170,46 +353,79 @@
             min-height: 50px;
         }
 
+        /* 移动端适配 */
         @media screen and (max-width: 768px) {
-            .container {
-                padding: 10px;
-                margin: 0;
-                border-radius: 0;
-                box-shadow: none;
+            .navbar {
+                padding: 10px 15px;
             }
 
-            .main-content {
-                flex-direction: column;
+            .navbar-logo img {
+                height: 30px;
+            }
+
+            .navbar-logo span {
+                font-size: 16px;
+            }
+
+            .ai365-link {
+                padding: 6px 10px;
+                font-size: 14px;
+            }
+
+            .container {
+                padding: 15px;
+                margin: 10px;
+                border-radius: 10px;
+            }
+
+            .app-header {
+                margin-bottom: 20px;
+            }
+
+            .app-logo {
+                width: 40px;
+                height: 40px;
             }
 
             h1 {
                 font-size: 20px;
-                margin-bottom: 15px;
             }
 
-            .left-panel, .right-panel {
+            .app-subtitle {
+                font-size: 14px;
+            }
+
+            .main-content {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            .left-panel, .right-panel, .preview-container {
                 width: 100%;
+                padding: 15px;
             }
 
-            .preview {
-                margin-top: 15px;
-            }
-
-            .label-paper {
-                max-width: 100%;
-                overflow: auto;
+            .section-title, .preview-title {
+                font-size: 16px;
+                margin-bottom: 15px;
             }
 
             .grid-settings {
                 grid-template-columns: 1fr;
-            }
-
-            select, input[type="number"], button {
-                height: 44px; /* 更大的点击区域 */
+                gap: 10px;
             }
 
             label {
                 font-size: 14px;
+            }
+
+            select, input[type="number"], button {
+                height: 44px;
+                font-size: 14px;
+            }
+
+            button {
+                padding: 10px;
             }
         }
 
@@ -217,19 +433,30 @@
             @page {
                 margin: 0;
             }
-            body {
+            body, .container, .navbar {
                 margin: 0;
+                padding: 0;
+                background: none;
+            }
+            .navbar, .left-panel, .app-header, .preview-title {
+                display: none;
             }
             .container {
-                padding: 0;
-                margin: 0;
                 box-shadow: none;
+                max-width: none;
             }
-            .left-panel, h1 {
-                display: none;
+            .main-content {
+                flex-direction: column;
             }
             .right-panel {
                 width: 100%;
+                margin: 0;
+                padding: 0;
+            }
+            .preview-container {
+                border: none;
+                padding: 0;
+                box-shadow: none;
             }
             .label-paper {
                 border: none;
@@ -242,42 +469,78 @@
 
         /* 深色模式支持 */
         @media (prefers-color-scheme: dark) {
+            :root {
+                --text-color: #e9ecef;
+                --text-light: #adb5bd;
+                --bg-color: #2b2d42;
+                --bg-light: #212336;
+                --border-color: #3d3d5c;
+            }
+
             body {
-                background: #1a1a1a;
-                color: #ffffff;
+                background: #1a1a2e;
+            }
+
+            .navbar {
+                background-color: #212336;
+                box-shadow: 0 2px 10px rgba(0,0,0,0.3);
             }
 
             .container {
-                background-color: rgba(30, 30, 30, 0.95);
+                background-color: rgba(30, 30, 45, 0.95);
             }
 
-            .left-panel {
-                background-color: rgba(40, 40, 40, 0.95);
+            .left-panel, .preview-container {
+                background-color: var(--bg-light);
+                border-color: #3d3d5c;
             }
 
             textarea, select, input[type="number"] {
-                background-color: #2d2d2d;
+                background-color: #2a2c3e;
                 color: #ffffff;
-                border-color: #3d3d3d;
+                border-color: #3d3d5c;
             }
 
             .label-paper {
-                background-color: #2d2d2d;
-                border-color: #3d3d3d;
+                background-color: #2a2c3e;
+                border-color: #3d3d5c;
             }
 
             .label-cell {
-                border-color: #3d3d3d;
+                border-color: #4d4d6a;
                 color: #ffffff;
+            }
+
+            input[type="range"] {
+                background: #3d3d5c;
             }
         }
     </style>
 </head>
 <body>
+    <!-- 导航栏 -->
+    <nav class="navbar">
+        <a href="#" class="navbar-logo">
+            <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIiBmaWxsPSIjNDM2MWVlIj48cGF0aCBkPSJNMTI4IDY0aDI1NnY2NEgxMjhWNjR6TTk2IDIwOGgzMjB2OTZIOTZWMjA4ek0zMiAzODRoNDQ4djY0SDMyVjM4NHoiLz48L3N2Zz4=" alt="Mark Print Logo">
+            <span>Mark Print</span>
+        </a>
+        <a href="https://www.aitool365.com" class="ai365-link" target="_blank">
+            <i class="fas fa-robot"></i> AI365 导航
+        </a>
+    </nav>
+
     <div class="container">
-        <h1>Print Mark Generator | 唛头打印工具</h1>
+        <div class="app-header">
+            <img class="app-logo" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIj48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9ImdyYWQiIHgxPSIwJSIgeTE9IjAlIiB4Mj0iMTAwJSIgeTI9IjEwMCUiPjxzdG9wIG9mZnNldD0iMCUiIHN0b3AtY29sb3I9IiM0MzYxZWUiLz48c3RvcCBvZmZzZXQ9IjEwMCUiIHN0b3AtY29sb3I9IiM0Y2M5ZjAiLz48L2xpbmVhckdyYWRpZW50PjwvZGVmcz48cGF0aCBmaWxsPSJ1cmwoI2dyYWQpIiBkPSJNMTI4IDY0aDI1NnY2NEgxMjhWNjR6TTk2IDIwOGgzMjB2OTZIOTZWMjA4ek0zMiAzODRoNDQ4djY0SDMyVjM4NHoiLz48L3N2Zz4=" alt="Print Mark Logo">
+            <h1>Print Mark Generator | 唛头打印工具</h1>
+            <p class="app-subtitle">快速创建、自定义和打印装箱唛头</p>
+        </div>
+
         <div class="main-content">
             <div class="left-panel">
+                <div class="section-title">
+                    <i class="fas fa-edit"></i> 设置参数
+                </div>
                 <div class="input-group">
                     <label for="content">Mark Content | 唛头内容：</label>
                     <textarea id="content" placeholder="Please enter mark content | 请输入唛头内容"></textarea>
@@ -307,14 +570,21 @@
                 </div>
                 <div class="input-group">
                     <label for="fontSize">Font Size | 字体大小：</label>
-                    <input type="range" id="fontSize" min="12" max="72" value="24">
-                    <span id="fontSizeValue">24px</span>
+                    <div class="font-size-control">
+                        <input type="range" id="fontSize" min="12" max="72" value="24">
+                        <span id="fontSizeValue">24px</span>
+                    </div>
                 </div>
-                <button id="printBtn">Print | 打印</button>
+                <button id="printBtn"><i class="fas fa-print"></i> Print | 打印</button>
             </div>
             <div class="right-panel">
-                <div class="preview">
-                    <div class="label-paper" id="labelPaper"></div>
+                <div class="preview-container">
+                    <div class="preview-title">
+                        <i class="fas fa-eye"></i> 预览效果
+                    </div>
+                    <div class="preview">
+                        <div class="label-paper" id="labelPaper"></div>
+                    </div>
                 </div>
             </div>
         </div>
@@ -363,6 +633,9 @@
                     cell.textContent = content;
                     labelPaper.appendChild(cell);
                 }
+
+                // 更新字体大小显示
+                fontSizeValue.textContent = fontSize;
             }
 
             // 监听所有输入变化
