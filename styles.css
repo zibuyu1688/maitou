@@ -246,6 +246,48 @@ textarea:focus {
     outline: none;
 }
 
+/* 唛头内容输入框动态边框效果 */
+textarea#content,
+.table-cell-input {
+    border: 1px solid transparent;
+    background-image: linear-gradient(var(--bg-light), var(--bg-light)), 
+                      linear-gradient(120deg, #3b82f6, #10b981, #f97316, #3b82f6);
+    background-origin: border-box;
+    background-clip: padding-box, border-box;
+    position: relative;
+    background-size: 300% 300%;
+    animation: moveGradient 4s alternate infinite;
+    font-size: 1rem;
+}
+
+textarea#content::placeholder,
+.table-cell-input::placeholder {
+    font-size: 1.1rem;
+    color: var(--text-light);
+    opacity: 0.8;
+}
+
+@keyframes moveGradient {
+    0% {
+        background-position: 0% 50%;
+    }
+    50% {
+        background-position: 100% 50%;
+    }
+    100% {
+        background-position: 0% 50%;
+    }
+}
+
+textarea#content:focus,
+.table-cell-input:focus {
+    border-color: transparent;
+    background-image: linear-gradient(var(--bg-light), var(--bg-light)), 
+                      linear-gradient(120deg, var(--primary-color), var(--primary-light));
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15);
+    outline: none;
+}
+
 select, input[type="number"] {
     width: 100%;
     padding: 0.75rem;
@@ -1251,4 +1293,128 @@ input:checked + .slider:before {
     text-overflow: ellipsis;
     padding: 0.25rem 0;
     line-height: 1.2;
+}
+
+/* 图文版输入样式 */
+.image-text-container {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+.image-position-toggle {
+    display: flex;
+    align-items: center;
+    margin-bottom: 0.5rem;
+}
+
+.image-position-toggle span {
+    margin-right: 1rem;
+    font-weight: 500;
+    font-size: 0.875rem;
+}
+
+.position-options {
+    display: flex;
+    gap: 1rem;
+}
+
+.position-option {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    cursor: pointer;
+}
+
+.position-option input {
+    margin: 0;
+}
+
+.position-option label {
+    margin: 0;
+    cursor: pointer;
+    font-weight: 400;
+    font-size: 0.875rem;
+}
+
+.image-upload-section {
+    margin-bottom: 0.25rem;
+}
+
+.image-upload-label {
+    display: block;
+    width: 100%;
+    border: 2px dashed var(--border-color);
+    border-radius: var(--radius);
+    padding: 1.5rem;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.image-upload-label:hover {
+    border-color: var(--primary-light);
+    background-color: rgba(59, 130, 246, 0.05);
+}
+
+.upload-placeholder {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    color: var(--text-light);
+}
+
+.upload-placeholder i {
+    font-size: 2rem;
+    color: var(--primary-light);
+}
+
+.text-input-section {
+    margin-top: 1rem;
+}
+
+.image-controls {
+    margin-top: 0.75rem;
+    display: flex;
+    justify-content: center;
+}
+
+/* 图文版预览样式 */
+.image-text-label-cell {
+    flex-direction: column;
+    padding: 0.5rem;
+}
+
+.image-container {
+    width: 100%;
+    margin-bottom: 0.25rem;
+    margin-top: 0.25rem;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.label-image {
+    max-width: 90%;
+    max-height: 120px;
+    object-fit: contain;
+}
+
+@media screen and (max-width: 768px) {
+    .image-text-container {
+        flex-direction: column;
+    }
+    
+    .image-upload-label {
+        padding: 1rem;
+    }
+    
+    .upload-placeholder i {
+        font-size: 1.5rem;
+    }
+    
+    .label-image {
+        max-height: 80px;
+    }
 } 

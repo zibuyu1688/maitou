@@ -76,22 +76,25 @@
                                     <button class="content-tab" data-content-type="table">
                                         表格版
                                     </button>
+                                    <button class="content-tab" data-content-type="image-text">
+                                        图文版
+                                    </button>
                                 </div>
                                 <div class="input-group content-panel active" id="text-content-panel">
                                     <label for="content">Mark Content | 唛头内容：</label>
-                                    <textarea id="content" placeholder="Please enter mark content | 请输入唛头内容"></textarea>
+                                    <textarea id="content" placeholder="请在此输入唛头内容..."></textarea>
                                 </div>
                                 <div class="input-group content-panel" id="table-content-panel" style="display: none;">
                                     <label for="tableContent">表格版唛头内容：</label>
                                     <div class="table-input-container">
                                         <div class="table-row">
-                                            <input type="text" class="table-cell-input" placeholder="第1行内容" maxlength="20">
+                                            <input type="text" class="table-cell-input" placeholder="请输入第1行内容..." maxlength="20">
                                         </div>
                                         <div class="table-row">
-                                            <input type="text" class="table-cell-input" placeholder="第2行内容" maxlength="20">
+                                            <input type="text" class="table-cell-input" placeholder="请输入第2行内容..." maxlength="20">
                                         </div>
                                         <div class="table-row">
-                                            <input type="text" class="table-cell-input" placeholder="第3行内容" maxlength="20">
+                                            <input type="text" class="table-cell-input" placeholder="请输入第3行内容..." maxlength="20">
                                         </div>
                                         <div class="table-controls">
                                             <button type="button" id="addRowBtn" class="btn btn-sm">
@@ -100,6 +103,60 @@
                                             <button type="button" id="removeRowBtn" class="btn btn-sm">
                                                 <i class="fas fa-minus"></i> 删除行
                                             </button>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="input-group content-panel" id="image-text-content-panel" style="display: none;">
+                                    <label>图文版唛头内容：</label>
+                                    <div class="image-text-container">
+                                        <div class="image-position-toggle">
+                                            <span>图片位置：</span>
+                                            <div class="position-options">
+                                                <div class="position-option">
+                                                    <input type="radio" id="imageTop" name="imagePosition" value="top" checked>
+                                                    <label for="imageTop">图片在上方</label>
+                                                </div>
+                                                <div class="position-option">
+                                                    <input type="radio" id="imageBottom" name="imagePosition" value="bottom">
+                                                    <label for="imageBottom">图片在下方</label>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="image-upload-section">
+                                            <label for="imageUpload" class="image-upload-label">
+                                                <div class="upload-placeholder" id="uploadPlaceholder">
+                                                    <i class="fas fa-cloud-upload-alt"></i>
+                                                    <span>点击上传图片</span>
+                                                </div>
+                                                <img id="previewImage" style="display: none; max-width: 100%; max-height: 150px;">
+                                            </label>
+                                            <input type="file" id="imageUpload" accept="image/*" style="display: none;">
+                                            <div class="image-controls">
+                                                <button type="button" id="removeImageBtn" class="btn btn-sm" style="display: none;">
+                                                    <i class="fas fa-trash"></i> 删除图片
+                                                </button>
+                                            </div>
+                                        </div>
+                                        <div class="text-input-section">
+                                            <div class="table-input-container">
+                                                <div class="table-row">
+                                                    <input type="text" class="table-cell-input" placeholder="请输入图文版第1行内容..." maxlength="20">
+                                                </div>
+                                                <div class="table-row">
+                                                    <input type="text" class="table-cell-input" placeholder="请输入图文版第2行内容..." maxlength="20">
+                                                </div>
+                                                <div class="table-row">
+                                                    <input type="text" class="table-cell-input" placeholder="请输入图文版第3行内容..." maxlength="20">
+                                                </div>
+                                                <div class="table-controls">
+                                                    <button type="button" id="addImageTextRowBtn" class="btn btn-sm">
+                                                        <i class="fas fa-plus"></i> 增加行
+                                                    </button>
+                                                    <button type="button" id="removeImageTextRowBtn" class="btn btn-sm">
+                                                        <i class="fas fa-minus"></i> 删除行
+                                                    </button>
+                                                </div>
+                                            </div>
                                         </div>
                                     </div>
                                 </div>

@@ -17,8 +17,25 @@ document.addEventListener('DOMContentLoaded', function() {
     const addRowBtn = document.getElementById('addRowBtn');
     const removeRowBtn = document.getElementById('removeRowBtn');
     
-    // 当前内容类型（text或table）
+    // 图文版相关元素
+    const imageUpload = document.getElementById('imageUpload');
+    const previewImage = document.getElementById('previewImage');
+    const uploadPlaceholder = document.getElementById('uploadPlaceholder');
+    const removeImageBtn = document.getElementById('removeImageBtn');
+    const addImageTextRowBtn = document.getElementById('addImageTextRowBtn');
+    const removeImageTextRowBtn = document.getElementById('removeImageTextRowBtn');
+    const imageTextContainer = document.querySelector('#image-text-content-panel .table-input-container');
+    const imageTopRadio = document.getElementById('imageTop');
+    const imageBottomRadio = document.getElementById('imageBottom');
+    
+    // 用于存储上传的图片
+    let uploadedImage = null;
+    
+    // 当前内容类型（text、table或image-text）
     let currentContentType = 'text';
+    
+    // 当前图片位置
+    let imagePosition = 'top'; // 默认图片在上方
     
     // 下拉框相关元素
     const rowsDropdownBtn = document.getElementById('rowsDropdownBtn');
@@ -41,6 +58,69 @@ document.addEventListener('DOMContentLoaded', function() {
     const scysLink = document.getElementById('scysLink');
     const scysModal = document.getElementById('scysModal');
     const closeModal = document.getElementById('closeModal');
+    
+    // 图片上传处理
+    imageUpload.addEventListener('change', function(e) {
+        const file = e.target.files[0];
+        if (file && file.type.match('image.*')) {
+            const reader = new FileReader();
+            
+            reader.onload = function(event) {
+                // 保存图片数据
+                uploadedImage = event.target.result;
+                
+                // 显示预览图片
+                previewImage.src = uploadedImage;
+                previewImage.style.display = 'block';
+                uploadPlaceholder.style.display = 'none';
+                removeImageBtn.style.display = 'block';
+                
+                // 更新预览
+                updatePreview();
+            };
+            
+            reader.readAsDataURL(file);
+        }
+    });
+    
+    // 删除图片
+    removeImageBtn.addEventListener('click', function() {
+        uploadedImage = null;
+        previewImage.src = '';
+        previewImage.style.display = 'none';
+        uploadPlaceholder.style.display = 'flex';
+        removeImageBtn.style.display = 'none';
+        imageUpload.value = '';
+        
+        // 更新预览
+        updatePreview();
+    });
+    
+    // 图文版行操作
+    addImageTextRowBtn.addEventListener('click', function() {
+        const rowCount = imageTextContainer.querySelectorAll('.table-row').length;
+        if (rowCount < 10) { // 最多允许10行
+            const newRow = document.createElement('div');
+            newRow.className = 'table-row';
+            newRow.innerHTML = `<input type="text" class="table-cell-input" placeholder="图文版第${rowCount + 1}行内容" maxlength="20">`;
+            
+            // 将新行插入到按钮前面
+            imageTextContainer.insertBefore(newRow, imageTextContainer.querySelector('.table-controls'));
+            
+            // 更新预览
+            updatePreview();
+        }
+    });
+    
+    removeImageTextRowBtn.addEventListener('click', function() {
+        const rows = imageTextContainer.querySelectorAll('.table-row');
+        if (rows.length > 1) { // 至少保留1行
+            rows[rows.length - 1].remove();
+            
+            // 更新预览
+            updatePreview();
+        }
+    });
     
     // 切换内容选项卡
     contentTabs.forEach(tab => {
@@ -217,6 +297,18 @@ document.addEventListener('DOMContentLoaded', function() {
         return tableContent;
     }
     
+    // 获取图文版内容
+    function getImageTextContent() {
+        const tableRows = imageTextContainer.querySelectorAll('.table-row');
+        const tableContent = Array.from(tableRows).map(row => {
+            return row.querySelector('.table-cell-input').value || ' ';
+        });
+        return tableContent;
+    }
+    
+    // 监听图文版输入变化
+    imageTextContainer.addEventListener('input', updatePreview);
+    
     // 更新预览功能
     function updatePreview() {
         const rows = parseInt(rowsInput.value) || 1;
@@ -245,40 +337,102 @@ document.addEventListener('DOMContentLoaded', function() {
         labelPaper.innerHTML = '';
         
         // 根据内容类型处理不同的预览
-        if (currentContentType === 'text') {
-            // 文字版 - 原有的自由文本预览
-            const content = contentInput.value;
-            for (let i = 0; i < rows * cols; i++) {
-                const cell = document.createElement('div');
-                cell.className = 'label-cell';
-                cell.style.fontSize = fontSize;
-                cell.textContent = content;
-                labelPaper.appendChild(cell);
-            }
-        } else {
-            // 表格版 - 固定行预览
-            const tableContent = getTableContent();
-            
-            for (let i = 0; i < rows * cols; i++) {
-                const cell = document.createElement('div');
-                cell.className = 'label-cell table-label-cell';
-                cell.style.fontSize = fontSize;
+        switch(currentContentType) {
+            case 'text':
+                // 文字版 - 原有的自由文本预览
+                const content = contentInput.value;
+                for (let i = 0; i < rows * cols; i++) {
+                    const cell = document.createElement('div');
+                    cell.className = 'label-cell';
+                    cell.style.fontSize = fontSize;
+                    cell.textContent = content;
+                    labelPaper.appendChild(cell);
+                }
+                break;
                 
-                // 创建表格内容
-                const tableElement = document.createElement('div');
-                tableElement.className = 'table-content';
+            case 'table':
+                // 表格版 - 固定行预览
+                const tableContent = getTableContent();
                 
-                // 添加每一行
-                tableContent.forEach(rowText => {
-                    const rowElement = document.createElement('div');
-                    rowElement.className = 'table-content-row';
-                    rowElement.textContent = rowText;
-                    tableElement.appendChild(rowElement);
-                });
+                for (let i = 0; i < rows * cols; i++) {
+                    const cell = document.createElement('div');
+                    cell.className = 'label-cell table-label-cell';
+                    cell.style.fontSize = fontSize;
+                    
+                    // 创建表格内容
+                    const tableElement = document.createElement('div');
+                    tableElement.className = 'table-content';
+                    
+                    // 添加每一行
+                    tableContent.forEach(rowText => {
+                        const rowElement = document.createElement('div');
+                        rowElement.className = 'table-content-row';
+                        rowElement.textContent = rowText;
+                        tableElement.appendChild(rowElement);
+                    });
+                    
+                    cell.appendChild(tableElement);
+                    labelPaper.appendChild(cell);
+                }
+                break;
                 
-                cell.appendChild(tableElement);
-                labelPaper.appendChild(cell);
-            }
+            case 'image-text':
+                // 图文版 - 图片+固定行文本
+                const imageTextContent = getImageTextContent();
+                imagePosition = imageBottomRadio.checked ? 'bottom' : 'top';
+                
+                for (let i = 0; i < rows * cols; i++) {
+                    const cell = document.createElement('div');
+                    cell.className = 'label-cell image-text-label-cell';
+                    cell.style.fontSize = fontSize;
+                    
+                    // 创建文本内容
+                    const textElement = document.createElement('div');
+                    textElement.className = 'table-content';
+                    
+                    // 添加每一行文本
+                    imageTextContent.forEach(rowText => {
+                        const rowElement = document.createElement('div');
+                        rowElement.className = 'table-content-row';
+                        rowElement.textContent = rowText;
+                        textElement.appendChild(rowElement);
+                    });
+                    
+                    // 根据选择的位置添加图片和文字
+                    if (imagePosition === 'top' && uploadedImage) {
+                        // 图片在上方
+                        const imageContainer = document.createElement('div');
+                        imageContainer.className = 'image-container';
+                        
+                        const image = document.createElement('img');
+                        image.className = 'label-image';
+                        image.src = uploadedImage;
+                        image.alt = 'Label Image';
+                        
+                        imageContainer.appendChild(image);
+                        cell.appendChild(imageContainer);
+                        cell.appendChild(textElement);
+                    } else {
+                        // 文字在上方或没有图片
+                        cell.appendChild(textElement);
+                        
+                        if (uploadedImage) {
+                            const imageContainer = document.createElement('div');
+                            imageContainer.className = 'image-container';
+                            
+                            const image = document.createElement('img');
+                            image.className = 'label-image';
+                            image.src = uploadedImage;
+                            image.alt = 'Label Image';
+                            
+                            imageContainer.appendChild(image);
+                            cell.appendChild(imageContainer);
+                        }
+                    }
+                    
+                    labelPaper.appendChild(cell);
+                }
+                break;
         }
 
         // 更新字体大小显示
@@ -345,6 +499,21 @@ document.addEventListener('DOMContentLoaded', function() {
                         overflow: hidden;
                         text-overflow: ellipsis;
                     }
+                    .image-container {
+                        width: 100%;
+                        margin-bottom: 0.5rem;
+                        display: flex;
+                        justify-content: center;
+                        align-items: center;
+                    }
+                    .label-image {
+                        max-width: 90%;
+                        max-height: 120px;
+                        object-fit: contain;
+                    }
+                    .image-text-cell {
+                        flex-direction: column;
+                    }
                 </style>
             </head>
             <body>`;
@@ -352,24 +521,68 @@ document.addEventListener('DOMContentLoaded', function() {
         for (let copy = 0; copy < copies; copy++) {
             html += '<div class="page">';
             
-            if (currentContentType === 'text') {
-                // 文字版打印
-                const content = contentInput.value;
-                for (let i = 0; i < rows * cols; i++) {
-                    html += `<div class="cell">${content}</div>`;
-                }
-            } else {
-                // 表格版打印
-                const tableContent = getTableContent();
-                for (let i = 0; i < rows * cols; i++) {
-                    html += `<div class="cell"><div class="table-content">`;
+            switch(currentContentType) {
+                case 'text':
+                    // 文字版打印
+                    const content = contentInput.value;
+                    for (let i = 0; i < rows * cols; i++) {
+                        html += `<div class="cell">${content}</div>`;
+                    }
+                    break;
                     
-                    tableContent.forEach(rowText => {
-                        html += `<div class="table-content-row">${rowText}</div>`;
-                    });
+                case 'table':
+                    // 表格版打印
+                    const tableContent = getTableContent();
+                    for (let i = 0; i < rows * cols; i++) {
+                        html += `<div class="cell"><div class="table-content">`;
+                        
+                        tableContent.forEach(rowText => {
+                            html += `<div class="table-content-row">${rowText}</div>`;
+                        });
+                        
+                        html += `</div></div>`;
+                    }
+                    break;
                     
-                    html += `</div></div>`;
-                }
+                case 'image-text':
+                    // 图文版打印
+                    const imageTextContent = getImageTextContent();
+                    imagePosition = imageBottomRadio.checked ? 'bottom' : 'top';
+                    
+                    for (let i = 0; i < rows * cols; i++) {
+                        html += `<div class="cell image-text-cell">`;
+                        
+                        // 根据选择的位置添加图片和文字
+                        if (imagePosition === 'top' && uploadedImage) {
+                            // 图片在上方
+                            html += `<div class="image-container">
+                                <img src="${uploadedImage}" alt="Label Image" class="label-image">
+                            </div>`;
+                            
+                            // 添加文本内容
+                            html += `<div class="table-content">`;
+                            imageTextContent.forEach(rowText => {
+                                html += `<div class="table-content-row">${rowText}</div>`;
+                            });
+                            html += `</div>`;
+                        } else {
+                            // 文字在上方或没有图片
+                            html += `<div class="table-content">`;
+                            imageTextContent.forEach(rowText => {
+                                html += `<div class="table-content-row">${rowText}</div>`;
+                            });
+                            html += `</div>`;
+                            
+                            if (uploadedImage) {
+                                html += `<div class="image-container">
+                                    <img src="${uploadedImage}" alt="Label Image" class="label-image">
+                                </div>`;
+                            }
+                        }
+                        
+                        html += `</div>`;
+                    }
+                    break;
             }
             
             html += '</div>';
