@@ -558,12 +558,96 @@ document.addEventListener('DOMContentLoaded', function() {
         const isLandscape = landscapeRadio.checked;
         const size = getPaperSize();
         
+        // 检测是否为移动设备
+        const isMobile = /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent);
+        
+        // 如果是移动设备，显示选择对话框
+        if (isMobile) {
+            // 创建移动端打印选项对话框
+            const printOptionsModal = document.createElement('div');
+            printOptionsModal.className = 'mobile-print-modal show';
+            printOptionsModal.innerHTML = `
+                <div class="mobile-print-options">
+                    <h3>打印选项</h3>
+                    <p>请选择您希望的操作：</p>
+                    <button class="btn btn-primary" id="viewLabelBtn">
+                        <i class="fas fa-eye"></i> 仅查看标签
+                    </button>
+                    <button class="btn btn-primary" id="printLabelBtn">
+                        <i class="fas fa-print"></i> 打印标签
+                    </button>
+                    <button class="btn" id="cancelPrintBtn">
+                        <i class="fas fa-times"></i> 取消
+                    </button>
+                </div>
+            `;
+            
+            document.body.appendChild(printOptionsModal);
+            
+            // 绑定仅查看标签按钮事件
+            document.getElementById('viewLabelBtn').addEventListener('click', function() {
+                document.body.removeChild(printOptionsModal);
+                openLabelViewWindow(rows, cols, copies, isLandscape, size);
+            });
+            
+            // 绑定打印标签按钮事件
+            document.getElementById('printLabelBtn').addEventListener('click', function() {
+                document.body.removeChild(printOptionsModal);
+                openPrintWindow(rows, cols, copies, isLandscape, size);
+            });
+            
+            // 绑定取消按钮事件
+            document.getElementById('cancelPrintBtn').addEventListener('click', function() {
+                document.body.removeChild(printOptionsModal);
+            });
+            
+            // 点击模态框外部关闭
+            printOptionsModal.addEventListener('click', function(e) {
+                if (e.target === printOptionsModal) {
+                    document.body.removeChild(printOptionsModal);
+                }
+            });
+        } else {
+            // 桌面设备直接打开打印窗口
+            openPrintWindow(rows, cols, copies, isLandscape, size);
+        }
+    });
+
+    // 打开查看标签窗口（不调用打印）
+    function openLabelViewWindow(rows, cols, copies, isLandscape, size) {
+        const viewWindow = window.open('', '_blank');
+        const fontSize = fontSizeInput.value;
+        
+        let html = generateLabelHtml(rows, cols, copies, isLandscape, size, fontSize, false);
+        viewWindow.document.write(html);
+        viewWindow.document.close();
+    }
+    
+    // 打开打印窗口并调用打印
+    function openPrintWindow(rows, cols, copies, isLandscape, size) {
         const printWindow = window.open('', '_blank');
         const fontSize = fontSizeInput.value;
         
+        let html = generateLabelHtml(rows, cols, copies, isLandscape, size, fontSize, true);
+        printWindow.document.write(html);
+        printWindow.document.close();
+        
+        setTimeout(() => {
+            printWindow.print();
+            // 延迟关闭窗口，以确保打印对话框显示后再关闭窗口
+            setTimeout(() => {
+                printWindow.close();
+            }, 500);
+        }, 250);
+    }
+    
+    // 生成标签HTML
+    function generateLabelHtml(rows, cols, copies, isLandscape, size, fontSize, forPrinting) {
         let html = `
             <html>
             <head>
+                <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+                <title>标签预览</title>
                 <style>
                     @page {
                         size: ${isLandscape ? size.height : size.width} ${isLandscape ? size.width : size.height};
@@ -572,6 +656,11 @@ document.addEventListener('DOMContentLoaded', function() {
                     body {
                         margin: 0;
                         padding: 0;
+                        background-color: ${forPrinting ? 'white' : '#f8fafc'};
+                    }
+                    .container {
+                        padding: ${forPrinting ? '0' : '20px'};
+                        max-width: 100%;
                     }
                     .page {
                         width: ${isLandscape ? size.height : size.width};
@@ -580,6 +669,9 @@ document.addEventListener('DOMContentLoaded', function() {
                         grid-template-columns: repeat(${cols}, 1fr);
                         grid-template-rows: repeat(${rows}, 1fr);
                         page-break-after: always;
+                        margin: ${forPrinting ? '0' : '0 auto 20px'};
+                        background-color: white;
+                        box-shadow: ${forPrinting ? 'none' : '0 4px 6px rgba(0,0,0,0.1)'};
                     }
                     .cell {
                         display: flex;
@@ -588,6 +680,7 @@ document.addEventListener('DOMContentLoaded', function() {
                         text-align: center;
                         font-size: ${fontSize}px;
                         padding: 5px;
+                        border: ${forPrinting ? 'none' : '1px dashed #ddd'};
                     }
                     .table-content {
                         width: 100%;
@@ -615,9 +708,21 @@ document.addEventListener('DOMContentLoaded', function() {
                     .image-text-cell {
                         flex-direction: column;
                     }
+                    .back-button {
+                        display: ${forPrinting ? 'none' : 'block'};
+                        margin: 20px auto;
+                        padding: 10px 20px;
+                        background-color: #2563eb;
+                        color: white;
+                        border: none;
+                        border-radius: 5px;
+                        cursor: pointer;
+                        font-size: 16px;
+                    }
                 </style>
             </head>
-            <body>`;
+            <body>
+            <div class="container">`;
 
         for (let copy = 0; copy < copies; copy++) {
             html += '<div class="page">';
@@ -689,15 +794,13 @@ document.addEventListener('DOMContentLoaded', function() {
             html += '</div>';
         }
 
-        html += '</body></html>';
-        printWindow.document.write(html);
-        printWindow.document.close();
-        
-        setTimeout(() => {
-            printWindow.print();
-            printWindow.close();
-        }, 250);
-    });
+        if (!forPrinting) {
+            html += '<button class="back-button" onclick="window.close()">返回编辑页面</button>';
+        }
+
+        html += '</div></body></html>';
+        return html;
+    }
 
     // 初始化预览
     updatePreview();
