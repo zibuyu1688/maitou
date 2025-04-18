@@ -3,10 +3,13 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>度量衡转换 | Mark Print Tool</title>
-    <meta name="description" content="度量衡转换工具，支持数字大小写、长度、重量、体积等单位转换和计算。">
-    <meta name="keywords" content="度量衡转换, 单位换算, 数字大小写, 长度换算, 重量换算, 面积换算, 体积换算">
+    <title>度量衡转换 | 唛头侠 - 多功能标签打印工具</title>
+    <meta name="description" content="免费在线标签打印工具。轻松创建和打印唛头、快递标签、物流标签、产品标签、价格标签等各种商业标签。简单易用的多功能标签打印解决方案。">
+    <meta name="keywords" content="标签打印,唛头打印,快递标签,物流标签,产品标签,价格标签,条码标签,标签生成器,打印工具">
     <meta name="robots" content="index, follow">
+    <meta property="og:title" content="标签打印专家 | 多功能标签打印工具">
+    <meta property="og:description" content="免费在线标签打印工具。轻松创建和打印各种商业标签，满足多样化的标签打印需求。">
+    <meta property="og:type" content="website">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -331,8 +334,8 @@
                             <div class="card-header">
                                 <i class="fas fa-calculator"></i>
                                 <div>
-                                    <h2 class="card-title">简易计算器</h2>
-                                    <span class="section-subtitle">支持基本的数学计算</span>
+                                    <h2 class="card-title">清新计算器</h2>
+                                    <span class="section-subtitle">简单好用的数学计算工具</span>
                                 </div>
                             </div>
                             <div class="card-body">
@@ -345,12 +348,12 @@
                                             </label>
                                             <label for="voiceToggle">语音播报</label>
                                         </div>
-                                    </div>
-                                    <div class="voice-control-row">
                                         <div class="voice-volume">
                                             <label for="voiceVolume">音量</label>
                                             <input type="range" id="voiceVolume" min="0" max="1" step="0.1" value="0.8" class="voice-volume-slider">
                                         </div>
+                                    </div>
+                                    <div class="voice-control-row">
                                         <div class="voice-language">
                                             <label for="voiceLanguage">语言</label>
                                             <select id="voiceLanguage">
@@ -361,24 +364,23 @@
                                     </div>
                                 </div>
                                 <div class="input-group">
-                                    <label for="calculatorDisplay">计算式：</label>
-                                    <input type="text" id="calculatorDisplay" class="calculator-display" readonly>
+                                    <input type="text" id="calculatorDisplay" class="calculator-display" readonly placeholder="0">
                                 </div>
                                 <div class="calculator-grid">
-                                    <button class="calc-btn" data-type="clear"><span>C</span></button>
-                                    <button class="calc-btn" data-type="backspace"><span>⌫</span></button>
+                                    <button class="calc-btn" data-type="clear"><span>清除</span></button>
+                                    <button class="calc-btn" data-type="backspace"><span><i class="fas fa-backspace"></i></span></button>
                                     <button class="calc-btn" data-type="percent"><span>%</span></button>
-                                    <button class="calc-btn operator" data-type="operator" data-value="/"><span>/</span></button>
+                                    <button class="calc-btn operator" data-type="operator" data-value="/"><span>÷</span></button>
                                     
                                     <button class="calc-btn number" data-type="number" data-value="7"><span>7</span></button>
                                     <button class="calc-btn number" data-type="number" data-value="8"><span>8</span></button>
                                     <button class="calc-btn number" data-type="number" data-value="9"><span>9</span></button>
-                                    <button class="calc-btn operator" data-type="operator" data-value="*"><span>*</span></button>
+                                    <button class="calc-btn operator" data-type="operator" data-value="*"><span>×</span></button>
                                     
                                     <button class="calc-btn number" data-type="number" data-value="4"><span>4</span></button>
                                     <button class="calc-btn number" data-type="number" data-value="5"><span>5</span></button>
                                     <button class="calc-btn number" data-type="number" data-value="6"><span>6</span></button>
-                                    <button class="calc-btn operator" data-type="operator" data-value="-"><span>-</span></button>
+                                    <button class="calc-btn operator" data-type="operator" data-value="-"><span>−</span></button>
                                     
                                     <button class="calc-btn number" data-type="number" data-value="1"><span>1</span></button>
                                     <button class="calc-btn number" data-type="number" data-value="2"><span>2</span></button>

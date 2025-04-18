@@ -881,102 +881,161 @@ input[type="range"]::-webkit-slider-thumb {
 
 /* 计算器样式 */
 .calculator-container {
-    max-width: 320px;
+    max-width: 380px;
     margin: 20px auto;
-    border-radius: 12px;
-    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    border-radius: 16px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
     overflow: hidden;
+    background-color: #fff;
+    padding: 15px;
+    border: 1px solid #f0f0f0;
 }
 
 .calculator-display {
     width: 100%;
-    height: 70px;
-    background-color: #f8f9fa;
-    color: #333;
+    height: 90px;
+    background-color: #36c6e0;
+    color: white;
     text-align: right;
-    font-size: 2rem;
-    padding: 10px 15px;
+    font-size: 2.5rem;
+    padding: 15px 20px;
     border: none;
-    border-bottom: 1px solid #dee2e6;
-    border-radius: 8px;
-    margin-bottom: 10px;
-    box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.05);
+    border-radius: 12px;
+    margin-bottom: 15px;
+    box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.1);
+    font-weight: 500;
 }
 
 .calculator-grid {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
     gap: 8px;
-    padding: 10px;
+    padding: 10px 0;
 }
 
 .calc-btn {
-    background-color: #fff;
+    background-color: #fcd3d3;
     color: #333;
-    border: 1px solid #e0e0e0;
-    border-radius: 8px;
-    padding: 15px 0;
-    font-size: 1.2rem;
+    border: none;
+    border-radius: 12px;
+    padding: 22px 0;
+    font-size: 1.4rem;
     cursor: pointer;
     transition: all 0.2s;
+    font-weight: 500;
 }
 
 .calc-btn:hover {
-    background-color: #f0f0f0;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
 }
 
 .calc-btn:active {
-    transform: scale(0.95);
+    transform: scale(0.98);
 }
 
 .operator {
-    background-color: #f8f9fa;
-    color: #0d6efd;
+    background-color: #f6a5b2;
+    color: white;
+    font-weight: 700;
+}
+
+.operator:hover {
+    background-color: #f4899a;
 }
 
 .equal {
-    background-color: #0d6efd;
+    background-color: #36c6e0;
     color: white;
-    grid-column: span 2;
+    grid-column: span 3;
+    font-weight: 700;
+}
+
+.equal:hover {
+    background-color: #2cb5ce;
+}
+
+.calc-btn[data-value="0"] {
+    grid-column: span 1;
+}
+
+.calc-btn[data-value="+"],
+.calc-btn[data-value="-"],
+.calc-btn[data-value="*"],
+.calc-btn[data-value="/"] {
+    background-color: #90e0b3;
+    color: white;
+}
+
+.calc-btn[data-value="+"]:hover,
+.calc-btn[data-value="-"]:hover,
+.calc-btn[data-value="*"]:hover,
+.calc-btn[data-value="/"]:hover {
+    background-color: #7dcca0;
+}
+
+.calc-btn[data-action="clear"],
+.calc-btn[data-action="backspace"] {
+    background-color: #f6a5b2;
+    color: white;
+}
+
+.calc-btn[data-action="clear"]:hover,
+.calc-btn[data-action="backspace"]:hover {
+    background-color: #f4899a;
+}
+
+.calc-btn[data-value="."] {
+    background-color: #ffef82;
+    color: #333;
+}
+
+.calc-btn[data-value="."]:hover {
+    background-color: #ffe75c;
 }
 
 /* 语音控制样式 */
 .voice-control {
-    padding: 15px;
-    margin-top: 15px;
-    border-top: 1px dashed #dee2e6;
+    padding: 20px 15px;
+    margin-top: 20px;
+    border-top: 1px solid #f0f0f0;
+    background-color: #fafafa;
+    border-radius: 12px;
 }
 
 .voice-control h4 {
-    margin-bottom: 15px;
+    margin-bottom: 20px;
     color: #333;
-    font-size: 1rem;
+    font-size: 1.1rem;
     display: flex;
     align-items: center;
+    font-weight: 600;
 }
 
 .voice-control h4 i {
-    margin-right: 8px;
-    color: #0d6efd;
+    margin-right: 10px;
+    color: #36c6e0;
 }
 
 .control-group {
     display: flex;
     align-items: center;
-    margin-bottom: 12px;
+    margin-bottom: 15px;
 }
 
 .control-group label {
     margin-right: 10px;
     min-width: 70px;
+    color: #333;
+    font-weight: 500;
 }
 
 .switch {
     position: relative;
     display: inline-block;
-    width: 50px;
-    height: 24px;
-    margin-right: 10px;
+    width: 52px;
+    height: 26px;
+    margin-right: 15px;
 }
 
 .switch input {
@@ -992,15 +1051,15 @@ input[type="range"]::-webkit-slider-thumb {
     left: 0;
     right: 0;
     bottom: 0;
-    background-color: #ccc;
+    background-color: #ddd;
     transition: .4s;
 }
 
 .slider:before {
     position: absolute;
     content: "";
-    height: 16px;
-    width: 16px;
+    height: 18px;
+    width: 18px;
     left: 4px;
     bottom: 4px;
     background-color: white;
@@ -1008,11 +1067,11 @@ input[type="range"]::-webkit-slider-thumb {
 }
 
 input:checked + .slider {
-    background-color: #0d6efd;
+    background-color: #36c6e0;
 }
 
 input:focus + .slider {
-    box-shadow: 0 0 1px #0d6efd;
+    box-shadow: 0 0 1px #36c6e0;
 }
 
 input:checked + .slider:before {
@@ -1029,65 +1088,52 @@ input:checked + .slider:before {
 
 .volume-slider {
     width: 100%;
-    height: 6px;
-    background: #e0e0e0;
-    border-radius: 3px;
+    height: 8px;
+    background: #ddd;
+    border-radius: 4px;
     -webkit-appearance: none;
 }
 
 .volume-slider::-webkit-slider-thumb {
     -webkit-appearance: none;
-    width: 16px;
-    height: 16px;
+    width: 18px;
+    height: 18px;
     border-radius: 50%;
-    background: #0d6efd;
+    background: #90e0b3;
     cursor: pointer;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
 }
 
 .language-select {
     width: 100%;
-    padding: 5px;
-    border-radius: 5px;
-    border: 1px solid #dee2e6;
+    padding: 8px 10px;
+    border-radius: 8px;
+    border: 1px solid #ddd;
+    background-color: white;
+    color: #333;
+}
+
+.language-select option {
+    background-color: white;
+    color: #333;
 }
 
 /* 移动端适配 */
 @media (max-width: 768px) {
     .calculator-container {
         max-width: 100%;
+        border-radius: 0;
+        margin: 0;
     }
     
     .calculator-display {
-        font-size: 1.8rem;
-        height: 60px;
+        font-size: 2.2rem;
+        height: 80px;
     }
     
     .calc-btn {
-        padding: 12px 0;
-        font-size: 1rem;
-    }
-    
-    .voice-control h4 {
-        font-size: 0.9rem;
-    }
-    
-    .control-group label {
-        min-width: 60px;
-        font-size: 0.9rem;
-    }
-    
-    .switch {
-        width: 45px;
-        height: 22px;
-    }
-    
-    .slider:before {
-        height: 14px;
-        width: 14px;
-    }
-    
-    input:checked + .slider:before {
-        transform: translateX(23px);
+        padding: 20px 0;
+        font-size: 1.2rem;
     }
 }
 
