@@ -86,6 +86,12 @@
                                 </div>
                                 <div class="input-group content-panel" id="table-content-panel" style="display: none;">
                                     <label for="tableContent">表格版唛头内容：</label>
+                                    <div class="input-group">
+                                        <textarea id="bulkPasteArea" placeholder="在此粘贴多行唛头内容，点击下方按钮自动处理..." style="margin-bottom: 0.75rem;"></textarea>
+                                        <button type="button" id="processBulkBtn" class="btn btn-primary" style="margin-bottom: 1rem;">
+                                            <i class="fas fa-magic"></i> 自动处理
+                                        </button>
+                                    </div>
                                     <div class="table-input-container">
                                         <div class="table-row">
                                             <input type="text" class="table-cell-input" placeholder="请输入第1行内容..." maxlength="20">
@@ -138,6 +144,12 @@
                                             </div>
                                         </div>
                                         <div class="text-input-section">
+                                            <div class="input-group">
+                                                <textarea id="imageTextBulkPasteArea" placeholder="在此粘贴多行唛头内容，点击下方按钮自动处理..." style="margin-bottom: 0.75rem;"></textarea>
+                                                <button type="button" id="processImageTextBulkBtn" class="btn btn-primary" style="margin-bottom: 1rem;">
+                                                    <i class="fas fa-magic"></i> 自动处理
+                                                </button>
+                                            </div>
                                             <div class="table-input-container">
                                                 <div class="table-row">
                                                     <input type="text" class="table-cell-input" placeholder="请输入图文版第1行内容..." maxlength="20">

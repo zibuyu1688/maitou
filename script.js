@@ -17,6 +17,14 @@ document.addEventListener('DOMContentLoaded', function() {
     const addRowBtn = document.getElementById('addRowBtn');
     const removeRowBtn = document.getElementById('removeRowBtn');
     
+    // 表格版批量粘贴处理
+    const bulkPasteArea = document.getElementById('bulkPasteArea');
+    const processBulkBtn = document.getElementById('processBulkBtn');
+    
+    // 图文版批量粘贴处理
+    const imageTextBulkPasteArea = document.getElementById('imageTextBulkPasteArea');
+    const processImageTextBulkBtn = document.getElementById('processImageTextBulkBtn');
+    
     // 图文版相关元素
     const imageUpload = document.getElementById('imageUpload');
     const previewImage = document.getElementById('previewImage');
@@ -58,6 +66,86 @@ document.addEventListener('DOMContentLoaded', function() {
     const scysLink = document.getElementById('scysLink');
     const scysModal = document.getElementById('scysModal');
     const closeModal = document.getElementById('closeModal');
+    
+    // 处理粘贴的多行唛头
+    processBulkBtn.addEventListener('click', function() {
+        const pastedText = bulkPasteArea.value.trim();
+        if (!pastedText) return;
+        
+        // 按行拆分文本
+        const lines = pastedText.split(/\r?\n/).filter(line => line.trim() !== '');
+        
+        // 移除现有的所有行，只保留第一行
+        const tableRows = tableInputContainer.querySelectorAll('.table-row');
+        for (let i = 1; i < tableRows.length; i++) {
+            tableRows[i].remove();
+        }
+        
+        // 如果还有第一行，先设置第一行的值
+        if (tableRows.length > 0 && lines.length > 0) {
+            const firstInput = tableRows[0].querySelector('.table-cell-input');
+            if (firstInput) {
+                firstInput.value = lines[0];
+            }
+        }
+        
+        // 添加其余的行
+        for (let i = 1; i < lines.length; i++) {
+            // 创建新行
+            const newRow = document.createElement('div');
+            newRow.className = 'table-row';
+            newRow.innerHTML = `<input type="text" class="table-cell-input" placeholder="请输入第${i + 1}行内容..." maxlength="20" value="${lines[i]}">`;
+            
+            // 将新行添加到表格中，放在按钮控制区前面
+            tableInputContainer.insertBefore(newRow, tableInputContainer.querySelector('.table-controls'));
+        }
+        
+        // 清空粘贴区域
+        bulkPasteArea.value = '';
+        
+        // 更新预览
+        updatePreview();
+    });
+    
+    // 处理图文版粘贴的多行唛头
+    processImageTextBulkBtn.addEventListener('click', function() {
+        const pastedText = imageTextBulkPasteArea.value.trim();
+        if (!pastedText) return;
+        
+        // 按行拆分文本
+        const lines = pastedText.split(/\r?\n/).filter(line => line.trim() !== '');
+        
+        // 移除现有的所有行，只保留第一行
+        const tableRows = imageTextContainer.querySelectorAll('.table-row');
+        for (let i = 1; i < tableRows.length; i++) {
+            tableRows[i].remove();
+        }
+        
+        // 如果还有第一行，先设置第一行的值
+        if (tableRows.length > 0 && lines.length > 0) {
+            const firstInput = tableRows[0].querySelector('.table-cell-input');
+            if (firstInput) {
+                firstInput.value = lines[0];
+            }
+        }
+        
+        // 添加其余的行
+        for (let i = 1; i < lines.length; i++) {
+            // 创建新行
+            const newRow = document.createElement('div');
+            newRow.className = 'table-row';
+            newRow.innerHTML = `<input type="text" class="table-cell-input" placeholder="请输入图文版第${i + 1}行内容..." maxlength="20" value="${lines[i]}">`;
+            
+            // 将新行添加到表格中，放在按钮控制区前面
+            imageTextContainer.insertBefore(newRow, imageTextContainer.querySelector('.table-controls'));
+        }
+        
+        // 清空粘贴区域
+        imageTextBulkPasteArea.value = '';
+        
+        // 更新预览
+        updatePreview();
+    });
     
     // 图片上传处理
     imageUpload.addEventListener('change', function(e) {

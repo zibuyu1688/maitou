@@ -395,6 +395,54 @@ input[type="range"]::-webkit-slider-thumb {
     transform: translateY(0);
 }
 
+/* 批量粘贴处理样式 */
+#bulkPasteArea,
+#imageTextBulkPasteArea {
+    min-height: 80px;
+    border: 1px dashed var(--border-color);
+    background-color: rgba(59, 130, 246, 0.05);
+    font-family: inherit;
+    padding: 0.75rem;
+    border-radius: var(--radius);
+    width: 100%;
+    resize: vertical;
+    transition: all 0.3s;
+}
+
+#bulkPasteArea:focus,
+#imageTextBulkPasteArea:focus {
+    border-color: var(--primary-light);
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15);
+    outline: none;
+}
+
+#processBulkBtn,
+#processImageTextBulkBtn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    width: auto;
+    margin-left: auto;
+}
+
+#processBulkBtn i,
+#processImageTextBulkBtn i {
+    font-size: 0.875rem;
+}
+
+@media screen and (max-width: 768px) {
+    #bulkPasteArea,
+    #imageTextBulkPasteArea {
+        min-height: 60px;
+    }
+    
+    #processBulkBtn,
+    #processImageTextBulkBtn {
+        width: 100%;
+    }
+}
+
 .btn-lg {
     padding: 0.875rem 1.5rem;
     font-size: 1rem;
