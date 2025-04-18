@@ -10,6 +10,16 @@ document.addEventListener('DOMContentLoaded', function() {
     const colsInput = document.getElementById('cols');
     const copiesInput = document.getElementById('copies');
     
+    // 表格版相关元素
+    const contentTabs = document.querySelectorAll('.content-tab');
+    const contentPanels = document.querySelectorAll('.content-panel');
+    const tableInputContainer = document.querySelector('.table-input-container');
+    const addRowBtn = document.getElementById('addRowBtn');
+    const removeRowBtn = document.getElementById('removeRowBtn');
+    
+    // 当前内容类型（text或table）
+    let currentContentType = 'text';
+    
     // 下拉框相关元素
     const rowsDropdownBtn = document.getElementById('rowsDropdownBtn');
     const colsDropdownBtn = document.getElementById('colsDropdownBtn');
@@ -31,6 +41,57 @@ document.addEventListener('DOMContentLoaded', function() {
     const scysLink = document.getElementById('scysLink');
     const scysModal = document.getElementById('scysModal');
     const closeModal = document.getElementById('closeModal');
+    
+    // 切换内容选项卡
+    contentTabs.forEach(tab => {
+        tab.addEventListener('click', () => {
+            // 移除所有选项卡的active类
+            contentTabs.forEach(t => t.classList.remove('active'));
+            // 移除所有面板的active类
+            contentPanels.forEach(p => {
+                p.classList.remove('active');
+                p.style.display = 'none';
+            });
+            
+            // 添加active类到当前选项卡
+            tab.classList.add('active');
+            
+            // 显示对应的面板
+            currentContentType = tab.dataset.contentType;
+            const targetPanel = document.getElementById(`${currentContentType}-content-panel`);
+            targetPanel.classList.add('active');
+            targetPanel.style.display = 'block';
+            
+            // 更新预览
+            updatePreview();
+        });
+    });
+    
+    // 表格行操作
+    addRowBtn.addEventListener('click', () => {
+        const rowCount = tableInputContainer.querySelectorAll('.table-row').length;
+        if (rowCount < 10) { // 最多允许10行
+            const newRow = document.createElement('div');
+            newRow.className = 'table-row';
+            newRow.innerHTML = `<input type="text" class="table-cell-input" placeholder="第${rowCount + 1}行内容" maxlength="20">`;
+            
+            // 将新行插入到按钮前面
+            tableInputContainer.insertBefore(newRow, tableInputContainer.querySelector('.table-controls'));
+            
+            // 更新预览
+            updatePreview();
+        }
+    });
+    
+    removeRowBtn.addEventListener('click', () => {
+        const rows = tableInputContainer.querySelectorAll('.table-row');
+        if (rows.length > 1) { // 至少保留1行
+            rows[rows.length - 1].remove();
+            
+            // 更新预览
+            updatePreview();
+        }
+    });
     
     // 更新纸张尺寸配置
     const paperSizes = {
@@ -147,11 +208,19 @@ document.addEventListener('DOMContentLoaded', function() {
         return paperSizes[paperSizeKey];
     }
     
+    // 获取表格版内容
+    function getTableContent() {
+        const tableRows = tableInputContainer.querySelectorAll('.table-row');
+        const tableContent = Array.from(tableRows).map(row => {
+            return row.querySelector('.table-cell-input').value || ' ';
+        });
+        return tableContent;
+    }
+    
     // 更新预览功能
     function updatePreview() {
         const rows = parseInt(rowsInput.value) || 1;
         const cols = parseInt(colsInput.value) || 1;
-        const content = contentInput.value;
         const fontSize = fontSizeInput.value + 'px';
         
         // 获取纸张尺寸并根据方向调整
@@ -174,18 +243,51 @@ document.addEventListener('DOMContentLoaded', function() {
 
         // 清空并重新创建单元格
         labelPaper.innerHTML = '';
-        for (let i = 0; i < rows * cols; i++) {
-            const cell = document.createElement('div');
-            cell.className = 'label-cell';
-            cell.style.fontSize = fontSize;
-            cell.textContent = content;
-            labelPaper.appendChild(cell);
+        
+        // 根据内容类型处理不同的预览
+        if (currentContentType === 'text') {
+            // 文字版 - 原有的自由文本预览
+            const content = contentInput.value;
+            for (let i = 0; i < rows * cols; i++) {
+                const cell = document.createElement('div');
+                cell.className = 'label-cell';
+                cell.style.fontSize = fontSize;
+                cell.textContent = content;
+                labelPaper.appendChild(cell);
+            }
+        } else {
+            // 表格版 - 固定行预览
+            const tableContent = getTableContent();
+            
+            for (let i = 0; i < rows * cols; i++) {
+                const cell = document.createElement('div');
+                cell.className = 'label-cell table-label-cell';
+                cell.style.fontSize = fontSize;
+                
+                // 创建表格内容
+                const tableElement = document.createElement('div');
+                tableElement.className = 'table-content';
+                
+                // 添加每一行
+                tableContent.forEach(rowText => {
+                    const rowElement = document.createElement('div');
+                    rowElement.className = 'table-content-row';
+                    rowElement.textContent = rowText;
+                    tableElement.appendChild(rowElement);
+                });
+                
+                cell.appendChild(tableElement);
+                labelPaper.appendChild(cell);
+            }
         }
 
         // 更新字体大小显示
         fontSizeValue.textContent = fontSize;
     }
 
+    // 监听所有表格输入变化
+    tableInputContainer.addEventListener('input', updatePreview);
+    
     // 监听所有输入变化
     [contentInput, fontSizeInput, paperSizeSelect, rowsInput, colsInput, 
      portraitRadio, landscapeRadio].forEach(input => {
@@ -202,9 +304,8 @@ document.addEventListener('DOMContentLoaded', function() {
         const size = getPaperSize();
         
         const printWindow = window.open('', '_blank');
-        const content = contentInput.value;
         const fontSize = fontSizeInput.value;
-
+        
         let html = `
             <html>
             <head>
@@ -233,15 +334,44 @@ document.addEventListener('DOMContentLoaded', function() {
                         font-size: ${fontSize}px;
                         padding: 5px;
                     }
+                    .table-content {
+                        width: 100%;
+                        display: flex;
+                        flex-direction: column;
+                    }
+                    .table-content-row {
+                        padding: 3px 0;
+                        white-space: nowrap;
+                        overflow: hidden;
+                        text-overflow: ellipsis;
+                    }
                 </style>
             </head>
             <body>`;
 
         for (let copy = 0; copy < copies; copy++) {
             html += '<div class="page">';
-            for (let i = 0; i < rows * cols; i++) {
-                html += `<div class="cell">${content}</div>`;
+            
+            if (currentContentType === 'text') {
+                // 文字版打印
+                const content = contentInput.value;
+                for (let i = 0; i < rows * cols; i++) {
+                    html += `<div class="cell">${content}</div>`;
+                }
+            } else {
+                // 表格版打印
+                const tableContent = getTableContent();
+                for (let i = 0; i < rows * cols; i++) {
+                    html += `<div class="cell"><div class="table-content">`;
+                    
+                    tableContent.forEach(rowText => {
+                        html += `<div class="table-content-row">${rowText}</div>`;
+                    });
+                    
+                    html += `</div></div>`;
+                }
             }
+            
             html += '</div>';
         }
 
