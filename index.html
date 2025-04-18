@@ -533,6 +533,110 @@
                 color: var(--text-light);
             }
         }
+
+        /* 添加生财有术模态框的样式 */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.7);
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s ease;
+        }
+
+        .modal.show {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .modal-content {
+            position: relative;
+            max-width: 90%;
+            max-height: 90%;
+            margin: auto;
+            animation: modalFadeIn 0.3s;
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: var(--shadow-lg);
+        }
+
+        .modal-content img {
+            display: block;
+            max-width: 100%;
+            max-height: 90vh;
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            font-size: 24px;
+            color: white;
+            cursor: pointer;
+            width: 40px;
+            height: 40px;
+            background-color: rgba(0, 0, 0, 0.4);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s;
+        }
+
+        .close-modal:hover {
+            background-color: rgba(0, 0, 0, 0.6);
+            transform: scale(1.1);
+        }
+
+        @keyframes modalFadeIn {
+            from {
+                transform: scale(0.95);
+                opacity: 0;
+            }
+            to {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+
+        .navbar-links {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .navbar-link {
+            color: var(--text-color);
+            text-decoration: none;
+            padding: 0.5rem 1rem;
+            border-radius: var(--radius);
+            font-weight: 500;
+            transition: all 0.2s;
+            cursor: pointer;
+        }
+
+        .navbar-link:hover {
+            background-color: var(--bg-color);
+        }
+
+        @media screen and (max-width: 768px) {
+            .navbar-links {
+                gap: 0.5rem;
+            }
+            
+            .navbar-link {
+                padding: 0.3rem 0.5rem;
+                font-size: 0.875rem;
+            }
+        }
     </style>
 </head>
 <body>
@@ -542,10 +646,21 @@
             <img src="logo.png" alt="Mark Print Logo">
             <span>Mark Print</span>
         </a>
-        <a href="https://www.aitool365.com" class="ai365-link" target="_blank">
-            <i class="fas fa-robot"></i> AI365 导航
-        </a>
+        <div class="navbar-links">
+            <a class="navbar-link" id="scysLink">生财有术</a>
+            <a href="https://www.aitool365.com" class="ai365-link" target="_blank">
+                <i class="fas fa-robot"></i> AI365 导航
+            </a>
+        </div>
     </nav>
+
+    <!-- 生财有术模态框 -->
+    <div class="modal" id="scysModal">
+        <div class="modal-content">
+            <span class="close-modal" id="closeModal"><i class="fas fa-times"></i></span>
+            <img src="scys.jpg" alt="生财有术">
+        </div>
+    </div>
 
     <div class="container">
         <div class="app-wrapper">
@@ -629,6 +744,39 @@
             const rowsInput = document.getElementById('rows');
             const colsInput = document.getElementById('cols');
             const copiesInput = document.getElementById('copies');
+
+            // 生财有术模态框
+            const scysLink = document.getElementById('scysLink');
+            const scysModal = document.getElementById('scysModal');
+            const closeModal = document.getElementById('closeModal');
+
+            // 打开模态框
+            scysLink.addEventListener('click', function() {
+                scysModal.classList.add('show');
+                document.body.style.overflow = 'hidden'; // 防止背景滚动
+            });
+
+            // 关闭模态框
+            closeModal.addEventListener('click', function() {
+                scysModal.classList.remove('show');
+                document.body.style.overflow = '';
+            });
+
+            // 点击模态框外部关闭
+            scysModal.addEventListener('click', function(e) {
+                if (e.target === scysModal) {
+                    scysModal.classList.remove('show');
+                    document.body.style.overflow = '';
+                }
+            });
+
+            // ESC键关闭模态框
+            document.addEventListener('keydown', function(e) {
+                if (e.key === 'Escape' && scysModal.classList.contains('show')) {
+                    scysModal.classList.remove('show');
+                    document.body.style.overflow = '';
+                }
+            });
 
             const paperSizes = {
                 express: { width: '7cm', height: '16cm' },
