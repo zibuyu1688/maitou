@@ -67,11 +67,28 @@ body {
     margin-right: 0.75rem;
 }
 
-.navbar-logo span {
+.logo-text {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.2;
+    position: relative;
+}
+
+.brand-name {
     font-size: 1.25rem;
     font-weight: 700;
     color: var(--primary-color);
     letter-spacing: -0.025em;
+}
+
+.brand-slogan {
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: var(--primary-color);
+    letter-spacing: 0.01em;
+    width: 100%;
+    text-align: center;
+    margin-top: 2px;
 }
 
 .ai365-link {
@@ -491,6 +508,14 @@ input[type="range"]::-webkit-slider-thumb {
 
     .navbar-logo img {
         height: 2rem;
+    }
+    
+    .brand-name {
+        font-size: 1.1rem;
+    }
+    
+    .brand-slogan {
+        font-size: 0.75rem;
     }
 
     .ai365-link {
