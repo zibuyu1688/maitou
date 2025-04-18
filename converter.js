@@ -333,83 +333,243 @@ document.addEventListener('DOMContentLoaded', function() {
     const calculatorDisplay = document.getElementById('calculatorDisplay');
     const calcButtons = document.querySelectorAll('.calc-btn');
     
-    let currentInput = '';
-    let currentOperation = null;
-    let firstOperand = null;
+    // 语音控制相关变量
+    const voiceToggle = document.getElementById('voiceToggle');
+    const voiceVolume = document.getElementById('voiceVolume');
+    const voiceLanguage = document.getElementById('voiceLanguage');
+    let speechSynthesis = window.speechSynthesis;
+    let isSpeaking = false;
 
-    if (calculatorDisplay) {
-        calcButtons.forEach(button => {
-            button.addEventListener('click', () => {
-                const buttonType = button.getAttribute('data-type');
-                const buttonValue = button.textContent;
-                
-                switch(buttonType) {
-                    case 'number':
-                        currentInput += buttonValue;
-                        break;
-                    case 'decimal':
-                        if (!currentInput.includes('.')) {
-                            currentInput += '.';
-                        }
-                        break;
-                    case 'operator':
-                        if (currentInput !== '') {
-                            if (firstOperand === null) {
-                                firstOperand = parseFloat(currentInput);
-                            } else {
-                                const secondOperand = parseFloat(currentInput);
-                                firstOperand = performCalculation(firstOperand, secondOperand, currentOperation);
-                            }
-                            currentOperation = buttonValue;
-                            calculatorDisplay.value += ` ${buttonValue} `;
-                            currentInput = '';
-                            return;
-                        }
-                        break;
-                    case 'equal':
-                        if (currentInput !== '' && firstOperand !== null) {
-                            const secondOperand = parseFloat(currentInput);
-                            const result = performCalculation(firstOperand, secondOperand, currentOperation);
-                            calculatorDisplay.value = result;
-                            firstOperand = result;
-                            currentInput = result.toString();
-                            currentOperation = null;
-                            return;
-                        }
-                        break;
-                    case 'clear':
-                        currentInput = '';
-                        firstOperand = null;
-                        currentOperation = null;
-                        calculatorDisplay.value = '';
-                        return;
-                    case 'backspace':
-                        currentInput = currentInput.slice(0, -1);
-                        break;
-                    case 'percent':
-                        currentInput = (parseFloat(currentInput) / 100).toString();
-                        break;
-                }
-                
-                calculatorDisplay.value = currentInput;
-            });
-        });
+    let currentInput = '0';
+    let operator = null;
+    let previousInput = null;
+    let shouldResetDisplay = false;
+    
+    function updateDisplay() {
+        calculatorDisplay.value = currentInput;
     }
-
-    // 计算函数
-    function performCalculation(a, b, operation) {
-        switch(operation) {
-            case '+':
-                return a + b;
-            case '-':
-                return a - b;
-            case '*':
-                return a * b;
-            case '/':
-                if (b === 0) return 'Error';
-                return a / b;
-            default:
-                return b;
+    
+    function handleNumber(num) {
+        if (currentInput === '0' || shouldResetDisplay) {
+            currentInput = num;
+            shouldResetDisplay = false;
+        } else {
+            currentInput += num;
+        }
+        updateDisplay();
+        
+        // 如果启用了语音控制，报读按下的数字
+        if (voiceToggle.checked) {
+            speakText(num);
         }
     }
+    
+    function handleOperator(op) {
+        if (operator !== null && !shouldResetDisplay) {
+            calculate();
+        }
+        
+        previousInput = currentInput;
+        operator = op;
+        shouldResetDisplay = true;
+        
+        // 如果启用了语音控制，报读操作符
+        if (voiceToggle.checked) {
+            let operatorText = '';
+            switch(op) {
+                case '+': operatorText = '加'; break;
+                case '-': operatorText = '减'; break;
+                case '*': operatorText = '乘'; break;
+                case '/': operatorText = '除'; break;
+                default: operatorText = op;
+            }
+            speakText(operatorText);
+        }
+    }
+    
+    function calculate() {
+        let result;
+        const prev = parseFloat(previousInput);
+        const current = parseFloat(currentInput);
+        
+        if (isNaN(prev) || isNaN(current)) return;
+        
+        switch(operator) {
+            case '+':
+                result = prev + current;
+                break;
+            case '-':
+                result = prev - current;
+                break;
+            case '*':
+                result = prev * current;
+                break;
+            case '/':
+                if (current === 0) {
+                    result = '错误：除数不能为零';
+                    if (voiceToggle.checked) {
+                        speakText('错误，除数不能为零');
+                    }
+                } else {
+                    result = prev / current;
+                }
+                break;
+            default:
+                return;
+        }
+        
+        // 处理结果
+        if (typeof result === 'number') {
+            // 限制小数位数，避免JavaScript浮点数精度问题
+            result = parseFloat(result.toFixed(10)).toString();
+        }
+        
+        currentInput = result;
+        operator = null;
+        previousInput = null;
+        updateDisplay();
+        
+        // 如果启用了语音控制，报读计算结果
+        if (voiceToggle.checked && typeof result === 'number') {
+            speakText('等于' + result);
+        }
+    }
+    
+    function handleDecimal() {
+        if (shouldResetDisplay) {
+            currentInput = '0.';
+            shouldResetDisplay = false;
+        } else if (!currentInput.includes('.')) {
+            currentInput += '.';
+        }
+        updateDisplay();
+        
+        // 如果启用了语音控制，报读小数点
+        if (voiceToggle.checked) {
+            speakText('点');
+        }
+    }
+    
+    function handleClear() {
+        currentInput = '0';
+        previousInput = null;
+        operator = null;
+        shouldResetDisplay = false;
+        updateDisplay();
+        
+        // 如果启用了语音控制，报读清除
+        if (voiceToggle.checked) {
+            speakText('清除');
+        }
+    }
+    
+    function handleBackspace() {
+        if (currentInput.length === 1 || currentInput === '错误：除数不能为零') {
+            currentInput = '0';
+        } else {
+            currentInput = currentInput.slice(0, -1);
+        }
+        updateDisplay();
+        
+        // 如果启用了语音控制，报读退格
+        if (voiceToggle.checked) {
+            speakText('退格');
+        }
+    }
+    
+    function handlePercent() {
+        if (currentInput !== '0') {
+            currentInput = (parseFloat(currentInput) / 100).toString();
+            updateDisplay();
+            
+            // 如果启用了语音控制，报读百分比
+            if (voiceToggle.checked) {
+                speakText('百分之' + currentInput);
+            }
+        }
+    }
+    
+    // 语音报读功能
+    function speakText(text) {
+        // 如果当前正在发声，则取消
+        if (isSpeaking) {
+            speechSynthesis.cancel();
+        }
+        
+        const utterance = new SpeechSynthesisUtterance(text);
+        utterance.volume = voiceVolume.value;
+        
+        // 设置语言
+        utterance.lang = voiceLanguage.value;
+        
+        // 选择合适的语音
+        let voices = speechSynthesis.getVoices();
+        if (voices.length > 0) {
+            // 尝试找到与所选语言匹配的声音
+            let voice = voices.find(v => v.lang.includes(voiceLanguage.value.substring(0, 2)));
+            if (voice) {
+                utterance.voice = voice;
+            }
+        }
+        
+        // 开始朗读
+        isSpeaking = true;
+        utterance.onend = function() {
+            isSpeaking = false;
+        };
+        
+        speechSynthesis.speak(utterance);
+    }
+    
+    // 事件监听器
+    calcButtons.forEach(button => {
+        button.addEventListener('click', () => {
+            const buttonType = button.getAttribute('data-type');
+            const buttonValue = button.getAttribute('data-value');
+            
+            switch(buttonType) {
+                case 'number':
+                    handleNumber(buttonValue);
+                    break;
+                case 'operator':
+                    handleOperator(buttonValue);
+                    break;
+                case 'equal':
+                    calculate();
+                    break;
+                case 'decimal':
+                    handleDecimal();
+                    break;
+                case 'clear':
+                    handleClear();
+                    break;
+                case 'backspace':
+                    handleBackspace();
+                    break;
+                case 'percent':
+                    handlePercent();
+                    break;
+            }
+        });
+    });
+    
+    // 确保语音引擎加载
+    if (speechSynthesis) {
+        // 某些浏览器需要手动触发一次getVoices()来加载语音
+        speechSynthesis.getVoices();
+        
+        // Chrome需要等待voiceschanged事件
+        speechSynthesis.onvoiceschanged = function() {
+            speechSynthesis.getVoices();
+        };
+    } else {
+        // 如果不支持语音合成，禁用相关控件
+        if (voiceToggle) {
+            voiceToggle.disabled = true;
+            voiceToggle.parentNode.title = "您的浏览器不支持语音合成";
+        }
+    }
+    
+    // 初始化显示
+    updateDisplay();
 }); 

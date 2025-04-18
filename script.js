@@ -257,4 +257,355 @@ document.addEventListener('DOMContentLoaded', function() {
 
     // 初始化预览
     updatePreview();
+});
+
+// 计算器功能
+document.addEventListener('DOMContentLoaded', function() {
+  const calculatorDisplay = document.querySelector('.calculator-display');
+  const calculatorButtons = document.querySelectorAll('.calc-btn');
+  
+  if (!calculatorDisplay || calculatorButtons.length === 0) return;
+  
+  let currentInput = '0';
+  let previousInput = '';
+  let operation = null;
+  let shouldResetScreen = false;
+  
+  // 初始化显示
+  updateDisplay();
+  
+  // 添加按钮点击事件
+  calculatorButtons.forEach(button => {
+    button.addEventListener('click', () => {
+      // 获取按钮值
+      const value = button.textContent;
+      
+      if (!isNaN(value) || value === '.') {
+        inputNumber(value);
+      } else if (['+', '-', '×', '÷'].includes(value)) {
+        handleOperator(value);
+      } else if (value === '=') {
+        calculate();
+      } else if (value === 'C') {
+        clear();
+      } else if (value === '⌫') {
+        backspace();
+      }
+      
+      updateDisplay();
+    });
+  });
+  
+  // 处理数字输入
+  function inputNumber(number) {
+    if (currentInput === '0' || shouldResetScreen) {
+      currentInput = number;
+      shouldResetScreen = false;
+    } else {
+      // 避免多个小数点
+      if (number === '.' && currentInput.includes('.')) return;
+      currentInput += number;
+    }
+  }
+  
+  // 处理运算符
+  function handleOperator(op) {
+    if (operation !== null) calculate();
+    
+    previousInput = currentInput;
+    operation = op;
+    shouldResetScreen = true;
+  }
+  
+  // 执行计算
+  function calculate() {
+    if (operation === null || shouldResetScreen) return;
+    
+    let result = 0;
+    const prev = parseFloat(previousInput);
+    const current = parseFloat(currentInput);
+    
+    switch (operation) {
+      case '+':
+        result = prev + current;
+        break;
+      case '-':
+        result = prev - current;
+        break;
+      case '×':
+        result = prev * current;
+        break;
+      case '÷':
+        result = prev / current;
+        break;
+      default:
+        return;
+    }
+    
+    // 处理特殊情况如除以零
+    if (!isFinite(result)) {
+      currentInput = '错误';
+    } else {
+      // 限制小数位数，避免浮点精度问题
+      currentInput = result.toString().length > 12 ? result.toFixed(8) : result.toString();
+    }
+    
+    operation = null;
+    shouldResetScreen = true;
+  }
+  
+  // 清空计算器
+  function clear() {
+    currentInput = '0';
+    previousInput = '';
+    operation = null;
+    shouldResetScreen = false;
+  }
+  
+  // 退格功能
+  function backspace() {
+    if (currentInput.length === 1 || currentInput === '错误') {
+      currentInput = '0';
+    } else {
+      currentInput = currentInput.slice(0, -1);
+    }
+  }
+  
+  // 更新显示
+  function updateDisplay() {
+    // 限制显示长度，避免溢出
+    let displayValue = currentInput;
+    if (displayValue.length > 10) {
+      displayValue = parseFloat(displayValue).toExponential(6);
+    }
+    calculatorDisplay.value = displayValue;
+  }
+  
+  // 添加键盘支持
+  document.addEventListener('keydown', function(event) {
+    // 检查计算器是否可见
+    if (!calculatorDisplay.closest('.calculator-container').offsetParent) return;
+    
+    const key = event.key;
+    
+    // 数字和小数点
+    if (!isNaN(key) || key === '.') {
+      event.preventDefault();
+      inputNumber(key);
+      updateDisplay();
+    }
+    
+    // 运算符
+    if (['+', '-'].includes(key)) {
+      event.preventDefault();
+      handleOperator(key);
+      updateDisplay();
+    }
+    
+    if (key === '*') {
+      event.preventDefault();
+      handleOperator('×');
+      updateDisplay();
+    }
+    
+    if (key === '/') {
+      event.preventDefault();
+      handleOperator('÷');
+      updateDisplay();
+    }
+    
+    // 计算结果 (Enter 键)
+    if (key === 'Enter' || key === '=') {
+      event.preventDefault();
+      calculate();
+      updateDisplay();
+    }
+    
+    // 清空 (Escape 键)
+    if (key === 'Escape') {
+      event.preventDefault();
+      clear();
+      updateDisplay();
+    }
+    
+    // 退格
+    if (key === 'Backspace') {
+      event.preventDefault();
+      backspace();
+      updateDisplay();
+    }
+  });
+});
+
+// 语音控制功能
+document.addEventListener('DOMContentLoaded', function() {
+  const speechToggle = document.querySelector('.speech-toggle');
+  const volumeSlider = document.querySelector('.volume-slider');
+  const languageSelect = document.querySelector('.language-select');
+  
+  if (!speechToggle || !volumeSlider || !languageSelect) return;
+  
+  let speechEnabled = false;
+  let volume = 1;
+  let language = 'zh-CN';
+  let synthesis = window.speechSynthesis;
+  let recognition = null;
+  
+  // 初始化语音识别功能
+  if ('SpeechRecognition' in window || 'webkitSpeechRecognition' in window) {
+    recognition = new (window.SpeechRecognition || window.webkitSpeechRecognition)();
+    recognition.continuous = true;
+    recognition.interimResults = true;
+    recognition.lang = language;
+    
+    recognition.onresult = function(event) {
+      const transcript = Array.from(event.results)
+        .map(result => result[0])
+        .map(result => result.transcript)
+        .join('');
+      
+      // 处理语音命令
+      processVoiceCommand(transcript.toLowerCase());
+    };
+    
+    recognition.onerror = function(event) {
+      console.error('语音识别错误:', event.error);
+      // 如果出错，尝试重新启动识别
+      if (speechEnabled) {
+        setTimeout(() => {
+          try {
+            recognition.start();
+          } catch(e) {}
+        }, 1000);
+      }
+    };
+  }
+  
+  // 切换语音功能
+  speechToggle.addEventListener('change', function() {
+    speechEnabled = this.checked;
+    
+    if (speechEnabled && recognition) {
+      try {
+        recognition.start();
+        speak('语音控制已启动');
+      } catch(e) {
+        console.log('语音识别已经启动');
+      }
+    } else if (recognition) {
+      try {
+        recognition.stop();
+        speak('语音控制已关闭');
+      } catch(e) {
+        console.log('语音识别已经停止');
+      }
+    }
+  });
+  
+  // 调整音量
+  volumeSlider.addEventListener('input', function() {
+    volume = this.value;
+  });
+  
+  // 更改语言
+  languageSelect.addEventListener('change', function() {
+    language = this.value;
+    if (recognition) {
+      recognition.lang = language;
+      
+      // 需要重启语音识别以应用新语言
+      if (speechEnabled) {
+        try {
+          recognition.stop();
+          setTimeout(() => recognition.start(), 100);
+        } catch(e) {}
+      }
+    }
+  });
+  
+  // 播放语音
+  function speak(text) {
+    if (!synthesis) return;
+    
+    // 取消当前正在播放的语音
+    synthesis.cancel();
+    
+    const utterance = new SpeechSynthesisUtterance(text);
+    utterance.volume = volume;
+    utterance.lang = language;
+    
+    // 根据不同语言选择合适的声音
+    const voices = synthesis.getVoices();
+    for (let voice of voices) {
+      if (voice.lang.includes(language.substring(0, 2))) {
+        utterance.voice = voice;
+        break;
+      }
+    }
+    
+    synthesis.speak(utterance);
+  }
+  
+  // 处理语音命令
+  function processVoiceCommand(command) {
+    // 打印命令
+    const calculatorContainer = document.querySelector('.calculator-container');
+    const calculatorDisplay = document.querySelector('.calculator-display');
+    
+    if (!calculatorContainer || !calculatorDisplay) return;
+    
+    // 简单的计算器命令处理
+    if (command.includes('打开计算器') || command.includes('显示计算器')) {
+      calculatorContainer.style.display = 'block';
+      speak('计算器已打开');
+    } else if (command.includes('关闭计算器') || command.includes('隐藏计算器')) {
+      calculatorContainer.style.display = 'none';
+      speak('计算器已关闭');
+    } else if (command.includes('清空计算器') || command.includes('重置计算器')) {
+      // 触发清除按钮点击
+      document.querySelector('.calc-btn[data-action="clear"]')?.click();
+      speak('计算器已重置');
+    } else if (command.includes('计算') || command.includes('等于')) {
+      // 触发等于按钮点击
+      document.querySelector('.calc-btn.equal')?.click();
+      speak('计算结果是' + calculatorDisplay.value);
+    }
+    
+    // 示例：允许通过语音输入数字和操作
+    // 数字识别
+    const numbers = ['零', '一', '二', '三', '四', '五', '六', '七', '八', '九', '点'];
+    const numberMap = {
+      '零': '0', '一': '1', '二': '2', '三': '3', '四': '4',
+      '五': '5', '六': '6', '七': '7', '八': '8', '九': '9',
+      '点': '.'
+    };
+    
+    for (let num of numbers) {
+      if (command.includes(num)) {
+        // 触发对应数字按钮点击
+        document.querySelector(`.calc-btn[data-value="${numberMap[num]}"]`)?.click();
+      }
+    }
+    
+    // 运算符识别
+    if (command.includes('加') || command.includes('加上')) {
+      document.querySelector('.calc-btn[data-value="+"]')?.click();
+    } else if (command.includes('减') || command.includes('减去')) {
+      document.querySelector('.calc-btn[data-value="-"]')?.click();
+    } else if (command.includes('乘') || command.includes('乘以')) {
+      document.querySelector('.calc-btn[data-value="×"]')?.click();
+    } else if (command.includes('除') || command.includes('除以')) {
+      document.querySelector('.calc-btn[data-value="÷"]')?.click();
+    }
+  }
+  
+  // 语音合成初始化
+  if (synthesis) {
+    // 在某些浏览器中需要等待语音列表加载
+    if (synthesis.getVoices().length === 0) {
+      synthesis.addEventListener('voiceschanged', function() {
+        // 语音列表已加载
+      });
+    }
+  }
 }); 

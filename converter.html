@@ -333,34 +333,54 @@
                                 </div>
                             </div>
                             <div class="card-body">
+                                <div class="voice-control">
+                                    <div class="voice-toggle">
+                                        <label class="toggle-switch">
+                                            <input type="checkbox" id="voiceToggle" checked>
+                                            <span class="toggle-slider"></span>
+                                        </label>
+                                        <label for="voiceToggle">语音播报</label>
+                                    </div>
+                                    <div class="voice-volume">
+                                        <label for="voiceVolume">音量：</label>
+                                        <input type="range" id="voiceVolume" min="0" max="1" step="0.1" value="0.8" class="voice-volume-slider">
+                                    </div>
+                                    <div class="voice-language">
+                                        <label for="voiceLanguage">语言：</label>
+                                        <select id="voiceLanguage">
+                                            <option value="zh-CN" selected>中文</option>
+                                            <option value="en-US">英文</option>
+                                        </select>
+                                    </div>
+                                </div>
                                 <div class="input-group">
                                     <label for="calculatorDisplay">计算式：</label>
                                     <input type="text" id="calculatorDisplay" class="calculator-display" readonly>
                                 </div>
                                 <div class="calculator-grid">
-                                    <button class="calc-btn" data-type="clear">C</button>
-                                    <button class="calc-btn" data-type="backspace">⌫</button>
-                                    <button class="calc-btn" data-type="percent">%</button>
-                                    <button class="calc-btn operator" data-type="operator">/</button>
+                                    <button class="calc-btn" data-type="clear"><span>C</span></button>
+                                    <button class="calc-btn" data-type="backspace"><span>⌫</span></button>
+                                    <button class="calc-btn" data-type="percent"><span>%</span></button>
+                                    <button class="calc-btn operator" data-type="operator" data-value="/"><span>/</span></button>
                                     
-                                    <button class="calc-btn number" data-type="number">7</button>
-                                    <button class="calc-btn number" data-type="number">8</button>
-                                    <button class="calc-btn number" data-type="number">9</button>
-                                    <button class="calc-btn operator" data-type="operator">*</button>
+                                    <button class="calc-btn number" data-type="number" data-value="7"><span>7</span></button>
+                                    <button class="calc-btn number" data-type="number" data-value="8"><span>8</span></button>
+                                    <button class="calc-btn number" data-type="number" data-value="9"><span>9</span></button>
+                                    <button class="calc-btn operator" data-type="operator" data-value="*"><span>*</span></button>
                                     
-                                    <button class="calc-btn number" data-type="number">4</button>
-                                    <button class="calc-btn number" data-type="number">5</button>
-                                    <button class="calc-btn number" data-type="number">6</button>
-                                    <button class="calc-btn operator" data-type="operator">-</button>
+                                    <button class="calc-btn number" data-type="number" data-value="4"><span>4</span></button>
+                                    <button class="calc-btn number" data-type="number" data-value="5"><span>5</span></button>
+                                    <button class="calc-btn number" data-type="number" data-value="6"><span>6</span></button>
+                                    <button class="calc-btn operator" data-type="operator" data-value="-"><span>-</span></button>
                                     
-                                    <button class="calc-btn number" data-type="number">1</button>
-                                    <button class="calc-btn number" data-type="number">2</button>
-                                    <button class="calc-btn number" data-type="number">3</button>
-                                    <button class="calc-btn operator" data-type="operator">+</button>
+                                    <button class="calc-btn number" data-type="number" data-value="1"><span>1</span></button>
+                                    <button class="calc-btn number" data-type="number" data-value="2"><span>2</span></button>
+                                    <button class="calc-btn number" data-type="number" data-value="3"><span>3</span></button>
+                                    <button class="calc-btn operator" data-type="operator" data-value="+"><span>+</span></button>
                                     
-                                    <button class="calc-btn number" data-type="number">0</button>
-                                    <button class="calc-btn" data-type="decimal">.</button>
-                                    <button class="calc-btn equal" data-type="equal">=</button>
+                                    <button class="calc-btn number" data-type="number" data-value="0"><span>0</span></button>
+                                    <button class="calc-btn" data-type="decimal" data-value="."><span>.</span></button>
+                                    <button class="calc-btn equal" data-type="equal"><span>=</span></button>
                                 </div>
                             </div>
                         </div>
