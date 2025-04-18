@@ -273,10 +273,12 @@ document.addEventListener('DOMContentLoaded', function() {
     
     // 更新纸张尺寸配置
     const paperSizes = {
-        // 快递面单尺寸
+        // 常用标签尺寸
         express: { width: '7cm', height: '16cm' },
         express10x15: { width: '10cm', height: '15cm' },
         express15x15: { width: '15cm', height: '15cm' },
+        product: { width: '5cm', height: '8cm' },
+        price: { width: '3cm', height: '5cm' },
         
         // 标准纸张尺寸
         a4: { width: '21cm', height: '29.7cm' },
@@ -284,9 +286,10 @@ document.addEventListener('DOMContentLoaded', function() {
         a6: { width: '10.5cm', height: '14.8cm' },
         b5: { width: '17.6cm', height: '25cm' },
         
-        // 常用卡片尺寸
+        // 商业卡片尺寸
         businessCard: { width: '9cm', height: '5cm' },
-        postcard: { width: '14.8cm', height: '10cm' }
+        postcard: { width: '14.8cm', height: '10cm' },
+        smallCard: { width: '7cm', height: '4cm' }
     };
 
     // 打开模态框

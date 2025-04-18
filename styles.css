@@ -1579,4 +1579,20 @@ input:checked + .slider:before {
     .terms-modal-content {
         padding: 1.5rem;
     }
+}
+
+/* 标签提示样式 */
+.label-tip {
+    font-size: 0.75rem;
+    color: var(--text-light);
+    font-weight: normal;
+    margin-left: 0.5rem;
+}
+
+@media screen and (max-width: 768px) {
+    .label-tip {
+        display: block;
+        margin-left: 0;
+        margin-top: 0.25rem;
+    }
 } 

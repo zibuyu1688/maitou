@@ -3,12 +3,12 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Print Mark Generator | Mark Print Tool | Shipping Label Maker</title>
-    <meta name="description" content="Free online print mark generator and shipping label maker. Create and print marks, labels for packages, shipping marks. Easy to use mark printing tool.">
-    <meta name="keywords" content="print mark, mark print, shipping label, label maker, print label, package mark, mark generator">
+    <title>标签打印专家 | 唛头侠 - 多功能标签打印工具</title>
+    <meta name="description" content="免费在线标签打印工具。轻松创建和打印唛头、快递标签、物流标签、产品标签、价格标签等各种商业标签。简单易用的多功能标签打印解决方案。">
+    <meta name="keywords" content="标签打印,唛头打印,快递标签,物流标签,产品标签,价格标签,条码标签,标签生成器,打印工具">
     <meta name="robots" content="index, follow">
-    <meta property="og:title" content="Print Mark Generator | Shipping Label Maker">
-    <meta property="og:description" content="Free online print mark generator and shipping label maker. Create and print marks easily.">
+    <meta property="og:title" content="标签打印专家 | 多功能标签打印工具">
+    <meta property="og:description" content="免费在线标签打印工具。轻松创建和打印各种商业标签，满足多样化的标签打印需求。">
     <meta property="og:type" content="website">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -50,8 +50,8 @@
     <div class="container">
         <div class="app-wrapper">
             <div class="app-header">
-                <h1>Print Mark Generator | 唛头打印工具</h1>
-                <p class="app-subtitle">快速创建、自定义和打印装箱唛头</p>
+                <h1>多功能标签打印工具 | 唛头侠</h1>
+                <p class="app-subtitle">快速创建、自定义和打印唛头、快递标签、产品标签及各类商业标签</p>
             </div>
 
             <div class="main-content">
@@ -61,7 +61,7 @@
                             <i class="fas fa-sliders-h"></i>
                             <div>
                                 <h2 class="card-title">参数设置</h2>
-                                <span class="section-subtitle">自定义您的唛头打印参数</span>
+                                <span class="section-subtitle">自定义您的标签打印参数</span>
                             </div>
                         </div>
                         <div class="card-body">
@@ -81,13 +81,22 @@
                                     </button>
                                 </div>
                                 <div class="input-group content-panel active" id="text-content-panel">
-                                    <label for="content">Mark Content | 唛头内容：</label>
-                                    <textarea id="content" placeholder="请在此输入唛头内容..."></textarea>
+                                    <label for="content">标签内容：<span class="label-tip">(适用于唛头、产品说明、价格标签等)</span></label>
+                                    <textarea id="content" placeholder="请在此输入标签内容...
+- 唛头示例: ABC123
+- 产品标签示例: 商品名称: 纯棉T恤 规格: XL 
+- 快递标签示例: 收件人: 王五 快递单号: SF1234567890"></textarea>
                                 </div>
                                 <div class="input-group content-panel" id="table-content-panel" style="display: none;">
-                                    <label for="tableContent">表格版唛头内容：</label>
+                                    <label for="tableContent">表格版标签内容：<span class="label-tip">(适用于产品参数、价格表、商品编号等)</span></label>
                                     <div class="input-group">
-                                        <textarea id="bulkPasteArea" placeholder="在此粘贴多行唛头内容，点击下方按钮自动处理..." style="margin-bottom: 0.75rem;"></textarea>
+                                        <textarea id="bulkPasteArea" placeholder="在此粘贴多行标签内容，点击下方按钮自动处理...
+- 商品编号示例: 
+SKU: A12345
+品名: 苹果手机
+规格: 128G
+颜色: 黑色
+价格: ¥5999"></textarea>
                                         <button type="button" id="processBulkBtn" class="btn btn-primary" style="margin-bottom: 1rem;">
                                             <i class="fas fa-magic"></i> 自动处理
                                         </button>
@@ -113,7 +122,7 @@
                                     </div>
                                 </div>
                                 <div class="input-group content-panel" id="image-text-content-panel" style="display: none;">
-                                    <label>图文版唛头内容：</label>
+                                    <label>图文版标签内容：<span class="label-tip">(适用于商品标签、产品介绍、品牌标签等)</span></label>
                                     <div class="image-text-container">
                                         <div class="image-position-toggle">
                                             <span>图片位置：</span>
@@ -145,7 +154,7 @@
                                         </div>
                                         <div class="text-input-section">
                                             <div class="input-group">
-                                                <textarea id="imageTextBulkPasteArea" placeholder="在此粘贴多行唛头内容，点击下方按钮自动处理..." style="margin-bottom: 0.75rem;"></textarea>
+                                                <textarea id="imageTextBulkPasteArea" placeholder="在此粘贴多行标签内容，点击下方按钮自动处理..." style="margin-bottom: 0.75rem;"></textarea>
                                                 <button type="button" id="processImageTextBulkBtn" class="btn btn-primary" style="margin-bottom: 1rem;">
                                                     <i class="fas fa-magic"></i> 自动处理
                                                 </button>
@@ -173,12 +182,14 @@
                                     </div>
                                 </div>
                                 <div class="input-group">
-                                    <label for="paperSize">Paper Size | 纸张尺寸：</label>
+                                    <label for="paperSize">标签尺寸：</label>
                                     <select id="paperSize">
-                                        <optgroup label="快递面单尺寸">
-                                            <option value="express">快递面单 (7cm x 16cm)</option>
-                                            <option value="express10x15">快递面单 (10cm x 15cm)</option>
-                                            <option value="express15x15">快递面单 (15cm x 15cm)</option>
+                                        <optgroup label="常用标签尺寸">
+                                            <option value="express">物流标签 (7cm x 16cm)</option>
+                                            <option value="express10x15">快递标签 (10cm x 15cm)</option>
+                                            <option value="express15x15">唛头标签 (15cm x 15cm)</option>
+                                            <option value="product">产品标签 (5cm x 8cm)</option>
+                                            <option value="price">价格标签 (3cm x 5cm)</option>
                                         </optgroup>
                                         <optgroup label="标准纸张尺寸">
                                             <option value="a4">A4 (21cm x 29.7cm)</option>
@@ -186,9 +197,10 @@
                                             <option value="a6">A6 (10.5cm x 14.8cm)</option>
                                             <option value="b5">B5 (17.6cm x 25cm)</option>
                                         </optgroup>
-                                        <optgroup label="常用卡片尺寸">
+                                        <optgroup label="商业卡片尺寸">
                                             <option value="businessCard">名片 (9cm x 5cm)</option>
                                             <option value="postcard">明信片 (14.8cm x 10cm)</option>
+                                            <option value="smallCard">小卡片 (7cm x 4cm)</option>
                                         </optgroup>
                                         <optgroup label="自定义尺寸">
                                             <option value="custom">自定义尺寸</option>
@@ -398,7 +410,7 @@
                 </div>
                 <div class="footer-section">
                     <h4>关于</h4>
-                    <p>唛头侠 - 您的专业唛头打印工具</p>
+                    <p>唛头侠 - 您的多功能标签打印专家，支持唛头、快递标签、产品标签、价格标签等多种标签打印需求</p>
                 </div>
             </div>
             <div class="footer-bottom">
@@ -414,10 +426,10 @@
             <h2>隐私条款</h2>
             <div class="terms-content">
                 <h3>信息收集</h3>
-                <p>唛头侠（Mark Print）重视您的隐私。我们的网站不会收集和存储您的个人信息，所有唛头内容均在您的本地设备上处理。</p>
+                <p>唛头侠（Mark Print）重视您的隐私。我们的网站不会收集和存储您的个人信息，所有标签内容均在您的本地设备上处理。</p>
                 
                 <h3>数据安全</h3>
-                <p>您输入的唛头内容和上传的图片仅存储在您的浏览器会话中，当您关闭页面后这些数据将被清除，不会上传到任何服务器。</p>
+                <p>您输入的内容和上传的图片仅存储在您的浏览器会话中，当您关闭页面后这些数据将被清除，不会上传到任何服务器。</p>
                 
                 <h3>Cookie使用</h3>
                 <p>我们使用本地存储（localStorage）来保存您的偏好设置，如纸张大小、字体大小等，以便您下次访问时获得更好的体验。</p>
@@ -444,10 +456,10 @@
                 <p>使用唛头侠（Mark Print）网站，即表示您同意遵守这些条款和条件。如果您不同意这些条款，请不要使用我们的网站。</p>
                 
                 <h3>服务内容</h3>
-                <p>唛头侠提供唛头设计和打印服务，允许用户创建、自定义和打印装箱唛头。我们保留随时修改或终止服务的权利，恕不另行通知。</p>
+                <p>唛头侠提供标签设计和打印服务，允许用户创建、自定义和打印标签。我们保留随时修改或终止服务的权利，恕不另行通知。</p>
                 
                 <h3>用户责任</h3>
-                <p>使用我们的服务创建的唛头内容应当遵守相关法律法规。用户对自己创建的内容负全部责任，不得使用本工具创建违法或侵权内容。</p>
+                <p>使用我们的服务创建的内容应当遵守相关法律法规。用户对自己创建的内容负全部责任，不得使用本工具创建违法或侵权内容。</p>
                 
                 <h3>知识产权</h3>
                 <p>唛头侠的所有元素（包括但不限于文本、图形、徽标、图标和软件）受版权、商标和其他知识产权法律保护。用户不得复制、修改、创建衍生作品、公开展示或以其他方式利用网站内容，除非获得明确授权。</p>
