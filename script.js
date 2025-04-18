@@ -557,47 +557,70 @@ document.addEventListener('DOMContentLoaded', function() {
         const copies = parseInt(copiesInput.value);
         const isLandscape = landscapeRadio.checked;
         const size = getPaperSize();
-        
-        // 直接打开打印窗口，无论是移动设备还是桌面设备
-        const printWindow = window.open('', '_blank');
         const fontSize = fontSizeInput.value;
         
-        let html = generateLabelHtml(rows, cols, copies, isLandscape, size, fontSize, true);
-        printWindow.document.write(html);
-        printWindow.document.close();
+        // 检测是否为移动设备
+        const isMobile = /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent);
         
-        // 尝试强制触发打印对话框
-        setTimeout(() => {
-            try {
-                printWindow.focus(); // 确保窗口获得焦点
-                printWindow.print();
-            } catch (e) {
-                console.error('打印对话框调用失败:', e);
-                alert('请手动点击浏览器的打印按钮进行打印');
-            }
-        }, 500);
+        if (isMobile) {
+            // 移动设备显示预览窗口
+            const printWindow = window.open('', '_blank');
+            let html = generateLabelHtml(rows, cols, copies, isLandscape, size, fontSize);
+            printWindow.document.write(html);
+            printWindow.document.close();
+        } else {
+            // 桌面设备直接调用打印
+            const printFrame = document.createElement('iframe');
+            printFrame.style.position = 'fixed';
+            printFrame.style.right = '0';
+            printFrame.style.bottom = '0';
+            printFrame.style.width = '0';
+            printFrame.style.height = '0';
+            printFrame.style.border = '0';
+            
+            document.body.appendChild(printFrame);
+            
+            const frameWindow = printFrame.contentWindow;
+            const frameDoc = frameWindow.document;
+            
+            // 生成不带控制区的HTML
+            frameDoc.open();
+            frameDoc.write(generatePrintHtml(rows, cols, copies, isLandscape, size, fontSize));
+            frameDoc.close();
+            
+            // 等待图片和样式加载完成后打印
+            setTimeout(function() {
+                try {
+                    frameWindow.focus();
+                    frameWindow.print();
+                    
+                    // 打印完成后移除iframe
+                    setTimeout(function() {
+                        document.body.removeChild(printFrame);
+                    }, 1000);
+                } catch (e) {
+                    console.error('打印调用失败:', e);
+                    // 如果直接打印失败，回退到新窗口打印
+                    const printWindow = window.open('', '_blank');
+                    let html = generateLabelHtml(rows, cols, copies, isLandscape, size, fontSize);
+                    printWindow.document.write(html);
+                    printWindow.document.close();
+                }
+            }, 500);
+        }
     });
 
-    // 生成标签HTML
-    function generateLabelHtml(rows, cols, copies, isLandscape, size, fontSize, forPrinting) {
+    // 生成不带控制UI的纯打印HTML
+    function generatePrintHtml(rows, cols, copies, isLandscape, size, fontSize) {
         let html = `
             <html>
             <head>
-                <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-                <title>标签打印</title>
+                <meta name="viewport" content="width=device-width, initial-scale=1.0">
+                <title>打印标签</title>
                 <style>
                     @page {
                         size: ${isLandscape ? size.height : size.width} ${isLandscape ? size.width : size.height};
                         margin: 0;
-                    }
-                    @media print {
-                        body {
-                            margin: 0;
-                            padding: 0;
-                        }
-                        .print-action {
-                            display: none;
-                        }
                     }
                     body {
                         margin: 0;
@@ -608,20 +631,6 @@ document.addEventListener('DOMContentLoaded', function() {
                     .container {
                         padding: 0;
                         max-width: 100%;
-                    }
-                    .print-action {
-                        position: fixed;
-                        top: 10px;
-                        right: 10px;
-                        z-index: 9999;
-                        background-color: #2563eb;
-                        color: white;
-                        border: none;
-                        border-radius: 5px;
-                        padding: 10px 15px;
-                        cursor: pointer;
-                        font-weight: bold;
-                        box-shadow: 0 2px 5px rgba(0,0,0,0.2);
                     }
                     .page {
                         width: ${isLandscape ? size.height : size.width};
@@ -668,15 +677,9 @@ document.addEventListener('DOMContentLoaded', function() {
                         flex-direction: column;
                     }
                 </style>
-                <script>
-                    function printContent() {
-                        window.print();
-                    }
-                </script>
             </head>
             <body>
-            <div class="container">
-            <button class="print-action" onclick="printContent()">点击打印</button>`;
+            <div class="container">`;
 
         for (let copy = 0; copy < copies; copy++) {
             html += '<div class="page">';
@@ -749,6 +752,237 @@ document.addEventListener('DOMContentLoaded', function() {
         }
 
         html += '</div></body></html>';
+        return html;
+    }
+
+    // 生成带控制UI的HTML（为移动设备准备）
+    function generateLabelHtml(rows, cols, copies, isLandscape, size, fontSize) {
+        let html = `
+            <html>
+            <head>
+                <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+                <title>标签打印</title>
+                <style>
+                    @page {
+                        size: ${isLandscape ? size.height : size.width} ${isLandscape ? size.width : size.height};
+                        margin: 0;
+                    }
+                    @media print {
+                        body {
+                            margin: 0;
+                            padding: 0;
+                        }
+                        .no-print {
+                            display: none !important;
+                        }
+                    }
+                    body {
+                        margin: 0;
+                        padding: 0;
+                        background-color: white;
+                        font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Microsoft YaHei', sans-serif;
+                    }
+                    .container {
+                        padding: 0;
+                        max-width: 100%;
+                    }
+                    .print-controls {
+                        position: fixed;
+                        top: 0;
+                        left: 0;
+                        right: 0;
+                        background-color: #2563eb;
+                        color: white;
+                        padding: 10px;
+                        text-align: center;
+                        z-index: 9999;
+                        box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+                    }
+                    .print-btn {
+                        background-color: white;
+                        color: #2563eb;
+                        border: none;
+                        border-radius: 5px;
+                        padding: 10px 20px;
+                        margin: 5px;
+                        cursor: pointer;
+                        font-weight: bold;
+                        font-size: 16px;
+                    }
+                    .back-btn {
+                        background-color: rgba(255,255,255,0.2);
+                        color: white;
+                        border: 1px solid white;
+                        border-radius: 5px;
+                        padding: 10px 20px;
+                        margin: 5px;
+                        cursor: pointer;
+                        font-size: 16px;
+                    }
+                    .content-area {
+                        margin-top: 60px;
+                    }
+                    .page {
+                        width: ${isLandscape ? size.height : size.width};
+                        height: ${isLandscape ? size.width : size.height};
+                        display: grid;
+                        grid-template-columns: repeat(${cols}, 1fr);
+                        grid-template-rows: repeat(${rows}, 1fr);
+                        page-break-after: always;
+                        margin: 0 auto 20px;
+                        border: 1px solid #eee;
+                    }
+                    .cell {
+                        display: flex;
+                        align-items: center;
+                        justify-content: center;
+                        text-align: center;
+                        font-size: ${fontSize}px;
+                        padding: 5px;
+                        border: 1px dashed #ddd;
+                    }
+                    .table-content {
+                        width: 100%;
+                        display: flex;
+                        flex-direction: column;
+                    }
+                    .table-content-row {
+                        padding: 3px 0;
+                        white-space: nowrap;
+                        overflow: hidden;
+                        text-overflow: ellipsis;
+                    }
+                    .image-container {
+                        width: 100%;
+                        margin-bottom: 0.5rem;
+                        display: flex;
+                        justify-content: center;
+                        align-items: center;
+                    }
+                    .label-image {
+                        max-width: 90%;
+                        max-height: 120px;
+                        object-fit: contain;
+                    }
+                    .image-text-cell {
+                        flex-direction: column;
+                    }
+                    .print-tips {
+                        padding: 10px;
+                        background-color: #f8f9fa;
+                        margin: 10px auto;
+                        max-width: 600px;
+                        border-radius: 5px;
+                        text-align: center;
+                        font-size: 14px;
+                        color: #555;
+                    }
+                </style>
+            </head>
+            <body>
+            <div class="print-controls no-print">
+                <button class="print-btn" id="printButton">点击打印标签</button>
+                <button class="back-btn" id="backButton">返回编辑</button>
+                <div class="print-tips">如果点击打印按钮无响应，请尝试使用浏览器的打印功能（通常在菜单中）</div>
+            </div>
+            <div class="container">
+            <div class="content-area">`;
+
+        for (let copy = 0; copy < copies; copy++) {
+            html += '<div class="page">';
+            
+            switch(currentContentType) {
+                case 'text':
+                    // 文字版打印
+                    const content = contentInput.value;
+                    for (let i = 0; i < rows * cols; i++) {
+                        html += `<div class="cell">${content}</div>`;
+                    }
+                    break;
+                    
+                case 'table':
+                    // 表格版打印
+                    const tableContent = getTableContent();
+                    for (let i = 0; i < rows * cols; i++) {
+                        html += `<div class="cell"><div class="table-content">`;
+                        
+                        tableContent.forEach(rowText => {
+                            html += `<div class="table-content-row">${rowText}</div>`;
+                        });
+                        
+                        html += `</div></div>`;
+                    }
+                    break;
+                    
+                case 'image-text':
+                    // 图文版打印
+                    const imageTextContent = getImageTextContent();
+                    imagePosition = imageBottomRadio.checked ? 'bottom' : 'top';
+                    
+                    for (let i = 0; i < rows * cols; i++) {
+                        html += `<div class="cell image-text-cell">`;
+                        
+                        // 根据选择的位置添加图片和文字
+                        if (imagePosition === 'top' && uploadedImage) {
+                            // 图片在上方
+                            html += `<div class="image-container">
+                                <img src="${uploadedImage}" alt="Label Image" class="label-image">
+                            </div>`;
+                            
+                            // 添加文本内容
+                            html += `<div class="table-content">`;
+                            imageTextContent.forEach(rowText => {
+                                html += `<div class="table-content-row">${rowText}</div>`;
+                            });
+                            html += `</div>`;
+                        } else {
+                            // 文字在上方或没有图片
+                            html += `<div class="table-content">`;
+                            imageTextContent.forEach(rowText => {
+                                html += `<div class="table-content-row">${rowText}</div>`;
+                            });
+                            html += `</div>`;
+                            
+                            if (uploadedImage) {
+                                html += `<div class="image-container">
+                                    <img src="${uploadedImage}" alt="Label Image" class="label-image">
+                                </div>`;
+                            }
+                        }
+                        
+                        html += `</div>`;
+                    }
+                    break;
+            }
+            
+            html += '</div>';
+        }
+
+        html += `</div></div>
+        <script>
+            // 等待页面完全加载后绑定事件
+            document.addEventListener('DOMContentLoaded', function() {
+                document.getElementById('printButton').addEventListener('click', function() {
+                    // 尝试多种打印方法
+                    setTimeout(function() {
+                        window.print();
+                    }, 300);
+                });
+                
+                document.getElementById('backButton').addEventListener('click', function() {
+                    window.close();
+                });
+                
+                // 自动触发打印对话框（仅桌面设备）
+                if (!(/Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent))) {
+                    // 在桌面设备上短暂延迟后自动打印
+                    setTimeout(function() {
+                        window.print();
+                    }, 500);
+                }
+            });
+        </script>
+        </body></html>`;
         return html;
     }
 
