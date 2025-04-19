@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="zh-CN" id="htmlRoot">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
@@ -15,6 +15,15 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="styles.css">
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-DLVYL2KWW2"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+
+      gtag('config', 'G-DLVYL2KWW2');
+    </script>
 </head>
 <body>
     <!-- 导航栏 -->
@@ -39,6 +48,13 @@
             <a href="https://www.aitool365.com" class="ai365-link" target="_blank">
                 <i class="fas fa-robot"></i> AI365 导航
             </a>
+            <div class="language-selector">
+                <i class="fas fa-globe"></i>
+                <select id="languageSelect" style="cursor: pointer; z-index: 1000;">
+                    <option value="zh-CN">中文</option>
+                    <option value="en-US">English</option>
+                </select>
+            </div>
         </div>
     </nav>
 
@@ -53,8 +69,8 @@
     <div class="container">
         <div class="app-wrapper">
             <div class="app-header">
-                <h1>多功能标签打印工具 | 唛头侠</h1>
-                <p class="app-subtitle">快速创建、自定义和打印唛头、快递标签、产品标签及各类商业标签</p>
+                <h1 data-i18n="title">多功能标签打印工具 | 唛头侠</h1>
+                <p class="app-subtitle" data-i18n="subtitle">快速创建、自定义和打印唛头、快递标签、产品标签及各类商业标签</p>
             </div>
 
             <div class="main-content">
@@ -63,29 +79,32 @@
                         <div class="card-header">
                             <i class="fas fa-sliders-h"></i>
                             <div>
-                                <h2 class="card-title">参数设置</h2>
-                                <span class="section-subtitle">自定义您的标签打印参数</span>
+                                <h2 class="card-title" data-i18n="settings">参数设置</h2>
+                                <span class="section-subtitle" data-i18n="customizeParams">自定义您的标签打印参数</span>
                             </div>
                         </div>
                         <div class="card-body">
                             <div class="settings-group">
-                                <h3 class="settings-group-title">
+                                <h3 class="settings-group-title" data-i18n="contentPaper">
                                     <i class="fas fa-file-alt"></i> 内容与纸张
                                 </h3>
                                 <div class="content-tabs">
-                                    <button class="content-tab active" data-content-type="text">
+                                    <button class="content-tab active" data-content-type="text" data-i18n="textVer">
                                         文字版
                                     </button>
-                                    <button class="content-tab" data-content-type="table">
+                                    <button class="content-tab" data-content-type="table" data-i18n="tableVer">
                                         表格版
                                     </button>
-                                    <button class="content-tab" data-content-type="image-text">
+                                    <button class="content-tab" data-content-type="image-text" data-i18n="imgTextVer">
                                         图文版
                                     </button>
                                 </div>
                                 <div class="input-group content-panel active" id="text-content-panel">
-                                    <label for="content">标签内容：<span class="label-tip">(适用于唛头、产品说明、价格标签等)</span></label>
-                                    <textarea id="content" placeholder="请在此输入标签内容...
+                                    <label for="content">
+                                        <span data-i18n="labelContent">标签内容：</span>
+                                        <span class="label-tip" data-i18n="labelTip">(适用于唛头、产品说明、价格标签等)</span>
+                                    </label>
+                                    <textarea id="content" data-i18n-placeholder="contentPlaceholder" placeholder="请在此输入标签内容...
 - 唛头示例: ABC123
 - 产品标签示例: 商品名称: 纯棉T恤 规格: XL 
 - 快递标签示例: 收件人: 王五 快递单号: SF1234567890"></textarea>
@@ -240,7 +259,7 @@ SKU: A12345
                                 </h3>
                                 <div class="grid-settings">
                                     <div class="input-group">
-                                        <label for="rows">Rows | 每页行数：</label>
+                                        <label for="rows" data-i18n="rows">每页行数：</label>
                                         <div class="number-input-wrapper">
                                             <input type="number" id="rows" min="1" max="10" value="1" class="number-input">
                                             <button type="button" class="number-dropdown-btn" id="rowsDropdownBtn">
@@ -261,7 +280,7 @@ SKU: A12345
                                         </div>
                                     </div>
                                     <div class="input-group">
-                                        <label for="cols">Columns | 每页列数：</label>
+                                        <label for="cols" data-i18n="columns">每页列数：</label>
                                         <div class="number-input-wrapper">
                                             <input type="number" id="cols" min="1" max="10" value="1" class="number-input">
                                             <button type="button" class="number-dropdown-btn" id="colsDropdownBtn">
@@ -283,7 +302,7 @@ SKU: A12345
                                     </div>
                                 </div>
                                 <div class="input-group">
-                                    <label for="copies">Copies | 打印份数：</label>
+                                    <label for="copies" data-i18n="copies">打印份数：</label>
                                     <div class="number-input-wrapper">
                                         <input type="number" id="copies" min="1" max="100" value="1" class="number-input">
                                         <button type="button" class="number-dropdown-btn" id="copiesDropdownBtn">
@@ -314,7 +333,7 @@ SKU: A12345
                                     <i class="fas fa-font"></i> 字体设置
                                 </h3>
                                 <div class="input-group">
-                                    <label for="fontSize">Font Size | 字体大小：</label>
+                                    <label for="fontSize" data-i18n="fontSize">字体大小：</label>
                                     <div class="font-size-control">
                                         <input type="range" id="fontSize" min="12" max="150" value="24">
                                         <span id="fontSizeValue">24px</span>
@@ -323,7 +342,7 @@ SKU: A12345
                             </div>
 
                             <button id="printBtn" class="btn btn-primary btn-lg btn-block">
-                                <i class="fas fa-print"></i> Print | 打印
+                                <i class="fas fa-print"></i> <span data-i18n="print">打印</span>
                             </button>
                         </div>
                     </div>
@@ -333,8 +352,8 @@ SKU: A12345
                         <div class="card-header">
                             <i class="fas fa-eye"></i>
                             <div>
-                                <h2 class="card-title">预览效果</h2>
-                                <span class="section-subtitle">实时查看打印效果</span>
+                                <h2 class="card-title" data-i18n="preview">预览效果</h2>
+                                <span class="section-subtitle" data-i18n="previewSubtitle">实时查看打印效果</span>
                             </div>
                         </div>
                         <div class="card-body">
@@ -403,21 +422,21 @@ SKU: A12345
         <div class="footer-container">
             <div class="footer-content">
                 <div class="footer-section">
-                    <h4>联系我们</h4>
+                    <h4 data-i18n="contact">联系我们</h4>
                     <p><i class="fab fa-qq"></i> QQ: 93329384</p>
                 </div>
                 <div class="footer-section">
-                    <h4>条款</h4>
-                    <a href="#" id="privacyLink">隐私条款</a>
-                    <a href="#" id="termsLink">使用条款</a>
+                    <h4 data-i18n="terms">条款</h4>
+                    <a href="#" id="privacyLink" data-i18n="privacy">隐私条款</a>
+                    <a href="#" id="termsLink" data-i18n="termsOfUse">使用条款</a>
                 </div>
                 <div class="footer-section">
-                    <h4>关于</h4>
-                    <p>唛头侠 - 您的多功能标签打印专家，支持唛头、快递标签、产品标签、价格标签等多种标签打印需求</p>
+                    <h4 data-i18n="about">关于</h4>
+                    <p data-i18n="aboutText">唛头侠 - 您的多功能标签打印专家，支持唛头、快递标签、产品标签、价格标签等多种标签打印需求</p>
                 </div>
             </div>
             <div class="footer-bottom">
-                <p>&copy; 2023-2024 唛头侠 | Mark Print. 保留所有权利。</p>
+                <p data-i18n="copyright">&copy; 2023-2024 唛头侠 | Mark Print. 保留所有权利。</p>
             </div>
         </div>
     </footer>
@@ -481,5 +500,29 @@ SKU: A12345
             </div>
         </div>
     </div>
+    <script>
+        // 简单直接的语言切换
+        document.addEventListener('DOMContentLoaded', function() {
+            const langSelect = document.getElementById('languageSelect');
+            if (langSelect) {
+                langSelect.addEventListener('change', function() {
+                    const selectedLang = this.value;
+                    
+                    // 保存用户选择
+                    localStorage.setItem('preferredLanguage', selectedLang);
+                    
+                    // 如果全局切换函数可用则使用它
+                    if (window.switchLanguage && typeof window.switchLanguage === 'function') {
+                        console.log("使用全局switchLanguage函数");
+                        window.switchLanguage(selectedLang);
+                    } else {
+                        console.log("未找到语言切换函数，刷新页面");
+                        // 如果没有切换函数，就简单地重载页面
+                        window.location.reload();
+                    }
+                });
+            }
+        });
+    </script>
 </body>
 </html> 

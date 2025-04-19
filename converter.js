@@ -1,4 +1,7 @@
 document.addEventListener('DOMContentLoaded', function() {
+    // 初始化语言选择器
+    initLanguageSelector();
+
     // 获取模态框相关元素
     const scysLink = document.getElementById('scysLink');
     const scysModal = document.getElementById('scysModal');
@@ -572,4 +575,43 @@ document.addEventListener('DOMContentLoaded', function() {
     
     // 初始化显示
     updateDisplay();
-}); 
+});
+
+// 初始化语言选择器
+function initLanguageSelector() {
+    const langSelect = document.getElementById('languageSelect');
+    if (langSelect) {
+        // 检查localStorage中是否有语言偏好
+        const savedLang = localStorage.getItem('preferredLanguage');
+        if (savedLang) {
+            document.getElementById('htmlRoot').lang = savedLang;
+            langSelect.value = savedLang;
+        } else {
+            // 没有保存的语言偏好，默认使用中文
+            document.getElementById('htmlRoot').lang = 'zh-CN';
+            langSelect.value = 'zh-CN';
+        }
+        
+        // 添加语言切换事件
+        langSelect.addEventListener('change', function() {
+            const selectedLang = this.value;
+            document.getElementById('htmlRoot').lang = selectedLang;
+            localStorage.setItem('preferredLanguage', selectedLang);
+            
+            // 尝试安全调用setLanguage函数
+            try {
+                if (window.setLanguage && typeof window.setLanguage === 'function') {
+                    window.setLanguage(selectedLang);
+                    console.log("使用window.setLanguage成功切换语言");
+                } else {
+                    console.log("window.setLanguage不可用，重载页面应用语言");
+                    window.location.reload();
+                }
+            } catch (error) {
+                console.error("语言切换出错:", error);
+                // 发生错误时回退到页面重载
+                window.location.reload();
+            }
+        });
+    }
+} 

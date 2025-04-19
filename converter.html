@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="zh-CN" id="htmlRoot">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
@@ -16,6 +16,15 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="styles.css">
     <link rel="stylesheet" href="converter.css">
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-DLVYL2KWW2"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+
+      gtag('config', 'G-DLVYL2KWW2');
+    </script>
 </head>
 <body>
     <!-- 导航栏 -->
@@ -40,6 +49,13 @@
             <a href="https://www.aitool365.com" class="ai365-link" target="_blank">
                 <i class="fas fa-robot"></i> AI365 导航
             </a>
+            <div class="language-selector">
+                <i class="fas fa-globe"></i>
+                <select id="languageSelect">
+                    <option value="zh-CN">中文</option>
+                    <option value="en-US">English</option>
+                </select>
+            </div>
         </div>
     </nav>
 
@@ -54,29 +70,29 @@
     <div class="container">
         <div class="app-wrapper">
             <div class="app-header">
-                <h1>度量衡转换工具</h1>
-                <p class="app-subtitle">数字大小写、长度、重量、面积和体积单位换算</p>
+                <h1 data-i18n="converterTitle">度量衡转换工具</h1>
+                <p class="app-subtitle" data-i18n="converterSubtitle">数字大小写、长度、重量、面积和体积单位换算</p>
             </div>
 
             <div class="converter-content">
                 <!-- 转换类型选项卡 -->
                 <div class="converter-tabs">
-                    <button class="tab-btn active" data-tab="number">
+                    <button class="tab-btn active" data-tab="number" data-i18n="numberTab">
                         <i class="fas fa-font"></i> 数字大小写
                     </button>
-                    <button class="tab-btn" data-tab="length">
+                    <button class="tab-btn" data-tab="length" data-i18n="lengthTab">
                         <i class="fas fa-ruler"></i> 长度换算
                     </button>
-                    <button class="tab-btn" data-tab="weight">
+                    <button class="tab-btn" data-tab="weight" data-i18n="weightTab">
                         <i class="fas fa-weight-hanging"></i> 重量换算
                     </button>
-                    <button class="tab-btn" data-tab="area">
+                    <button class="tab-btn" data-tab="area" data-i18n="areaTab">
                         <i class="fas fa-vector-square"></i> 面积换算
                     </button>
-                    <button class="tab-btn" data-tab="volume">
+                    <button class="tab-btn" data-tab="volume" data-i18n="volumeTab">
                         <i class="fas fa-cube"></i> 体积换算
                     </button>
-                    <button class="tab-btn" data-tab="calculator">
+                    <button class="tab-btn" data-tab="calculator" data-i18n="calculatorTab">
                         <i class="fas fa-calculator"></i> 计算器
                     </button>
                 </div>
@@ -89,8 +105,8 @@
                             <div class="card-header">
                                 <i class="fas fa-font"></i>
                                 <div>
-                                    <h2 class="card-title">数字大小写转换</h2>
-                                    <span class="section-subtitle">支持数字转中文大写金额</span>
+                                    <h2 class="card-title" data-i18n="numberTitle">数字大小写转换</h2>
+                                    <span class="section-subtitle" data-i18n="numberSubtitle">支持数字转中文大写金额</span>
                                 </div>
                             </div>
                             <div class="card-body">
@@ -404,5 +420,29 @@
     
     <script src="script.js"></script>
     <script src="converter.js"></script>
+    <script>
+        // 简单直接的语言切换
+        document.addEventListener('DOMContentLoaded', function() {
+            const langSelect = document.getElementById('languageSelect');
+            if (langSelect) {
+                langSelect.addEventListener('change', function() {
+                    const selectedLang = this.value;
+                    
+                    // 保存用户选择
+                    localStorage.setItem('preferredLanguage', selectedLang);
+                    
+                    // 如果全局切换函数可用则使用它
+                    if (window.switchLanguage && typeof window.switchLanguage === 'function') {
+                        console.log("使用全局switchLanguage函数");
+                        window.switchLanguage(selectedLang);
+                    } else {
+                        console.log("未找到语言切换函数，刷新页面");
+                        // 如果没有切换函数，就简单地重载页面
+                        window.location.reload();
+                    }
+                });
+            }
+        });
+    </script>
 </body>
 </html> 

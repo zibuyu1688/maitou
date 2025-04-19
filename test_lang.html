@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="zh-CN" id="htmlRoot">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>语言切换测试</title>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        .language-selector {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        .language-selector select {
+            margin-left: 10px;
+            padding: 5px;
+        }
+        .test-element {
+            margin-bottom: 20px;
+            padding: 10px;
+            border: 1px solid #ddd;
+        }
+    </style>
+</head>
+<body>
+    <h1 id="page-title">语言切换测试页面</h1>
+    
+    <div class="language-selector">
+        <label for="languageSelect">选择语言:</label>
+        <select id="languageSelect">
+            <option value="zh-CN">中文</option>
+            <option value="en-US">English</option>
+        </select>
+    </div>
+    
+    <div class="test-element">
+        <h2 data-i18n="greeting">问候语</h2>
+        <p data-i18n="welcome">欢迎使用我们的多语言测试页面。</p>
+    </div>
+    
+    <div class="test-element">
+        <h2 data-i18n="features">功能</h2>
+        <ul>
+            <li data-i18n="feature1">简单语言切换</li>
+            <li data-i18n="feature2">自动检测语言</li>
+            <li data-i18n="feature3">记住语言选择</li>
+        </ul>
+    </div>
+    
+    <script>
+        // 语言翻译字典
+        const translations = {
+            'zh-CN': {
+                'page-title': '语言切换测试页面',
+                'greeting': '问候语',
+                'welcome': '欢迎使用我们的多语言测试页面。',
+                'features': '功能',
+                'feature1': '简单语言切换',
+                'feature2': '自动检测语言',
+                'feature3': '记住语言选择'
+            },
+            'en-US': {
+                'page-title': 'Language Switching Test Page',
+                'greeting': 'Greeting',
+                'welcome': 'Welcome to our multilingual test page.',
+                'features': 'Features',
+                'feature1': 'Simple language switching',
+                'feature2': 'Automatic language detection',
+                'feature3': 'Remember language choice'
+            }
+        };
+        
+        // 当前语言
+        let currentLang = 'zh-CN';
+        
+        // 设置语言
+        function setLanguage(lang) {
+            currentLang = lang;
+            document.getElementById('htmlRoot').lang = lang;
+            document.getElementById('languageSelect').value = lang;
+            localStorage.setItem('preferredLanguage', lang);
+            
+            // 更新页面文本
+            updatePageText();
+        }
+        
+        // 更新页面文本
+        function updatePageText() {
+            // 更新页面标题
+            document.getElementById('page-title').textContent = translations[currentLang]['page-title'];
+            
+            // 更新所有带有data-i18n属性的元素
+            const elements = document.querySelectorAll('[data-i18n]');
+            elements.forEach(element => {
+                const key = element.getAttribute('data-i18n');
+                if (translations[currentLang][key]) {
+                    element.textContent = translations[currentLang][key];
+                }
+            });
+            
+            console.log(`Language updated to: ${currentLang}`);
+        }
+        
+        // 初始化语言选择器
+        function initLanguageSelector() {
+            const langSelect = document.getElementById('languageSelect');
+            if (langSelect) {
+                // 检查localStorage中是否有语言偏好
+                const savedLang = localStorage.getItem('preferredLanguage');
+                if (savedLang) {
+                    setLanguage(savedLang);
+                }
+                
+                // 添加语言切换事件
+                langSelect.addEventListener('change', function() {
+                    setLanguage(this.value);
+                });
+            }
+        }
+        
+        // 在DOM加载完成后初始化
+        document.addEventListener('DOMContentLoaded', function() {
+            initLanguageSelector();
+        });
+    </script>
+</body>
+</html> 

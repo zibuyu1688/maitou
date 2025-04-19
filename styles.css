@@ -1907,4 +1907,52 @@ input:checked + .slider:before {
         background-color: #0f172a;
         color: var(--text-light);
     }
+}
+
+/* 添加语言选择器的样式 */
+.language-selector {
+    display: flex;
+    align-items: center;
+    margin-left: 15px;
+    position: relative;
+    cursor: pointer;
+}
+
+.language-selector i {
+    margin-right: 5px;
+    color: #4a6cf7;
+}
+
+.language-selector select {
+    background-color: transparent;
+    border: none;
+    font-family: 'Inter', sans-serif;
+    font-size: 14px;
+    font-weight: 500;
+    color: #333;
+    cursor: pointer;
+    padding: 5px;
+    border-radius: 4px;
+    appearance: none;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    background-image: url("data:image/svg+xml;charset=utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 4 5'%3E%3Cpath fill='%23333' d='M2 0L0 2h4zm0 5L0 3h4z'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 0.5rem center;
+    background-size: 8px 10px;
+    padding-right: 20px;
+}
+
+.language-selector select:focus {
+    outline: none;
+    background-color: #f0f0f0;
+}
+
+@media (max-width: 768px) {
+    .language-selector {
+        margin-left: 10px;
+    }
+    .language-selector select {
+        font-size: 12px;
+    }
 } 
