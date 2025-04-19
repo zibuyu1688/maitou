@@ -1,39 +1,27 @@
 <!DOCTYPE html>
-<html lang="zh-CN" id="htmlRoot">
+<html lang="zh-CN">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>标签打印专家 | 唛头侠 - 多功能标签打印工具</title>
-    <meta name="description" content="免费在线标签打印工具。轻松创建和打印唛头、快递标签、物流标签、产品标签、价格标签等各种商业标签。简单易用的多功能标签打印解决方案。">
-    <meta name="keywords" content="标签打印,唛头打印,快递标签,物流标签,产品标签,价格标签,条码标签,标签生成器,打印工具">
+    <title>Print Mark Generator | Mark Print Tool | Shipping Label Maker</title>
+    <meta name="description" content="Free online print mark generator and shipping label maker. Create and print marks, labels for packages, shipping marks. Easy to use mark printing tool.">
+    <meta name="keywords" content="print mark, mark print, shipping label, label maker, print label, package mark, mark generator">
     <meta name="robots" content="index, follow">
-    <meta property="og:title" content="标签打印专家 | 多功能标签打印工具">
-    <meta property="og:description" content="免费在线标签打印工具。轻松创建和打印各种商业标签，满足多样化的标签打印需求。">
+    <meta property="og:title" content="Print Mark Generator | Shipping Label Maker">
+    <meta property="og:description" content="Free online print mark generator and shipping label maker. Create and print marks easily.">
     <meta property="og:type" content="website">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="styles.css">
-    <!-- Google tag (gtag.js) -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-DLVYL2KWW2"></script>
-    <script>
-      window.dataLayer = window.dataLayer || [];
-      function gtag(){dataLayer.push(arguments);}
-      gtag('js', new Date());
-
-      gtag('config', 'G-DLVYL2KWW2');
-    </script>
 </head>
 <body>
     <!-- 导航栏 -->
     <nav class="navbar">
         <a href="index.html" class="navbar-logo">
             <img src="logo.png" alt="Mark Print Logo">
-            <div class="logo-text">
-                <span class="brand-name">Print Mark 唛头侠</span>
-                <span class="brand-slogan">标签打印专家</span>
-            </div>
+            <span>Mark Print  唛头侠</span>
         </a>
         <div class="navbar-links">
             <a href="index.html" class="navbar-link active">
@@ -48,13 +36,6 @@
             <a href="https://www.aitool365.com" class="ai365-link" target="_blank">
                 <i class="fas fa-robot"></i> AI365 导航
             </a>
-            <div class="language-selector">
-                <i class="fas fa-globe"></i>
-                <select id="languageSelect" style="cursor: pointer; z-index: 1000;">
-                    <option value="zh-CN">中文</option>
-                    <option value="en-US">English</option>
-                </select>
-            </div>
         </div>
     </nav>
 
@@ -69,8 +50,8 @@
     <div class="container">
         <div class="app-wrapper">
             <div class="app-header">
-                <h1 data-i18n="title">多功能标签打印工具 | 唛头侠</h1>
-                <p class="app-subtitle" data-i18n="subtitle">快速创建、自定义和打印唛头、快递标签、产品标签及各类商业标签</p>
+                <h1>Print Mark Generator | 唛头打印工具</h1>
+                <p class="app-subtitle">快速创建、自定义和打印装箱唛头</p>
             </div>
 
             <div class="main-content">
@@ -79,46 +60,34 @@
                         <div class="card-header">
                             <i class="fas fa-sliders-h"></i>
                             <div>
-                                <h2 class="card-title" data-i18n="settings">参数设置</h2>
-                                <span class="section-subtitle" data-i18n="customizeParams">自定义您的标签打印参数</span>
+                                <h2 class="card-title">参数设置</h2>
+                                <span class="section-subtitle">自定义您的唛头打印参数</span>
                             </div>
                         </div>
                         <div class="card-body">
                             <div class="settings-group">
-                                <h3 class="settings-group-title" data-i18n="contentPaper">
+                                <h3 class="settings-group-title">
                                     <i class="fas fa-file-alt"></i> 内容与纸张
                                 </h3>
                                 <div class="content-tabs">
-                                    <button class="content-tab active" data-content-type="text" data-i18n="textVer">
+                                    <button class="content-tab active" data-content-type="text">
                                         文字版
                                     </button>
-                                    <button class="content-tab" data-content-type="table" data-i18n="tableVer">
+                                    <button class="content-tab" data-content-type="table">
                                         表格版
                                     </button>
-                                    <button class="content-tab" data-content-type="image-text" data-i18n="imgTextVer">
+                                    <button class="content-tab" data-content-type="image-text">
                                         图文版
                                     </button>
                                 </div>
                                 <div class="input-group content-panel active" id="text-content-panel">
-                                    <label for="content">
-                                        <span data-i18n="labelContent">标签内容：</span>
-                                        <span class="label-tip" data-i18n="labelTip">(适用于唛头、产品说明、价格标签等)</span>
-                                    </label>
-                                    <textarea id="content" data-i18n-placeholder="contentPlaceholder" placeholder="请在此输入标签内容...
-- 唛头示例: ABC123
-- 产品标签示例: 商品名称: 纯棉T恤 规格: XL 
-- 快递标签示例: 收件人: 王五 快递单号: SF1234567890"></textarea>
+                                    <label for="content">Mark Content | 唛头内容：</label>
+                                    <textarea id="content" placeholder="请在此输入唛头内容..."></textarea>
                                 </div>
                                 <div class="input-group content-panel" id="table-content-panel" style="display: none;">
-                                    <label for="tableContent">表格版标签内容：<span class="label-tip">(适用于产品参数、价格表、商品编号等)</span></label>
+                                    <label for="tableContent">表格版唛头内容：</label>
                                     <div class="input-group">
-                                        <textarea id="bulkPasteArea" placeholder="在此粘贴多行标签内容，点击下方按钮自动处理...
-- 商品编号示例: 
-SKU: A12345
-品名: 苹果手机
-规格: 128G
-颜色: 黑色
-价格: ¥5999"></textarea>
+                                        <textarea id="bulkPasteArea" placeholder="在此粘贴多行唛头内容，点击下方按钮自动处理..." style="margin-bottom: 0.75rem;"></textarea>
                                         <button type="button" id="processBulkBtn" class="btn btn-primary" style="margin-bottom: 1rem;">
                                             <i class="fas fa-magic"></i> 自动处理
                                         </button>
@@ -144,7 +113,7 @@ SKU: A12345
                                     </div>
                                 </div>
                                 <div class="input-group content-panel" id="image-text-content-panel" style="display: none;">
-                                    <label>图文版标签内容：<span class="label-tip">(适用于商品标签、产品介绍、品牌标签等)</span></label>
+                                    <label>图文版唛头内容：</label>
                                     <div class="image-text-container">
                                         <div class="image-position-toggle">
                                             <span>图片位置：</span>
@@ -176,7 +145,7 @@ SKU: A12345
                                         </div>
                                         <div class="text-input-section">
                                             <div class="input-group">
-                                                <textarea id="imageTextBulkPasteArea" placeholder="在此粘贴多行标签内容，点击下方按钮自动处理..." style="margin-bottom: 0.75rem;"></textarea>
+                                                <textarea id="imageTextBulkPasteArea" placeholder="在此粘贴多行唛头内容，点击下方按钮自动处理..." style="margin-bottom: 0.75rem;"></textarea>
                                                 <button type="button" id="processImageTextBulkBtn" class="btn btn-primary" style="margin-bottom: 1rem;">
                                                     <i class="fas fa-magic"></i> 自动处理
                                                 </button>
@@ -204,14 +173,12 @@ SKU: A12345
                                     </div>
                                 </div>
                                 <div class="input-group">
-                                    <label for="paperSize">标签尺寸：</label>
+                                    <label for="paperSize">Paper Size | 纸张尺寸：</label>
                                     <select id="paperSize">
-                                        <optgroup label="常用标签尺寸">
-                                            <option value="express">物流标签 (7cm x 16cm)</option>
-                                            <option value="express10x15">快递标签 (10cm x 15cm)</option>
-                                            <option value="express15x15">唛头标签 (15cm x 15cm)</option>
-                                            <option value="product">产品标签 (5cm x 8cm)</option>
-                                            <option value="price">价格标签 (3cm x 5cm)</option>
+                                        <optgroup label="快递面单尺寸">
+                                            <option value="express">快递面单 (7cm x 16cm)</option>
+                                            <option value="express10x15">快递面单 (10cm x 15cm)</option>
+                                            <option value="express15x15">快递面单 (15cm x 15cm)</option>
                                         </optgroup>
                                         <optgroup label="标准纸张尺寸">
                                             <option value="a4">A4 (21cm x 29.7cm)</option>
@@ -219,10 +186,9 @@ SKU: A12345
                                             <option value="a6">A6 (10.5cm x 14.8cm)</option>
                                             <option value="b5">B5 (17.6cm x 25cm)</option>
                                         </optgroup>
-                                        <optgroup label="商业卡片尺寸">
+                                        <optgroup label="常用卡片尺寸">
                                             <option value="businessCard">名片 (9cm x 5cm)</option>
                                             <option value="postcard">明信片 (14.8cm x 10cm)</option>
-                                            <option value="smallCard">小卡片 (7cm x 4cm)</option>
                                         </optgroup>
                                         <optgroup label="自定义尺寸">
                                             <option value="custom">自定义尺寸</option>
@@ -259,7 +225,7 @@ SKU: A12345
                                 </h3>
                                 <div class="grid-settings">
                                     <div class="input-group">
-                                        <label for="rows" data-i18n="rows">每页行数：</label>
+                                        <label for="rows">Rows | 每页行数：</label>
                                         <div class="number-input-wrapper">
                                             <input type="number" id="rows" min="1" max="10" value="1" class="number-input">
                                             <button type="button" class="number-dropdown-btn" id="rowsDropdownBtn">
@@ -280,7 +246,7 @@ SKU: A12345
                                         </div>
                                     </div>
                                     <div class="input-group">
-                                        <label for="cols" data-i18n="columns">每页列数：</label>
+                                        <label for="cols">Columns | 每页列数：</label>
                                         <div class="number-input-wrapper">
                                             <input type="number" id="cols" min="1" max="10" value="1" class="number-input">
                                             <button type="button" class="number-dropdown-btn" id="colsDropdownBtn">
@@ -302,7 +268,7 @@ SKU: A12345
                                     </div>
                                 </div>
                                 <div class="input-group">
-                                    <label for="copies" data-i18n="copies">打印份数：</label>
+                                    <label for="copies">Copies | 打印份数：</label>
                                     <div class="number-input-wrapper">
                                         <input type="number" id="copies" min="1" max="100" value="1" class="number-input">
                                         <button type="button" class="number-dropdown-btn" id="copiesDropdownBtn">
@@ -333,16 +299,16 @@ SKU: A12345
                                     <i class="fas fa-font"></i> 字体设置
                                 </h3>
                                 <div class="input-group">
-                                    <label for="fontSize" data-i18n="fontSize">字体大小：</label>
+                                    <label for="fontSize">Font Size | 字体大小：</label>
                                     <div class="font-size-control">
-                                        <input type="range" id="fontSize" min="12" max="150" value="24">
+                                        <input type="range" id="fontSize" min="12" max="72" value="24">
                                         <span id="fontSizeValue">24px</span>
                                     </div>
                                 </div>
                             </div>
 
                             <button id="printBtn" class="btn btn-primary btn-lg btn-block">
-                                <i class="fas fa-print"></i> <span data-i18n="print">打印</span>
+                                <i class="fas fa-print"></i> Print | 打印
                             </button>
                         </div>
                     </div>
@@ -352,8 +318,8 @@ SKU: A12345
                         <div class="card-header">
                             <i class="fas fa-eye"></i>
                             <div>
-                                <h2 class="card-title" data-i18n="preview">预览效果</h2>
-                                <span class="section-subtitle" data-i18n="previewSubtitle">实时查看打印效果</span>
+                                <h2 class="card-title">预览效果</h2>
+                                <span class="section-subtitle">实时查看打印效果</span>
                             </div>
                         </div>
                         <div class="card-body">
@@ -416,113 +382,5 @@ SKU: A12345
         </div>
     </div>
     <script src="script.js"></script>
-    
-    <!-- 页脚部分 -->
-    <footer class="footer">
-        <div class="footer-container">
-            <div class="footer-content">
-                <div class="footer-section">
-                    <h4 data-i18n="contact">联系我们</h4>
-                    <p><i class="fab fa-qq"></i> QQ: 93329384</p>
-                </div>
-                <div class="footer-section">
-                    <h4 data-i18n="terms">条款</h4>
-                    <a href="#" id="privacyLink" data-i18n="privacy">隐私条款</a>
-                    <a href="#" id="termsLink" data-i18n="termsOfUse">使用条款</a>
-                </div>
-                <div class="footer-section">
-                    <h4 data-i18n="about">关于</h4>
-                    <p data-i18n="aboutText">唛头侠 - 您的多功能标签打印专家，支持唛头、快递标签、产品标签、价格标签等多种标签打印需求</p>
-                </div>
-            </div>
-            <div class="footer-bottom">
-                <p data-i18n="copyright">&copy; 2023-2024 唛头侠 | Mark Print. 保留所有权利。</p>
-            </div>
-        </div>
-    </footer>
-    
-    <!-- 隐私条款模态框 -->
-    <div class="modal" id="privacyModal">
-        <div class="modal-content terms-modal-content">
-            <span class="close-modal" id="closePrivacyModal"><i class="fas fa-times"></i></span>
-            <h2>隐私条款</h2>
-            <div class="terms-content">
-                <h3>信息收集</h3>
-                <p>唛头侠（Mark Print）重视您的隐私。我们的网站不会收集和存储您的个人信息，所有标签内容均在您的本地设备上处理。</p>
-                
-                <h3>数据安全</h3>
-                <p>您输入的内容和上传的图片仅存储在您的浏览器会话中，当您关闭页面后这些数据将被清除，不会上传到任何服务器。</p>
-                
-                <h3>Cookie使用</h3>
-                <p>我们使用本地存储（localStorage）来保存您的偏好设置，如纸张大小、字体大小等，以便您下次访问时获得更好的体验。</p>
-                
-                <h3>第三方服务</h3>
-                <p>我们的网站可能包含第三方服务的链接（如AI365导航）。这些外部网站有其自己的隐私政策，我们对其隐私实践不负责任。</p>
-                
-                <h3>隐私政策更新</h3>
-                <p>我们可能会不时更新我们的隐私政策。任何更改都会在此页面上发布，以便您了解我们收集哪些信息以及如何使用这些信息。</p>
-                
-                <h3>联系我们</h3>
-                <p>如果您对我们的隐私政策有任何疑问，请通过QQ: 93329384联系我们。</p>
-            </div>
-        </div>
-    </div>
-    
-    <!-- 使用条款模态框 -->
-    <div class="modal" id="termsModal">
-        <div class="modal-content terms-modal-content">
-            <span class="close-modal" id="closeTermsModal"><i class="fas fa-times"></i></span>
-            <h2>使用条款</h2>
-            <div class="terms-content">
-                <h3>接受条款</h3>
-                <p>使用唛头侠（Mark Print）网站，即表示您同意遵守这些条款和条件。如果您不同意这些条款，请不要使用我们的网站。</p>
-                
-                <h3>服务内容</h3>
-                <p>唛头侠提供标签设计和打印服务，允许用户创建、自定义和打印标签。我们保留随时修改或终止服务的权利，恕不另行通知。</p>
-                
-                <h3>用户责任</h3>
-                <p>使用我们的服务创建的内容应当遵守相关法律法规。用户对自己创建的内容负全部责任，不得使用本工具创建违法或侵权内容。</p>
-                
-                <h3>知识产权</h3>
-                <p>唛头侠的所有元素（包括但不限于文本、图形、徽标、图标和软件）受版权、商标和其他知识产权法律保护。用户不得复制、修改、创建衍生作品、公开展示或以其他方式利用网站内容，除非获得明确授权。</p>
-                
-                <h3>免责声明</h3>
-                <p>唛头侠提供的服务按"现状"提供，不作任何明示或暗示的保证。我们不保证服务将无中断或无错误运行，也不保证缺陷会被纠正。</p>
-                
-                <h3>责任限制</h3>
-                <p>在任何情况下，唛头侠及其开发者对任何直接、间接、偶然、特殊或后果性损害不承担责任，包括但不限于利润损失、商业中断或信息损失。</p>
-                
-                <h3>条款变更</h3>
-                <p>我们保留随时修改这些条款的权利。修改后的条款将在网站上发布。您继续使用网站将被视为接受修改后的条款。</p>
-                
-                <h3>联系我们</h3>
-                <p>如有任何问题或意见，请通过QQ: 93329384联系我们。</p>
-            </div>
-        </div>
-    </div>
-    <script>
-        // 简单直接的语言切换
-        document.addEventListener('DOMContentLoaded', function() {
-            const langSelect = document.getElementById('languageSelect');
-            if (langSelect) {
-                langSelect.addEventListener('change', function() {
-                    const selectedLang = this.value;
-                    
-                    // 保存用户选择
-                    localStorage.setItem('preferredLanguage', selectedLang);
-                    
-                    // 如果全局切换函数可用则使用它
-                    if (window.switchLanguage && typeof window.switchLanguage === 'function') {
-                        console.log("使用全局switchLanguage函数");
-                        window.switchLanguage(selectedLang);
-                    } else {
-                        console.log("未找到语言切换函数，刷新页面");
-                        // 如果没有切换函数，就简单地重载页面
-                        window.location.reload();
-                    }
-                });
-            }
-        });
-    </script>
 </body>
 </html> 
