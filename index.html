@@ -36,6 +36,15 @@
             <a href="https://www.aitool365.com" class="ai365-link" target="_blank">
                 <i class="fas fa-robot"></i> AI365 导航
             </a>
+            <!-- 语言切换器 -->
+            <div class="lang-switcher" id="langSwitcher">
+                <div class="lang-option active" data-lang="zh-CN">
+                    <span>中文</span>
+                </div>
+                <div class="lang-option" data-lang="en">
+                    <span>EN</span>
+                </div>
+            </div>
         </div>
     </nav>
 
@@ -81,7 +90,7 @@
                                     </button>
                                 </div>
                                 <div class="input-group content-panel active" id="text-content-panel">
-                                    <label for="content">Mark Content | 唛头内容：</label>
+                                    <label for="content"> 唛头内容：</label>
                                     <textarea id="content" placeholder="请在此输入唛头内容..."></textarea>
                                 </div>
                                 <div class="input-group content-panel" id="table-content-panel" style="display: none;">
@@ -173,7 +182,7 @@
                                     </div>
                                 </div>
                                 <div class="input-group">
-                                    <label for="paperSize">Paper Size | 纸张尺寸：</label>
+                                    <label for="paperSize">纸张尺寸：</label>
                                     <select id="paperSize">
                                         <optgroup label="快递面单尺寸">
                                             <option value="express">快递面单 (7cm x 16cm)</option>
@@ -225,7 +234,7 @@
                                 </h3>
                                 <div class="grid-settings">
                                     <div class="input-group">
-                                        <label for="rows">Rows | 每页行数：</label>
+                                        <label for="rows">每页行数：</label>
                                         <div class="number-input-wrapper">
                                             <input type="number" id="rows" min="1" max="10" value="1" class="number-input">
                                             <button type="button" class="number-dropdown-btn" id="rowsDropdownBtn">
@@ -246,7 +255,7 @@
                                         </div>
                                     </div>
                                     <div class="input-group">
-                                        <label for="cols">Columns | 每页列数：</label>
+                                        <label for="cols">每页列数：</label>
                                         <div class="number-input-wrapper">
                                             <input type="number" id="cols" min="1" max="10" value="1" class="number-input">
                                             <button type="button" class="number-dropdown-btn" id="colsDropdownBtn">
@@ -267,29 +276,55 @@
                                         </div>
                                     </div>
                                 </div>
+                                
                                 <div class="input-group">
-                                    <label for="copies">Copies | 打印份数：</label>
+                                    <label for="spacing">行列间距：</label>
                                     <div class="number-input-wrapper">
-                                        <input type="number" id="copies" min="1" max="100" value="1" class="number-input">
-                                        <button type="button" class="number-dropdown-btn" id="copiesDropdownBtn">
-                                            <i class="fas fa-chevron-down"></i>
-                                        </button>
-                                        <div class="number-dropdown" id="copiesDropdown">
-                                            <div class="number-dropdown-item" data-value="1">1</div>
-                                            <div class="number-dropdown-item" data-value="5">5</div>
-                                            <div class="number-dropdown-item" data-value="10">10</div>
-                                            <div class="number-dropdown-item" data-value="15">15</div>
-                                            <div class="number-dropdown-item" data-value="20">20</div>
-                                            <div class="number-dropdown-item" data-value="25">25</div>
-                                            <div class="number-dropdown-item" data-value="30">30</div>
-                                            <div class="number-dropdown-item" data-value="35">35</div>
-                                            <div class="number-dropdown-item" data-value="50">50</div>
-                                            <div class="number-dropdown-item" data-value="60">60</div>
-                                            <div class="number-dropdown-item" data-value="70">70</div>
-                                            <div class="number-dropdown-item" data-value="80">80</div>
-                                            <div class="number-dropdown-item" data-value="90">90</div>
-                                            <div class="number-dropdown-item" data-value="100">100</div>
+                                        <input type="number" id="spacing" min="0" max="20" value="1" class="number-input" step="0.5">
+                                        <span class="unit-indicator">mm</span>
+                                    </div>
+                                    <div class="spacing-note">注：单行单列时默认为0mm</div>
+                                </div>
+                                
+                                <h4 class="sub-settings-title">页边距设置</h4>
+                                <div class="margin-settings">
+                                    <div class="margin-row">
+                                        <div class="margin-input-group">
+                                            <label for="marginTop">上边距：</label>
+                                            <div class="number-input-wrapper">
+                                                <input type="number" id="marginTop" min="0" max="50" value="20" class="number-input" step="1">
+                                                <span class="unit-indicator">mm</span>
+                                            </div>
                                         </div>
+                                        <div class="margin-input-group">
+                                            <label for="marginRight">右边距：</label>
+                                            <div class="number-input-wrapper">
+                                                <input type="number" id="marginRight" min="0" max="50" value="20" class="number-input" step="1">
+                                                <span class="unit-indicator">mm</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="margin-row">
+                                        <div class="margin-input-group">
+                                            <label for="marginBottom">下边距：</label>
+                                            <div class="number-input-wrapper">
+                                                <input type="number" id="marginBottom" min="0" max="50" value="20" class="number-input" step="1">
+                                                <span class="unit-indicator">mm</span>
+                                            </div>
+                                        </div>
+                                        <div class="margin-input-group">
+                                            <label for="marginLeft">左边距：</label>
+                                            <div class="number-input-wrapper">
+                                                <input type="number" id="marginLeft" min="0" max="50" value="20" class="number-input" step="1">
+                                                <span class="unit-indicator">mm</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="margin-controls">
+                                        <button type="button" id="resetMarginBtn" class="btn btn-sm">
+                                            <i class="fas fa-undo"></i> 重置默认边距
+                                        </button>
+                                        <div class="margin-note">注：标准纸张默认2cm，其他默认1cm</div>
                                     </div>
                                 </div>
                             </div>
@@ -299,7 +334,7 @@
                                     <i class="fas fa-font"></i> 字体设置
                                 </h3>
                                 <div class="input-group">
-                                    <label for="fontSize">Font Size | 字体大小：</label>
+                                    <label for="fontSize">字体大小：</label>
                                     <div class="font-size-control">
                                         <input type="range" id="fontSize" min="12" max="72" value="24">
                                         <span id="fontSizeValue">24px</span>
@@ -307,9 +342,43 @@
                                 </div>
                             </div>
 
-                            <button id="printBtn" class="btn btn-primary btn-lg btn-block">
-                                <i class="fas fa-print"></i> Print | 打印
-                            </button>
+                            <div class="settings-group">
+                                <h3 class="settings-group-title">
+                                    <i class="fas fa-print"></i> 打印设置
+                                </h3>
+                                <div class="print-settings">
+                                    <div class="input-group">
+                                        <label for="copies">打印份数：</label>
+                                        <div class="number-input-wrapper">
+                                            <input type="number" id="copies" min="1" max="100" value="1" class="number-input">
+                                            <button type="button" class="number-dropdown-btn" id="copiesDropdownBtn">
+                                                <i class="fas fa-chevron-down"></i>
+                                            </button>
+                                            <div class="number-dropdown" id="copiesDropdown">
+                                                <div class="number-dropdown-item" data-value="1">1</div>
+                                                <div class="number-dropdown-item" data-value="5">5</div>
+                                                <div class="number-dropdown-item" data-value="10">10</div>
+                                                <div class="number-dropdown-item" data-value="15">15</div>
+                                                <div class="number-dropdown-item" data-value="20">20</div>
+                                                <div class="number-dropdown-item" data-value="25">25</div>
+                                                <div class="number-dropdown-item" data-value="30">30</div>
+                                                <div class="number-dropdown-item" data-value="35">35</div>
+                                                <div class="number-dropdown-item" data-value="50">50</div>
+                                                <div class="number-dropdown-item" data-value="60">60</div>
+                                                <div class="number-dropdown-item" data-value="70">70</div>
+                                                <div class="number-dropdown-item" data-value="80">80</div>
+                                                <div class="number-dropdown-item" data-value="90">90</div>
+                                                <div class="number-dropdown-item" data-value="100">100</div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="input-group">
+                                        <button type="button" id="printBtn" class="btn btn-primary btn-lg btn-block">
+                                            <i class="fas fa-print"></i> Print | 打印
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -322,9 +391,11 @@
                                 <span class="section-subtitle">实时查看打印效果</span>
                             </div>
                         </div>
-                        <div class="card-body">
-                            <div class="preview-box">
-                                <div class="label-paper" id="labelPaper"></div>
+                        <div class="preview-box">
+                            <div id="labelPaper" class="label-paper">
+                                <div class="label-cell">
+                                    <!-- 预览内容 -->
+                                </div>
                             </div>
                         </div>
                     </div>
@@ -382,5 +453,6 @@
         </div>
     </div>
     <script src="script.js"></script>
+    <script src="language.js"></script>
 </body>
 </html> 

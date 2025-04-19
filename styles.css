@@ -97,6 +97,66 @@ body {
     box-shadow: var(--shadow);
 }
 
+/* 语言切换器样式 */
+.lang-switcher {
+    display: flex;
+    align-items: center;
+    margin-left: 1rem;
+    position: relative;
+    cursor: pointer;
+    border-radius: var(--radius);
+    background-color: var(--bg-color);
+    overflow: hidden;
+    border: 1px solid var(--border-color);
+    box-shadow: var(--shadow-sm);
+}
+
+.lang-option {
+    padding: 0.375rem 0.75rem;
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--text-light);
+    transition: all 0.2s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.lang-option:hover {
+    background-color: rgba(59, 130, 246, 0.05);
+}
+
+.lang-option.active {
+    background-color: var(--primary-color);
+    color: white;
+}
+
+.lang-option img {
+    width: 1rem;
+    height: 1rem;
+    margin-right: 0.25rem;
+    border-radius: 50%;
+}
+
+@media screen and (max-width: 768px) {
+    .lang-switcher {
+        margin-left: 0.5rem;
+    }
+    
+    .lang-option {
+        padding: 0.325rem 0.5rem;
+        font-size: 0.75rem;
+    }
+    
+    .lang-option img {
+        margin-right: 0;
+    }
+    
+    .lang-option span {
+        display: none;
+    }
+}
+
 /* 内容区样式 */
 .container {
     max-width: 1200px;
@@ -133,10 +193,46 @@ body {
     font-weight: 400;
 }
 
+/* 主内容区域样式 */
 .main-content {
-    display: flex;
+    display: flex !important;
+    flex-direction: row !important;
+    flex-wrap: wrap;
     gap: 1.5rem;
     padding: 1.5rem;
+}
+
+.left-panel {
+    flex: 1 1 45% !important;
+    min-width: 280px;
+}
+
+.right-panel {
+    flex: 1 1 45% !important;
+    min-width: 280px;
+    display: flex;
+    flex-direction: column;
+}
+
+/* 覆盖移动端适配的样式，确保在小屏幕下仍然保持左右布局 */
+@media screen and (max-width: 768px) {
+    .main-content {
+        flex-direction: row !important; 
+        padding: 1rem;
+        gap: 1rem;
+    }
+    
+    /* 确保预览框在小屏幕上正常显示 */
+    .preview-box {
+        width: 100%;
+        margin-top: 0;
+    }
+    
+    /* 确保label-paper在小屏幕上有合适大小 */
+    .label-paper {
+        width: 100%;
+        max-width: 100%;
+    }
 }
 
 .card {
@@ -198,16 +294,6 @@ body {
 
 .card-body {
     padding: 1.25rem;
-}
-
-.left-panel {
-    flex: 1;
-}
-
-.right-panel {
-    flex: 1;
-    display: flex;
-    flex-direction: column;
 }
 
 .input-group {
@@ -454,7 +540,6 @@ input[type="range"]::-webkit-slider-thumb {
 }
 
 .preview-box {
-    flex: 1;
     display: flex;
     justify-content: center;
     padding: 1.5rem;
@@ -462,6 +547,7 @@ input[type="range"]::-webkit-slider-thumb {
     border-radius: var(--radius);
     box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.06);
     border: 1px solid var(--border-color);
+    width: 100%;
 }
 
 .label-paper {
@@ -470,6 +556,7 @@ input[type="range"]::-webkit-slider-thumb {
     display: grid;
     border: 1px solid var(--border-color);
     transition: all 0.3s;
+    width: 100%;
 }
 
 .label-cell {
@@ -483,105 +570,17 @@ input[type="range"]::-webkit-slider-thumb {
     min-height: 3.125rem;
 }
 
-/* 移动端适配 */
-@media screen and (max-width: 768px) {
-    .navbar {
-        padding: 0.625rem 1rem;
-    }
-
-    .navbar-logo img {
-        height: 2rem;
-    }
-
-    .ai365-link {
-        padding: 0.375rem 0.75rem;
-        font-size: 0.875rem;
-    }
-
-    .container {
-        margin: 1rem auto;
-        padding: 0 0.75rem;
-    }
-
-    .app-header {
-        padding: 1.5rem 1rem;
-    }
-
-    .app-header h1 {
-        font-size: 1.25rem;
-    }
-
-    .app-subtitle {
-        font-size: 0.875rem;
-    }
-
-    .main-content {
-        flex-direction: column;
-        padding: 1rem;
-        gap: 1rem;
-    }
-
-    .card-header {
-        padding: 1rem;
-    }
-
-    .card-header i {
-        width: 1.75rem;
-        height: 1.75rem;
-        font-size: 1rem;
-    }
-    
-    .card-title {
-        font-size: 1rem;
-    }
-
-    .grid-settings {
-        grid-template-columns: 1fr;
-    }
-
-    .btn-lg {
-        padding: 0.75rem 1.25rem;
-        font-size: 0.875rem;
-    }
+/* 修复中文版预览区域卡片样式 */
+.right-panel .card {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
 }
 
-@media print {
-    @page {
-        margin: 0;
-    }
-    body, .container, .navbar, .app-wrapper {
-        margin: 0;
-        padding: 0;
-        background: none;
-        box-shadow: none;
-    }
-    .navbar, .left-panel, .app-header, .card-header {
-        display: none;
-    }
-    .container {
-        max-width: none;
-    }
-    .main-content {
-        flex-direction: column;
-        padding: 0;
-    }
-    .right-panel {
-        width: 100%;
-        margin: 0;
-        padding: 0;
-    }
-    .card, .preview-box {
-        border: none;
-        padding: 0;
-        box-shadow: none;
-        background: none;
-    }
-    .label-paper {
-        border: none;
-        box-shadow: none;
-    }
-    .label-cell {
-        border: none;
+/* 确保在非常小的屏幕上也有足够空间显示内容 */
+@media screen and (max-width: 480px) {
+    .left-panel, .right-panel {
+        flex: 1 1 100% !important;
     }
 }
 
@@ -1027,7 +1026,7 @@ input:checked + .slider:before {
 }
 
 /* 移动端适配 */
-@media (max-width: 768px) {
+@media screen and (max-width: 768px) {
     .calculator-container {
         max-width: 100%;
     }
@@ -1464,5 +1463,184 @@ input:checked + .slider:before {
     
     .label-image {
         max-height: 80px;
+    }
+}
+
+/* 移动端适配 */
+@media screen and (max-width: 768px) {
+    .navbar {
+        padding: 0.625rem 1rem;
+    }
+
+    .navbar-logo img {
+        height: 2rem;
+    }
+
+    .ai365-link {
+        padding: 0.375rem 0.75rem;
+        font-size: 0.875rem;
+    }
+
+    .container {
+        margin: 1rem auto;
+        padding: 0 0.75rem;
+    }
+
+    .app-header {
+        padding: 1.5rem 1rem;
+    }
+
+    .app-header h1 {
+        font-size: 1.25rem;
+    }
+
+    .app-subtitle {
+        font-size: 0.875rem;
+    }
+    
+    /* 主内容区域在小屏幕下保持左右布局 */
+    .main-content {
+        flex-direction: row !important; 
+        padding: 1rem;
+        gap: 1rem;
+    }
+
+    .card-header {
+        padding: 1rem;
+    }
+
+    .card-header i {
+        width: 1.75rem;
+        height: 1.75rem;
+        font-size: 1rem;
+    }
+    
+    .card-title {
+        font-size: 1rem;
+    }
+
+    .grid-settings {
+        grid-template-columns: 1fr;
+    }
+
+    .btn-lg {
+        padding: 0.75rem 1.25rem;
+        font-size: 0.875rem;
+    }
+}
+
+@media print {
+    @page {
+        margin: 0;
+    }
+    body, .container, .navbar, .app-wrapper {
+        margin: 0;
+        padding: 0;
+        background: none;
+        box-shadow: none;
+    }
+    .navbar, .left-panel, .app-header, .card-header {
+        display: none;
+    }
+    .container {
+        max-width: none;
+    }
+    .main-content {
+        flex-direction: column;
+        padding: 0;
+    }
+    .right-panel {
+        width: 100%;
+        margin: 0;
+        padding: 0;
+    }
+    .card, .preview-box {
+        border: none;
+        padding: 0;
+        box-shadow: none;
+        background: none;
+    }
+    .label-paper {
+        border: none;
+        box-shadow: none;
+    }
+    .label-cell {
+        border: none;
+    }
+}
+
+/* 行间距和页边距设置样式 */
+.spacing-note, .margin-note {
+    font-size: 0.75rem;
+    color: var(--text-light);
+    margin-top: 0.25rem;
+    font-style: italic;
+}
+
+.sub-settings-title {
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--text-color);
+    margin: 1rem 0 0.75rem 0;
+    padding-bottom: 0.25rem;
+    border-bottom: 1px dotted var(--border-color);
+}
+
+.margin-settings {
+    margin-top: 0.5rem;
+}
+
+.margin-row {
+    display: flex;
+    gap: 1rem;
+    margin-bottom: 0.75rem;
+}
+
+.margin-input-group {
+    flex: 1;
+}
+
+.margin-input-group label {
+    display: block;
+    margin-bottom: 0.25rem;
+    font-weight: 500;
+    font-size: 0.8125rem;
+}
+
+.margin-controls {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 0.5rem;
+}
+
+.unit-indicator {
+    position: absolute;
+    right: 2.5rem;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 0.75rem;
+    color: var(--text-light);
+    pointer-events: none;
+}
+
+@media screen and (max-width: 768px) {
+    .margin-row {
+        flex-direction: column;
+        gap: 0.5rem;
+    }
+    
+    .margin-controls {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.5rem;
+    }
+    
+    .margin-note {
+        margin-top: 0.5rem;
+    }
+    
+    #resetMarginBtn {
+        width: 100%;
     }
 } 

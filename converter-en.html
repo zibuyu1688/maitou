@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Unit Converter | Mark Print Tool</title>
+    <meta name="description" content="Unit conversion tool, supporting number format conversion, length, weight, volume and other unit conversions and calculations.">
+    <meta name="keywords" content="unit converter, unit conversion, number format, length conversion, weight conversion, area conversion, volume conversion">
+    <meta name="robots" content="index, follow">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="converter.css">
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <a href="index-en.html" class="navbar-logo">
+            <img src="logo.png" alt="Mark Print Logo">
+            <span>Mark Print</span>
+        </a>
+        <div class="navbar-links">
+            <a href="index-en.html" class="navbar-link home-btn">
+                <i class="fas fa-home"></i> Home
+            </a>
+            <a href="converter-en.html" class="converter-btn active">
+                <i class="fas fa-exchange-alt"></i> Unit Converter
+            </a>
+            <a class="scys-btn" id="scysLink">
+                <i class="fas fa-gem"></i> Scys
+            </a>
+            <a href="https://www.aitool365.com" class="ai365-link" target="_blank">
+                <i class="fas fa-robot"></i> AI365
+            </a>
+            <!-- Language Switcher -->
+            <div class="lang-switcher" id="langSwitcher">
+                <div class="lang-option" data-lang="zh-CN">
+                    <span>中文</span>
+                </div>
+                <div class="lang-option active" data-lang="en">
+                    <span>EN</span>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Scys Modal -->
+    <div class="modal" id="scysModal">
+        <div class="modal-content">
+            <span class="close-modal" id="closeModal"><i class="fas fa-times"></i></span>
+            <img src="scys.jpg" alt="Scys">
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="app-wrapper">
+            <div class="app-header">
+                <h1>Unit Conversion Tool</h1>
+                <p class="app-subtitle">Number format, length, weight, area and volume unit conversion</p>
+            </div>
+
+            <div class="converter-content">
+                <!-- Conversion Type Tabs -->
+                <div class="converter-tabs">
+                    <button class="tab-btn active" data-tab="number">
+                        <i class="fas fa-font"></i> Number Format
+                    </button>
+                    <button class="tab-btn" data-tab="length">
+                        <i class="fas fa-ruler"></i> Length
+                    </button>
+                    <button class="tab-btn" data-tab="weight">
+                        <i class="fas fa-weight-hanging"></i> Weight
+                    </button>
+                    <button class="tab-btn" data-tab="area">
+                        <i class="fas fa-vector-square"></i> Area
+                    </button>
+                    <button class="tab-btn" data-tab="volume">
+                        <i class="fas fa-cube"></i> Volume
+                    </button>
+                    <button class="tab-btn" data-tab="calculator">
+                        <i class="fas fa-calculator"></i> Calculator
+                    </button>
+                </div>
+
+                <!-- Conversion Content Area -->
+                <div class="converter-panels">
+                    <!-- Number Format Conversion -->
+                    <div class="converter-panel active" id="number-panel">
+                        <div class="converter-card">
+                            <div class="card-header">
+                                <i class="fas fa-font"></i>
+                                <div>
+                                    <h2 class="card-title">Number Format Conversion</h2>
+                                    <span class="section-subtitle">Converts numbers to Chinese uppercase amount format</span>
+                                </div>
+                            </div>
+                            <div class="card-body">
+                                <div class="input-group">
+                                    <label for="numberInput">Number Amount:</label>
+                                    <input type="text" id="numberInput" placeholder="Enter a number, e.g.: 1234.56" class="converter-input">
+                                </div>
+                                <div class="input-group">
+                                    <label>Result in Chinese:</label>
+                                    <div class="result-box" id="numberResult">壹仟贰佰叁拾肆元伍角陆分</div>
+                                </div>
+                                <button id="convertNumberBtn" class="btn btn-primary">
+                                    <i class="fas fa-exchange-alt"></i> Convert
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Length Conversion -->
+                    <div class="converter-panel" id="length-panel">
+                        <div class="converter-card">
+                            <div class="card-header">
+                                <i class="fas fa-ruler"></i>
+                                <div>
+                                    <h2 class="card-title">Length Unit Conversion</h2>
+                                    <span class="section-subtitle">Supports conversion between various length units</span>
+                                </div>
+                            </div>
+                            <div class="card-body">
+                                <div class="converter-grid">
+                                    <div class="input-group">
+                                        <label for="lengthInput">Value:</label>
+                                        <input type="number" id="lengthInput" value="1" class="converter-input">
+                                    </div>
+                                    <div class="input-group">
+                                        <label for="lengthFrom">From:</label>
+                                        <select id="lengthFrom" class="converter-select">
+                                            <option value="mm">Millimeter (mm)</option>
+                                            <option value="cm">Centimeter (cm)</option>
+                                            <option value="m" selected>Meter (m)</option>
+                                            <option value="km">Kilometer (km)</option>
+                                            <option value="inch">Inch (in)</option>
+                                            <option value="ft">Foot (ft)</option>
+                                            <option value="yd">Yard (yd)</option>
+                                            <option value="mile">Mile</option>
+                                        </select>
+                                    </div>
+                                    <div class="input-group">
+                                        <label for="lengthTo">To:</label>
+                                        <select id="lengthTo" class="converter-select">
+                                            <option value="mm">Millimeter (mm)</option>
+                                            <option value="cm" selected>Centimeter (cm)</option>
+                                            <option value="m">Meter (m)</option>
+                                            <option value="km">Kilometer (km)</option>
+                                            <option value="inch">Inch (in)</option>
+                                            <option value="ft">Foot (ft)</option>
+                                            <option value="yd">Yard (yd)</option>
+                                            <option value="mile">Mile</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="input-group">
+                                    <label>Result:</label>
+                                    <div class="result-box" id="lengthResult">100 centimeters</div>
+                                </div>
+                                <button id="convertLengthBtn" class="btn btn-primary">
+                                    <i class="fas fa-exchange-alt"></i> Convert
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Weight Conversion -->
+                    <div class="converter-panel" id="weight-panel">
+                        <div class="converter-card">
+                            <div class="card-header">
+                                <i class="fas fa-weight-hanging"></i>
+                                <div>
+                                    <h2 class="card-title">Weight Unit Conversion</h2>
+                                    <span class="section-subtitle">Supports conversion between various weight units</span>
+                                </div>
+                            </div>
+                            <div class="card-body">
+                                <div class="converter-grid">
+                                    <div class="input-group">
+                                        <label for="weightInput">Value:</label>
+                                        <input type="number" id="weightInput" value="1" class="converter-input">
+                                    </div>
+                                    <div class="input-group">
+                                        <label for="weightFrom">From:</label>
+                                        <select id="weightFrom" class="converter-select">
+                                            <option value="mg">Milligram (mg)</option>
+                                            <option value="g">Gram (g)</option>
+                                            <option value="kg" selected>Kilogram (kg)</option>
+                                            <option value="t">Metric Ton (t)</option>
+                                            <option value="oz">Ounce (oz)</option>
+                                            <option value="lb">Pound (lb)</option>
+                                            <option value="jin">Jin (Chinese unit)</option>
+                                            <option value="liang">Liang (Chinese unit)</option>
+                                        </select>
+                                    </div>
+                                    <div class="input-group">
+                                        <label for="weightTo">To:</label>
+                                        <select id="weightTo" class="converter-select">
+                                            <option value="mg">Milligram (mg)</option>
+                                            <option value="g" selected>Gram (g)</option>
+                                            <option value="kg">Kilogram (kg)</option>
+                                            <option value="t">Metric Ton (t)</option>
+                                            <option value="oz">Ounce (oz)</option>
+                                            <option value="lb">Pound (lb)</option>
+                                            <option value="jin">Jin (Chinese unit)</option>
+                                            <option value="liang">Liang (Chinese unit)</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="input-group">
+                                    <label>Result:</label>
+                                    <div class="result-box" id="weightResult">1000 grams</div>
+                                </div>
+                                <button id="convertWeightBtn" class="btn btn-primary">
+                                    <i class="fas fa-exchange-alt"></i> Convert
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Area Conversion -->
+                    <div class="converter-panel" id="area-panel">
+                        <div class="converter-card">
+                            <div class="card-header">
+                                <i class="fas fa-vector-square"></i>
+                                <div>
+                                    <h2 class="card-title">Area Unit Conversion</h2>
+                                    <span class="section-subtitle">Supports conversion between various area units</span>
+                                </div>
+                            </div>
+                            <div class="card-body">
+                                <!-- Area conversion content -->
+                                <!-- Similar structure to length and weight panels -->
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Volume Conversion -->
+                    <div class="converter-panel" id="volume-panel">
+                        <div class="converter-card">
+                            <div class="card-header">
+                                <i class="fas fa-cube"></i>
+                                <div>
+                                    <h2 class="card-title">Volume Unit Conversion</h2>
+                                    <span class="section-subtitle">Supports conversion between various volume units</span>
+                                </div>
+                            </div>
+                            <div class="card-body">
+                                <!-- Volume conversion content -->
+                                <!-- Similar structure to length and weight panels -->
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Calculator -->
+                    <div class="converter-panel" id="calculator-panel">
+                        <div class="converter-card">
+                            <div class="card-header">
+                                <i class="fas fa-calculator"></i>
+                                <div>
+                                    <h2 class="card-title">Calculator</h2>
+                                    <span class="section-subtitle">Basic calculator for simple calculations</span>
+                                </div>
+                            </div>
+                            <div class="card-body">
+                                <!-- Calculator content -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <script src="converter.js"></script>
+    <script src="language.js"></script>
+</body>
+</html> 
