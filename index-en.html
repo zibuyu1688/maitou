@@ -15,6 +15,8 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="styles.css">
+    <script src="https://www.paypal.com/sdk/js?client-id=BAAsMpPRBD2_mhqyuNLa_urjcCkvalmWyKF_pTie8fqh8pel4wqkcRryR4U7BdmQfiJHKTScoVjYYQrM94&components=hosted-buttons&disable-funding=venmo&currency=USD">
+    </script>
 </head>
 <body>
     <!-- Navigation Bar -->
@@ -372,6 +374,15 @@
                                         <button type="button" id="printBtn" class="btn btn-primary btn-lg btn-block">
                                             <i class="fas fa-print"></i> Print
                                         </button>
+                                    </div>
+                                    <div class="input-group">
+                                        <div id="paypal-container-HBD38P29GNPFY"></div>
+                                        <script>
+                                          paypal.HostedButtons({
+                                            hostedButtonId: "HBD38P29GNPFY",
+                                          }).render("#paypal-container-HBD38P29GNPFY")
+                                        </script>
+                                        <div class="donation-note">Support this tool with a donation</div>
                                     </div>
                                 </div>
                             </div>

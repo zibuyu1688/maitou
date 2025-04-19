@@ -1643,4 +1643,29 @@ input:checked + .slider:before {
     #resetMarginBtn {
         width: 100%;
     }
+}
+
+/* PayPal捐赠按钮样式 */
+#paypal-container-HBD38P29GNPFY {
+    margin: 0.75rem 0;
+    text-align: center;
+    width: 100%;
+}
+
+.donation-note {
+    text-align: center;
+    color: var(--text-light);
+    font-size: 0.85rem;
+    margin-top: 0.5rem;
+    font-style: italic;
+}
+
+@media screen and (max-width: 768px) {
+    #paypal-container-HBD38P29GNPFY {
+        margin: 0.5rem 0;
+    }
+    
+    .donation-note {
+        font-size: 0.75rem;
+    }
 } 
