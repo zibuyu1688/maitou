@@ -313,7 +313,7 @@ document.addEventListener('DOMContentLoaded', function() {
     // 更新纸张尺寸配置
     const paperSizes = {
         // 快递面单尺寸
-        express: { width: '7cm', height: '16cm' },
+        express: { width: '76mm', height: '130mm' },
         express10x15: { width: '10cm', height: '15cm' },
         express15x15: { width: '15cm', height: '15cm' },
         
