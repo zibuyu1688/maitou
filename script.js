@@ -514,6 +514,12 @@ document.addEventListener('DOMContentLoaded', function() {
         // 计算间距
         const actualSpacing = (rows === 1 && cols === 1) ? 0 : spacing;
         
+        // 设置容器为网格布局
+        paperStyle.display = 'grid';
+        paperStyle.gridTemplateColumns = `repeat(${cols}, 1fr)`;
+        paperStyle.gridTemplateRows = `repeat(${rows}, 1fr)`;
+        paperStyle.gridGap = `${actualSpacing}mm`;
+        
         // 创建行和单元格
         for (let i = 0; i < rows; i++) {
             for (let j = 0; j < cols; j++) {
@@ -521,9 +527,8 @@ document.addEventListener('DOMContentLoaded', function() {
                 cell.className = 'label-cell';
                 
                 // 设置单元格样式
-                cell.style.width = `calc(${cellWidth}cm - ${actualSpacing}mm)`;
-                cell.style.height = `calc(${cellHeight}cm - ${actualSpacing}mm)`;
-                cell.style.margin = `${actualSpacing / 2}mm`;
+                cell.style.width = '100%';
+                cell.style.height = '100%';
                 cell.style.fontSize = `${fontSize}px`;
                 
                 // 根据当前内容类型设置内容
@@ -877,14 +882,7 @@ document.addEventListener('DOMContentLoaded', function() {
 
     // 设置默认边距值，根据纸张类型
     function setDefaultMargins(paperSize) {
-        let defaultMargin;
-        
-        // 标准纸张默认2cm (20mm)，其他纸张默认1cm (10mm)
-        if (paperSize === 'a4' || paperSize === 'a5' || paperSize === 'a6' || paperSize === 'b5') {
-            defaultMargin = 20; // 2cm
-        } else {
-            defaultMargin = 10; // 1cm
-        }
+        let defaultMargin = 2; // 默认边距设为2mm
         
         marginTopInput.value = defaultMargin;
         marginRightInput.value = defaultMargin;
