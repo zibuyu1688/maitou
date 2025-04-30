@@ -36,10 +36,30 @@ document.addEventListener('DOMContentLoaded', function() {
     const imageTopRadio = document.getElementById('imageTop');
     const imageBottomRadio = document.getElementById('imageBottom');
     
+    // 合格证相关元素
+    const companyNameInput = document.getElementById('companyName');
+    const productNameInput = document.getElementById('productName');
+    const productModelInput = document.getElementById('productModel');
+    const productMaterialInput = document.getElementById('productMaterial');
+    const inspectorNumberInput = document.getElementById('inspectorNumber');
+    const productionDateInput = document.getElementById('productionDate');
+    
+    // 设置当前日期为默认出厂日期
+    if (productionDateInput) {
+        const today = new Date();
+        const yyyy = today.getFullYear();
+        const mm = String(today.getMonth() + 1).padStart(2, '0');
+        const dd = String(today.getDate()).padStart(2, '0');
+        productionDateInput.value = `${yyyy}-${mm}-${dd}`;
+    }
+    
+    // 设置初始字体大小显示值
+    fontSizeValue.textContent = fontSizeInput.value + 'px';
+    
     // 用于存储上传的图片
     let uploadedImage = null;
     
-    // 当前内容类型（text、table或image-text）
+    // 当前内容类型（text、table、image-text或certificate）
     let currentContentType = 'text';
     
     // 当前图片位置
@@ -222,25 +242,42 @@ document.addEventListener('DOMContentLoaded', function() {
         }
     });
     
-    // 切换内容选项卡
+    // 标签切换
     contentTabs.forEach(tab => {
-        tab.addEventListener('click', () => {
-            // 移除所有选项卡的active类
+        tab.addEventListener('click', function() {
+            // 移除所有标签和面板的active类
             contentTabs.forEach(t => t.classList.remove('active'));
-            // 移除所有面板的active类
-            contentPanels.forEach(p => {
-                p.classList.remove('active');
-                p.style.display = 'none';
-            });
+            contentPanels.forEach(p => p.classList.remove('active'));
             
-            // 添加active类到当前选项卡
-            tab.classList.add('active');
+            // 为当前标签添加active类
+            this.classList.add('active');
+            
+            // 获取当前标签对应的内容类型
+            currentContentType = this.getAttribute('data-content-type');
             
             // 显示对应的面板
-            currentContentType = tab.dataset.contentType;
             const targetPanel = document.getElementById(`${currentContentType}-content-panel`);
-            targetPanel.classList.add('active');
-            targetPanel.style.display = 'block';
+            if (targetPanel) {
+                targetPanel.classList.add('active');
+                targetPanel.style.display = 'block';
+            }
+            
+            // 隐藏其他面板
+            contentPanels.forEach(panel => {
+                if (panel.id !== `${currentContentType}-content-panel`) {
+                    panel.style.display = 'none';
+                }
+            });
+            
+            // 如果是合格证，自动设置边距为5mm和字体大小为16px
+            if (currentContentType === 'certificate') {
+                marginTopInput.value = 5;
+                marginRightInput.value = 5;
+                marginBottomInput.value = 5;
+                marginLeftInput.value = 5;
+                fontSizeInput.value = 16;
+                fontSizeValue.textContent = '16px';
+            }
             
             // 更新预览
             updatePreview();
@@ -360,6 +397,21 @@ document.addEventListener('DOMContentLoaded', function() {
         }
     });
 
+    // 监听方向切换操作
+    portraitRadio.addEventListener('change', function() {
+        if (this.checked) {
+            updatePreview();
+            console.log('切换到竖版:', getPaperSize());
+        }
+    });
+
+    landscapeRadio.addEventListener('change', function() {
+        if (this.checked) {
+            updatePreview();
+            console.log('切换到横版:', getPaperSize());
+        }
+    });
+
     // 监听纸张尺寸选择变化
     paperSizeSelect.addEventListener('change', function() {
         if (this.value === 'custom') {
@@ -367,6 +419,7 @@ document.addEventListener('DOMContentLoaded', function() {
         } else {
             customSizeInputs.style.display = 'none';
         }
+        console.log('纸张尺寸变化:', this.value, getPaperSize());
         updatePreview();
     });
 
@@ -386,6 +439,11 @@ document.addEventListener('DOMContentLoaded', function() {
             };
         }
         return paperSizes[paperSizeKey];
+    }
+    
+    // 解析尺寸，去除单位并返回数值
+    function parseSize(size) {
+        return parseFloat(size.replace(/[^0-9.]/g, ''));
     }
     
     // 获取表格版内容
@@ -411,180 +469,93 @@ document.addEventListener('DOMContentLoaded', function() {
     
     // 更新预览功能
     function updatePreview() {
-        // 获取所需的值
+        const paperSize = getPaperSize();
+        const rows = parseInt(rowsInput.value, 10);
+        const cols = parseInt(colsInput.value, 10);
         const fontSize = fontSizeInput.value;
-        const rows = parseInt(rowsInput.value);
-        const cols = parseInt(colsInput.value);
-        const paperSize = paperSizeSelect.value;
-        const orientation = document.querySelector('input[name="orientation"]:checked').value;
-        const contentType = document.querySelector('.content-tab.active').dataset.contentType;
-        const spacing = parseFloat(spacingInput.value) || 0; // 获取行间距，默认为0
+        const spacing = spacingInput.value;
+        const orientation = portraitRadio.checked ? 'portrait' : 'landscape';
         
-        // 获取边距值
-        const marginTop = parseFloat(marginTopInput.value) || 0;
-        const marginRight = parseFloat(marginRightInput.value) || 0;
-        const marginBottom = parseFloat(marginBottomInput.value) || 0;
-        const marginLeft = parseFloat(marginLeftInput.value) || 0;
+        console.log('更新预览:', orientation, paperSize);
         
-        // 清空预览容器
+        // 设置纸张尺寸和方向
+        const paperStyle = labelPaper.style;
+        
+        if (orientation === 'portrait') {
+            paperStyle.width = paperSize.width;
+            paperStyle.height = paperSize.height;
+        } else {
+            paperStyle.width = paperSize.height;
+            paperStyle.height = paperSize.width;
+        }
+        
+        // 设置页边距
+        const marginTop = marginTopInput.value;
+        const marginRight = marginRightInput.value;
+        const marginBottom = marginBottomInput.value;
+        const marginLeft = marginLeftInput.value;
+        
+        paperStyle.padding = `${marginTop}mm ${marginRight}mm ${marginBottom}mm ${marginLeft}mm`;
+        
+        // 清空现有内容
         labelPaper.innerHTML = '';
         
-        // 设置纸张尺寸
-        let paperWidth, paperHeight;
+        // 计算实际可用空间（以厘米为单位）
+        const widthInCm = parseSize((orientation === 'portrait' ? paperSize.width : paperSize.height));
+        const heightInCm = parseSize((orientation === 'portrait' ? paperSize.height : paperSize.width));
         
-        // 根据选择的纸张类型设置尺寸 (单位：毫米)
-        switch(paperSize) {
-            case 'a4':
-                paperWidth = 210;
-                paperHeight = 297;
-                break;
-            case 'a5':
-                paperWidth = 148;
-                paperHeight = 210;
-                break;
-            case 'a6':
-                paperWidth = 105;
-                paperHeight = 148;
-                break;
-            case 'b5':
-                paperWidth = 176;
-                paperHeight = 250;
-                break;
-            case 'express':
-                paperWidth = 70;
-                paperHeight = 160;
-                break;
-            case 'express10x15':
-                paperWidth = 100;
-                paperHeight = 150;
-                break;
-            case 'express15x15':
-                paperWidth = 150;
-                paperHeight = 150;
-                break;
-            case 'businessCard':
-                paperWidth = 90;
-                paperHeight = 50;
-                break;
-            case 'postcard':
-                paperWidth = 148;
-                paperHeight = 100;
-                break;
-            case 'custom':
-                paperWidth = parseFloat(document.getElementById('customWidth').value) * 10;
-                paperHeight = parseFloat(document.getElementById('customHeight').value) * 10;
-                break;
-            default:
-                paperWidth = 100;
-                paperHeight = 100;
-        }
+        const availableWidth = widthInCm - (marginLeft / 10) - (marginRight / 10);
+        const availableHeight = heightInCm - (marginTop / 10) - (marginBottom / 10);
         
-        // 根据方向调整宽高
-        if (orientation === 'landscape') {
-            [paperWidth, paperHeight] = [paperHeight, paperWidth];
-        }
+        // 计算每个单元格的尺寸
+        const cellWidth = availableWidth / cols;
+        const cellHeight = availableHeight / rows;
         
-        // 计算可用内容区域（减去边距）
-        const contentWidth = paperWidth - marginLeft - marginRight;
-        const contentHeight = paperHeight - marginTop - marginBottom;
+        // 计算间距
+        const actualSpacing = (rows === 1 && cols === 1) ? 0 : spacing;
         
-        // 设置纸张尺寸
-        labelPaper.style.width = paperWidth + 'mm';
-        labelPaper.style.height = paperHeight + 'mm';
-        labelPaper.style.padding = `${marginTop}mm ${marginRight}mm ${marginBottom}mm ${marginLeft}mm`;
-        
-        // 计算每个单元格的尺寸，考虑间距
-        const cellWidth = (contentWidth - spacing * (cols - 1)) / cols;
-        const cellHeight = (contentHeight - spacing * (rows - 1)) / rows;
-        
-        // 设置网格样式
-        labelPaper.style.gridTemplateColumns = `repeat(${cols}, 1fr)`;
-        labelPaper.style.gridTemplateRows = `repeat(${rows}, 1fr)`;
-        labelPaper.style.gap = spacing + 'mm';
-        
-        // 创建单元格
-        for (let i = 0; i < rows * cols; i++) {
-            const cell = document.createElement('div');
-            cell.className = 'label-cell';
-            cell.style.fontSize = fontSize + 'px';
-            
-            if (contentType === 'text') {
-                // 文字版模式
-                const content = contentInput.value;
-                cell.textContent = content;
-            } else if (contentType === 'table') {
-                // 表格版模式
-                cell.className = 'label-cell table-label-cell';
-                const tableContent = document.createElement('div');
-                tableContent.className = 'table-content';
+        // 创建行和单元格
+        for (let i = 0; i < rows; i++) {
+            for (let j = 0; j < cols; j++) {
+                const cell = document.createElement('div');
+                cell.className = 'label-cell';
                 
-                // 添加所有表格行的内容
-                const tableRows = document.querySelectorAll('#table-content-panel .table-cell-input');
-                tableRows.forEach(input => {
-                    if (input.value.trim()) {
-                        const row = document.createElement('div');
-                        row.className = 'table-content-row';
-                        row.textContent = input.value;
-                        tableContent.appendChild(row);
+                // 设置单元格样式
+                cell.style.width = `calc(${cellWidth}cm - ${actualSpacing}mm)`;
+                cell.style.height = `calc(${cellHeight}cm - ${actualSpacing}mm)`;
+                cell.style.margin = `${actualSpacing / 2}mm`;
+                cell.style.fontSize = `${fontSize}px`;
+                
+                // 根据当前内容类型设置内容
+                if (currentContentType === 'text') {
+                    cell.textContent = contentInput.value;
+                } else if (currentContentType === 'table') {
+                    cell.innerHTML = formatTableContent(getTableContent());
+                } else if (currentContentType === 'image-text') {
+                    cell.innerHTML = formatTableContent(getImageTextContent());
+                } else if (currentContentType === 'certificate') {
+                    cell.innerHTML = getCertificateContent();
+                    
+                    // 强制更新印章样式
+                    const stampCircle = cell.querySelector('.stamp-circle');
+                    if (stampCircle) {
+                        stampCircle.style.width = '60px';
+                        stampCircle.style.height = '60px';
+                        stampCircle.style.border = '2px solid rgba(255, 0, 0, 0.7)';
+                        stampCircle.style.borderRadius = '50%';
+                        stampCircle.style.display = 'flex';
+                        stampCircle.style.alignItems = 'center';
+                        stampCircle.style.justifyContent = 'center';
+                        stampCircle.style.transform = 'rotate(15deg)';
+                        stampCircle.style.color = 'rgba(255, 0, 0, 0.8)';
+                        stampCircle.style.fontWeight = 'bold';
+                        stampCircle.style.fontSize = '0.9em';
                     }
-                });
-                
-                cell.appendChild(tableContent);
-            } else if (contentType === 'image-text') {
-                // 图文版模式
-                cell.className = 'label-cell image-text-label-cell';
-                const imagePosition = document.querySelector('input[name="imagePosition"]:checked').value;
-                const previewImage = document.getElementById('previewImage');
-                
-                if (previewImage.src && previewImage.style.display !== 'none') {
-                    const imgContainer = document.createElement('div');
-                    imgContainer.className = 'image-container';
-                    const img = document.createElement('img');
-                    img.className = 'label-image';
-                    img.src = previewImage.src;
-                    imgContainer.appendChild(img);
-                    
-                    const tableContent = document.createElement('div');
-                    tableContent.className = 'table-content';
-                    
-                    // 添加所有图文行的内容
-                    const imageTextRows = document.querySelectorAll('#image-text-content-panel .table-cell-input');
-                    imageTextRows.forEach(input => {
-                        if (input.value.trim()) {
-                            const row = document.createElement('div');
-                            row.className = 'table-content-row';
-                            row.textContent = input.value;
-                            tableContent.appendChild(row);
-                        }
-                    });
-                    
-                    if (imagePosition === 'top') {
-                        cell.appendChild(imgContainer);
-                        cell.appendChild(tableContent);
-                    } else {
-                        cell.appendChild(tableContent);
-                        cell.appendChild(imgContainer);
-                    }
-                } else {
-                    // 没有图片时，只显示文本
-                    const tableContent = document.createElement('div');
-                    tableContent.className = 'table-content';
-                    
-                    const imageTextRows = document.querySelectorAll('#image-text-content-panel .table-cell-input');
-                    imageTextRows.forEach(input => {
-                        if (input.value.trim()) {
-                            const row = document.createElement('div');
-                            row.className = 'table-content-row';
-                            row.textContent = input.value;
-                            tableContent.appendChild(row);
-                        }
-                    });
-                    
-                    cell.appendChild(tableContent);
                 }
+                
+                // 将单元格添加到纸张
+                labelPaper.appendChild(cell);
             }
-            
-            labelPaper.appendChild(cell);
         }
     }
 
@@ -598,6 +569,11 @@ document.addEventListener('DOMContentLoaded', function() {
     ].forEach(input => {
         input.addEventListener('input', updatePreview);
         input.addEventListener('change', updatePreview);
+    });
+
+    // 字体大小滑块值变化时更新显示的字体大小数值
+    fontSizeInput.addEventListener('input', function() {
+        fontSizeValue.textContent = this.value + 'px';
     });
 
     // 打印功能
@@ -621,6 +597,8 @@ document.addEventListener('DOMContentLoaded', function() {
         let html = `
             <html>
             <head>
+                <meta charset="UTF-8">
+                <title>打印</title>
                 <style>
                     @page {
                         size: ${isLandscape ? size.height : size.width} ${isLandscape ? size.width : size.height};
@@ -676,14 +654,97 @@ document.addEventListener('DOMContentLoaded', function() {
                     .image-text-cell {
                         flex-direction: column;
                     }
+                    .certificate-preview {
+                        border: 1px solid #000 !important;
+                        padding: 10px !important;
+                        display: flex;
+                        flex-direction: column;
+                        text-align: left;
+                    }
+                    .certificate-header {
+                        text-align: center !important;
+                        border-bottom: 1px solid #000 !important;
+                        margin-bottom: 10px !important;
+                        padding-bottom: 5px !important;
+                    }
+                    .certificate-header h3 {
+                        margin: 0 auto !important;
+                        text-align: center !important;
+                        display: block !important;
+                        width: 100% !important;
+                        font-size: 1.3em !important;
+                        font-weight: bold !important;
+                    }
+                    .certificate-body {
+                        flex: 1;
+                        display: flex;
+                        flex-direction: column;
+                        justify-content: flex-start;
+                        min-height: fit-content;
+                    }
+                    .certificate-row {
+                        display: flex;
+                        margin-bottom: 5px;
+                        line-height: 1.4;
+                    }
+                    .certificate-row p {
+                        margin: 0;
+                        padding: 0;
+                        line-height: 1.4;
+                    }
+                    .inspector-signature {
+                        display: flex !important;
+                        justify-content: space-between !important;
+                        align-items: center !important;
+                        margin-top: 10px !important;
+                    }
+                    .stamp-circle {
+                        width: 60px !important;
+                        height: 60px !important;
+                        border: 2px solid rgba(255, 0, 0, 0.7) !important;
+                        border-radius: 50% !important;
+                        display: flex !important;
+                        align-items: center !important;
+                        justify-content: center !important;
+                        transform: rotate(15deg) !important;
+                        color: rgba(255, 0, 0, 0.8) !important;
+                        font-weight: bold !important;
+                        font-size: 0.9em !important;
+                    }
+                    .label {
+                        width: 6rem;
+                        flex-shrink: 0;
+                        font-weight: 500;
+                    }
+                    .value {
+                        flex: 1;
+                    }
                     @media print {
+                        .certificate-preview {
+                            border: 1px solid #000 !important;
+                            padding: 10px !important;
+                        }
+                        .certificate-header {
+                            border-bottom: 1px solid #000 !important;
+                        }
+                        .certificate-footer {
+                            border-top: 1px dashed #000 !important;
+                        }
                         .cell {
-                            border: none;
+                            border: none !important;
+                        }
+                        .cell .certificate-preview {
+                            border: 1px solid #000 !important;
+                        }
+                        .stamp-circle {
+                            border: 2px solid rgba(255, 0, 0, 0.7) !important;
+                            color: rgba(255, 0, 0, 0.8) !important;
                         }
                     }
                 </style>
             </head>
-            <body>`;
+            <body>
+        `;
 
         for (let copy = 0; copy < copies; copy++) {
             html += '<div class="page">';
@@ -750,6 +811,52 @@ document.addEventListener('DOMContentLoaded', function() {
                         html += `</div>`;
                     }
                     break;
+                    
+                case 'certificate':
+                    // 合格证打印
+                    html += `<div class="cell" style="display: block; text-align: center; border: none; padding: 10px;">
+                        <div class="certificate-preview">
+                            <div class="certificate-header">
+                                <h3>合格证</h3>
+                            </div>
+                            <div class="certificate-body">
+                                <div class="certificate-row">
+                                    <span class="label">公司名称：</span>
+                                    <span class="value">${companyName ? companyName.value : '义乌市黄丰包装制品有限公司'}</span>
+                                </div>
+                                <div class="certificate-row">
+                                    <span class="label">产品名称：</span>
+                                    <span class="value">${productName ? productName.value : ''}</span>
+                                </div>
+                                <div class="certificate-row">
+                                    <span class="label">产品型号：</span>
+                                    <span class="value">${productModel ? productModel.value : ''}</span>
+                                </div>
+                                <div class="certificate-row">
+                                    <span class="label">材质：</span>
+                                    <span class="value">${productMaterial ? productMaterial.value : ''}</span>
+                                </div>
+                                <div class="certificate-row">
+                                    <span class="label">检验员：</span>
+                                    <span class="value">${inspectorNumber ? inspectorNumber.value : '01'}</span>
+                                </div>
+                                <div class="certificate-row">
+                                    <span class="label">出厂日期：</span>
+                                    <span class="value">${productionDateInput && productionDateInput.value ? productionDateInput.value : ''}</span>
+                                </div>
+                                <div class="certificate-row">
+                                    <p>本产品经过检验，符合相关标准，准予出厂。</p>
+                                </div>
+                                <div class="inspector-signature">
+                                    <span>检验员：${inspectorNumber ? inspectorNumber.value : '01'}</span>
+                                    <div class="stamp-circle">
+                                        <span>质量合格</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>`;
+                    break;
             }
             
             html += '</div>';
@@ -762,7 +869,7 @@ document.addEventListener('DOMContentLoaded', function() {
         setTimeout(() => {
             printWindow.print();
             printWindow.close();
-        }, 250);
+        }, 500);
     });
 
     // 初始化预览
@@ -815,6 +922,80 @@ document.addEventListener('DOMContentLoaded', function() {
     // 初始化设置
     setDefaultMargins(paperSizeSelect.value);
     updateSpacing();
+
+    // 新增函数：获取合格证内容
+    function getCertificateContent() {
+        // 获取合格证各输入字段的值
+        const companyName = companyNameInput ? companyNameInput.value : '义乌市黄丰包装制品有限公司';
+        const productName = productNameInput ? productNameInput.value : '';
+        const productModel = productModelInput ? productModelInput.value : '';
+        const productMaterial = productMaterialInput ? productMaterialInput.value : '';
+        const inspectorNumber = inspectorNumberInput ? inspectorNumberInput.value : '01';
+        
+        // 格式化日期
+        let formattedDate = '';
+        if (productionDateInput && productionDateInput.value) {
+            const dateObj = new Date(productionDateInput.value);
+            const yyyy = dateObj.getFullYear();
+            const mm = String(dateObj.getMonth() + 1).padStart(2, '0');
+            const dd = String(dateObj.getDate()).padStart(2, '0');
+            formattedDate = `${yyyy}-${mm}-${dd}`;
+        }
+        
+        // 构建合格证HTML
+        return `
+            <div class="certificate-preview" style="border: 1px solid #000; padding: 10px;">
+                <div class="certificate-header" style="text-align: center; border-bottom: 1px solid #000; margin-bottom: 10px;">
+                    <h3 style="margin: 0 auto; text-align: center; display: block; width: 100%; font-size: 1.3em; font-weight: bold;">合格证</h3>
+                </div>
+                <div class="certificate-body" style="display: flex; flex-direction: column; justify-content: flex-start; height: auto;">
+                    <div class="certificate-row">
+                        <span class="label">公司名称：</span>
+                        <span class="value">${companyName}</span>
+                    </div>
+                    <div class="certificate-row">
+                        <span class="label">产品名称：</span>
+                        <span class="value">${productName}</span>
+                    </div>
+                    <div class="certificate-row">
+                        <span class="label">产品型号：</span>
+                        <span class="value">${productModel}</span>
+                    </div>
+                    <div class="certificate-row">
+                        <span class="label">材质：</span>
+                        <span class="value">${productMaterial}</span>
+                    </div>
+                    <div class="certificate-row">
+                        <span class="label">检验员：</span>
+                        <span class="value">${inspectorNumber}</span>
+                    </div>
+                    <div class="certificate-row">
+                        <span class="label">出厂日期：</span>
+                        <span class="value">${formattedDate}</span>
+                    </div>
+                    <div class="certificate-row" style="margin-top: 5px; margin-bottom: 5px;">
+                        <p style="margin: 0; padding: 0;">本产品经过检验，符合相关标准，准予出厂。</p>
+                    </div>
+                    <div class="inspector-signature" style="display: flex; justify-content: space-between; align-items: center; margin-top: 10px;">
+                        <span>检验员：${inspectorNumber}</span>
+                        <div class="stamp-circle" style="width: 60px; height: 60px; border: 2px solid rgba(255, 0, 0, 0.7); border-radius: 50%; display: flex; align-items: center; justify-content: center; transform: rotate(15deg); color: rgba(255, 0, 0, 0.8); font-weight: bold; font-size: 0.9em;">
+                            <span>质量合格</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        `;
+    }
+
+    // 处理表格内容显示
+    function formatTableContent(content) {
+        let html = '<div class="table-content">';
+        content.forEach(rowText => {
+            html += `<div class="table-content-row">${rowText}</div>`;
+        });
+        html += '</div>';
+        return html;
+    }
 });
 
 // 计算器功能

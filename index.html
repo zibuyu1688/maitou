@@ -88,6 +88,9 @@
                                     <button class="content-tab" data-content-type="image-text">
                                         图文版
                                     </button>
+                                    <button class="content-tab" data-content-type="certificate">
+                                        合格证
+                                    </button>
                                 </div>
                                 <div class="input-group content-panel active" id="text-content-panel">
                                     <label for="content"> 唛头内容：</label>
@@ -176,6 +179,51 @@
                                                     <button type="button" id="removeImageTextRowBtn" class="btn btn-sm">
                                                         <i class="fas fa-minus"></i> 删除行
                                                     </button>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="input-group content-panel" id="certificate-content-panel" style="display: none;">
+                                    <label>合格证内容：</label>
+                                    <div class="certificate-container">
+                                        <div class="certificate-header">
+                                            <h3 class="certificate-title" style="text-align: center; margin: 0 auto; display: block; width: 100%;">合格证</h3>
+                                        </div>
+                                        <div class="certificate-content">
+                                            <div class="certificate-row">
+                                                <label for="companyName">公司名称：</label>
+                                                <input type="text" id="companyName" class="certificate-input" value="xx有限公司">
+                                            </div>
+                                            <div class="certificate-row">
+                                                <label for="productName">产品名称：</label>
+                                                <input type="text" id="productName" class="certificate-input" placeholder="请输入产品名称">
+                                            </div>
+                                            <div class="certificate-row">
+                                                <label for="productModel">产品型号：</label>
+                                                <input type="text" id="productModel" class="certificate-input" placeholder="请输入产品型号">
+                                            </div>
+                                            <div class="certificate-row">
+                                                <label for="productMaterial">材质：</label>
+                                                <input type="text" id="productMaterial" class="certificate-input" placeholder="请输入产品材质">
+                                            </div>
+                                            <div class="certificate-row">
+                                                <label for="inspectorNumber">检验员：</label>
+                                                <input type="text" id="inspectorNumber" class="certificate-input" value="01">
+                                            </div>
+                                            <div class="certificate-row">
+                                                <label for="productionDate">出厂日期：</label>
+                                                <input type="date" id="productionDate" class="certificate-input">
+                                            </div>
+                                            <div class="certificate-footer">
+                                                <p>本产品经过检验，符合相关标准，准予出厂。</p>
+                                                <div class="inspector-signature">
+                                                    <span>检验员：01</span>
+                                                    <div class="certificate-stamp">
+                                                        <div class="stamp-text">
+                                                            <span>质量合格</span>
+                                                        </div>
+                                                    </div>
                                                 </div>
                                             </div>
                                         </div>
@@ -336,8 +384,8 @@
                                 <div class="input-group">
                                     <label for="fontSize">字体大小：</label>
                                     <div class="font-size-control">
-                                        <input type="range" id="fontSize" min="12" max="72" value="24">
-                                        <span id="fontSizeValue">24px</span>
+                                        <input type="range" id="fontSize" min="12" max="72" value="20">
+                                        <span id="fontSizeValue">20px</span>
                                     </div>
                                 </div>
                             </div>

@@ -1561,11 +1561,65 @@ input:checked + .slider:before {
         background: none;
     }
     .label-paper {
-        border: none;
-        box-shadow: none;
+        border: none !important;
     }
     .label-cell {
-        border: none;
+        border: none !important;
+    }
+    .certificate-container {
+        border: none !important;
+    }
+    .certificate-title {
+        text-align: center !important;
+        width: 100% !important;
+        display: block !important;
+        margin: 0 auto !important;
+        padding: 5px 0 !important;
+    }
+    .certificate-header {
+        border-bottom: none !important;
+        text-align: center !important;
+    }
+    .certificate-stamp {
+        display: none;
+    }
+    .stamp-text {
+        display: none;
+    }
+    .inspector-signature {
+        display: block !important;
+    }
+    .inspector-signature span:after {
+        content: "质量合格";
+        color: rgba(255, 0, 0, 0.8);
+        font-weight: bold;
+        margin-left: 10px;
+    }
+
+    /* 专用于合格证打印的样式 */
+    .certificate-preview {
+        border: 1px solid #000 !important;
+        padding: 10px !important;
+        overflow: visible !important;
+        box-shadow: none !important;
+    }
+    .certificate-preview .certificate-header {
+        border-bottom: 1px solid #000 !important;
+        text-align: center !important;
+        margin-bottom: 10px !important;
+    }
+    .certificate-preview .certificate-header h3 {
+        margin: 0 auto !important;
+        text-align: center !important;
+        display: block !important;
+        width: 100% !important;
+        font-weight: bold !important;
+    }
+    .cell .certificate-preview {
+        border: 1px solid #000 !important;
+    }
+    .cell {
+        border: none !important;
     }
 }
 
@@ -1667,5 +1721,257 @@ input:checked + .slider:before {
     
     .donation-note {
         font-size: 0.75rem;
+    }
+}
+
+/* 合格证样式 */
+.certificate-container {
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius);
+    padding: 1rem;
+    background-color: #fff;
+    box-shadow: var(--shadow-sm);
+    max-width: 100%;
+    margin: 0 auto;
+}
+
+.certificate-header {
+    text-align: center;
+    margin-bottom: 1.5rem;
+    border-bottom: 1px solid var(--border-color);
+    padding-bottom: 0.5rem;
+}
+
+.certificate-title {
+    font-size: 1.5rem;
+    font-weight: bold;
+    margin: 0 auto;
+    padding: 0.5rem 0;
+    text-align: center;
+    width: 100%;
+    display: block;
+}
+
+.certificate-content {
+    padding: 0 0.5rem;
+}
+
+.certificate-row {
+    display: flex;
+    margin-bottom: 0.5rem;
+    align-items: center;
+}
+
+.certificate-row p {
+    margin: 0;
+    padding: 0;
+    line-height: 1.4;
+    width: 100%;
+}
+
+.certificate-row label {
+    width: 6rem;
+    flex-shrink: 0;
+    font-weight: 500;
+}
+
+.certificate-input {
+    flex: 1;
+    padding: 0.5rem;
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-sm);
+    font-size: 0.9rem;
+    background-color: #fff;
+    transition: border-color 0.3s;
+}
+
+.certificate-input:focus {
+    border-color: var(--primary-color);
+    outline: none;
+    box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.1);
+}
+
+.certificate-input::placeholder {
+    color: #94a3b8;
+}
+
+.certificate-footer {
+    margin-top: 1.5rem;
+    padding-top: 1rem;
+    border-top: 1px dashed var(--border-color);
+    text-align: center;
+}
+
+.certificate-footer p {
+    margin-bottom: 1rem;
+    font-size: 0.9rem;
+}
+
+.inspector-signature {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 1rem;
+}
+
+.inspector-signature span {
+    font-size: 0.9rem;
+}
+
+.certificate-stamp,
+.stamp-preview,
+.stamp-circle {
+    width: 60px !important;
+    height: 60px !important;
+    border: 2px solid rgba(255, 0, 0, 0.7) !important;
+    border-radius: 50% !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    color: rgba(255, 0, 0, 0.8) !important;
+    transform: rotate(15deg) !important;
+    position: relative !important;
+    margin-left: auto !important;
+}
+
+.stamp-text,
+.stamp-inner {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    text-align: center !important;
+    font-size: 0.85em !important;
+    line-height: 1.2 !important;
+    color: rgba(255, 0, 0, 0.8) !important;
+    font-weight: bold !important;
+}
+
+@media screen and (max-width: 768px) {
+    .certificate-row {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+    
+    .certificate-row label {
+        width: 100%;
+        margin-bottom: 0.25rem;
+    }
+    
+    .certificate-input {
+        width: 100%;
+    }
+    
+    .certificate-stamp {
+        width: 5rem;
+        height: 5rem;
+    }
+    
+    .stamp-text {
+        font-size: 0.6rem;
+    }
+}
+
+/* 合格证预览样式 */
+.certificate-preview {
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    padding: 10px;
+    background-color: #fff;
+    font-size: 0.9em;
+    display: flex;
+    flex-direction: column;
+}
+
+.certificate-preview .certificate-header {
+    text-align: center;
+    margin-bottom: 10px;
+    padding-bottom: 5px;
+    border-bottom: 1px solid #ddd;
+}
+
+.certificate-preview .certificate-body {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    min-height: fit-content;
+}
+
+.certificate-preview .certificate-row {
+    display: flex;
+    margin-bottom: 8px;
+    line-height: 1.4;
+}
+
+.certificate-preview .label {
+    width: 6rem;
+    flex-shrink: 0;
+    font-weight: 500;
+}
+
+.certificate-preview .value {
+    flex: 1;
+}
+
+.certificate-preview .certificate-footer {
+    margin-top: auto;
+    padding-top: 8px;
+    border-top: 1px dashed #ddd;
+    text-align: center;
+}
+
+.certificate-preview .certificate-footer p {
+    margin-bottom: 8px;
+    font-size: 0.9em;
+}
+
+.certificate-preview .inspector-signature {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.stamp-preview {
+    width: 60px;
+    height: 60px;
+    border: 2px solid rgba(255, 0, 0, 0.7);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: rgba(255, 0, 0, 0.8);
+    transform: rotate(15deg);
+    position: relative;
+    margin-left: auto;
+}
+
+.stamp-inner {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    font-size: 0.85em;
+    line-height: 1.2;
+    color: rgba(255, 0, 0, 0.8);
+    font-weight: bold;
+}
+
+@media screen and (max-width: 768px) {
+    .certificate-preview .certificate-row {
+        flex-direction: column;
+        margin-bottom: 12px;
+    }
+    
+    .certificate-preview .label {
+        width: 100%;
+        margin-bottom: 2px;
+    }
+    
+    .stamp-preview {
+        width: 3rem;
+        height: 3rem;
+    }
+    
+    .stamp-inner {
+        font-size: 0.75em;
     }
 } 
