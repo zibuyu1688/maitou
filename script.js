@@ -494,30 +494,13 @@ document.addEventListener('DOMContentLoaded', function() {
         // 设置纸张样式
         paperStyle.width = `${paperWidth}mm`;
         paperStyle.height = `${paperHeight}mm`;
-        
-        // 计算实际可用空间（考虑边距）
-        const marginTop = parseFloat(marginTopInput.value);
-        const marginRight = parseFloat(marginRightInput.value);
-        const marginBottom = parseFloat(marginBottomInput.value);
-        const marginLeft = parseFloat(marginLeftInput.value);
-        
-        const availableWidth = paperWidth - marginLeft - marginRight;
-        const availableHeight = paperHeight - marginTop - marginBottom;
-        
-        // 计算单个单元格的尺寸（考虑间距）
-        const totalSpacingWidth = (cols - 1) * parseFloat(spacing);
-        const totalSpacingHeight = (rows - 1) * parseFloat(spacing);
-        
-        const cellWidth = (availableWidth - totalSpacingWidth) / cols;
-        const cellHeight = (availableHeight - totalSpacingHeight) / rows;
-        
-        // 设置容器样式
-        paperStyle.padding = `${marginTop}mm ${marginRight}mm ${marginBottom}mm ${marginLeft}mm`;
         paperStyle.display = 'grid';
-        paperStyle.gridTemplateColumns = `repeat(${cols}, ${cellWidth}mm)`;
-        paperStyle.gridTemplateRows = `repeat(${rows}, ${cellHeight}mm)`;
+        paperStyle.gridTemplateColumns = `repeat(${cols}, 1fr)`;
+        paperStyle.gridTemplateRows = `repeat(${rows}, 1fr)`;
         paperStyle.gridGap = `${spacing}mm`;
+        paperStyle.padding = `${marginTopInput.value}mm ${marginRightInput.value}mm ${marginBottomInput.value}mm ${marginLeftInput.value}mm`;
         paperStyle.boxSizing = 'border-box';
+        paperStyle.position = 'relative';
         
         // 清空现有内容
         labelPaper.innerHTML = '';
@@ -526,38 +509,49 @@ document.addEventListener('DOMContentLoaded', function() {
         for (let i = 0; i < rows * cols; i++) {
             const cell = document.createElement('div');
             cell.className = 'label-cell';
+            
+            // 设置单元格样式
             cell.style.cssText = `
-                width: ${cellWidth}mm;
-                height: ${cellHeight}mm;
+                width: 100%;
+                height: 100%;
                 display: flex;
                 align-items: center;
                 justify-content: center;
+                text-align: center;
                 font-size: ${fontSize}px;
-                border: 1px dashed #ddd;
-                box-sizing: border-box;
-                overflow: visible;
                 white-space: nowrap;
-                padding: 0;
-                margin: 0;
+                overflow: visible;
+                box-sizing: border-box;
+                position: relative;
             `;
             
             // 根据当前内容类型设置内容
             if (currentContentType === 'text') {
-                cell.textContent = contentInput.value;
+                const content = document.createElement('div');
+                content.style.cssText = `
+                    width: 100%;
+                    text-align: center;
+                    position: absolute;
+                    left: 0;
+                    right: 0;
+                    display: flex;
+                    justify-content: center;
+                    align-items: center;
+                `;
+                content.textContent = contentInput.value;
+                cell.appendChild(content);
             } else if (currentContentType === 'table') {
                 const content = document.createElement('div');
                 content.style.cssText = `
                     width: 100%;
                     text-align: center;
-                    white-space: nowrap;
-                    overflow: visible;
+                    display: flex;
+                    flex-direction: column;
+                    align-items: center;
+                    justify-content: center;
                 `;
                 content.innerHTML = formatTableContent(getTableContent());
                 cell.appendChild(content);
-            } else if (currentContentType === 'image-text') {
-                cell.innerHTML = formatTableContent(getImageTextContent());
-            } else if (currentContentType === 'certificate') {
-                cell.innerHTML = getCertificateContent();
             }
             
             labelPaper.appendChild(cell);
@@ -943,22 +937,18 @@ document.addEventListener('DOMContentLoaded', function() {
     // 修改打印样式
     const printStyles = `
         @media print {
-            @page {
-                size: attr(data-size);
-                margin: 0;
-            }
-            body {
-                margin: 0;
-                padding: 0;
-            }
-            #labelPaper {
-                width: 100% !important;
-                height: 100% !important;
-            }
             .label-cell {
-                border: none !important;
-                overflow: visible !important;
-                white-space: nowrap !important;
+                display: flex !important;
+                align-items: center !important;
+                justify-content: center !important;
+                text-align: center !important;
+            }
+            .label-cell > div {
+                width: 100% !important;
+                text-align: center !important;
+                display: flex !important;
+                justify-content: center !important;
+                align-items: center !important;
             }
         }
     `;
