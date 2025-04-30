@@ -476,91 +476,91 @@ document.addEventListener('DOMContentLoaded', function() {
         const spacing = spacingInput.value;
         const orientation = portraitRadio.checked ? 'portrait' : 'landscape';
         
-        console.log('更新预览:', orientation, paperSize);
-        
         // 设置纸张尺寸和方向
         const paperStyle = labelPaper.style;
         
-        if (orientation === 'portrait') {
-            paperStyle.width = paperSize.width;
-            paperStyle.height = paperSize.height;
-        } else {
-            paperStyle.width = paperSize.height;
-            paperStyle.height = paperSize.width;
-        }
+        // 将尺寸单位统一转换为毫米
+        const convertToMM = (size) => {
+            const value = parseFloat(size);
+            if (size.includes('cm')) {
+                return value * 10;
+            }
+            return value;
+        };
+
+        const paperWidth = convertToMM(orientation === 'portrait' ? paperSize.width : paperSize.height);
+        const paperHeight = convertToMM(orientation === 'portrait' ? paperSize.height : paperSize.width);
         
-        // 设置页边距
-        const marginTop = marginTopInput.value;
-        const marginRight = marginRightInput.value;
-        const marginBottom = marginBottomInput.value;
-        const marginLeft = marginLeftInput.value;
+        // 设置纸张样式
+        paperStyle.width = `${paperWidth}mm`;
+        paperStyle.height = `${paperHeight}mm`;
         
+        // 计算实际可用空间（考虑边距）
+        const marginTop = parseFloat(marginTopInput.value);
+        const marginRight = parseFloat(marginRightInput.value);
+        const marginBottom = parseFloat(marginBottomInput.value);
+        const marginLeft = parseFloat(marginLeftInput.value);
+        
+        const availableWidth = paperWidth - marginLeft - marginRight;
+        const availableHeight = paperHeight - marginTop - marginBottom;
+        
+        // 计算单个单元格的尺寸（考虑间距）
+        const totalSpacingWidth = (cols - 1) * parseFloat(spacing);
+        const totalSpacingHeight = (rows - 1) * parseFloat(spacing);
+        
+        const cellWidth = (availableWidth - totalSpacingWidth) / cols;
+        const cellHeight = (availableHeight - totalSpacingHeight) / rows;
+        
+        // 设置容器样式
         paperStyle.padding = `${marginTop}mm ${marginRight}mm ${marginBottom}mm ${marginLeft}mm`;
+        paperStyle.display = 'grid';
+        paperStyle.gridTemplateColumns = `repeat(${cols}, ${cellWidth}mm)`;
+        paperStyle.gridTemplateRows = `repeat(${rows}, ${cellHeight}mm)`;
+        paperStyle.gridGap = `${spacing}mm`;
+        paperStyle.boxSizing = 'border-box';
         
         // 清空现有内容
         labelPaper.innerHTML = '';
         
-        // 计算实际可用空间（以厘米为单位）
-        const widthInCm = parseSize((orientation === 'portrait' ? paperSize.width : paperSize.height));
-        const heightInCm = parseSize((orientation === 'portrait' ? paperSize.height : paperSize.width));
-        
-        const availableWidth = widthInCm - (marginLeft / 10) - (marginRight / 10);
-        const availableHeight = heightInCm - (marginTop / 10) - (marginBottom / 10);
-        
-        // 计算每个单元格的尺寸
-        const cellWidth = availableWidth / cols;
-        const cellHeight = availableHeight / rows;
-        
-        // 计算间距
-        const actualSpacing = (rows === 1 && cols === 1) ? 0 : spacing;
-        
-        // 设置容器为网格布局
-        paperStyle.display = 'grid';
-        paperStyle.gridTemplateColumns = `repeat(${cols}, 1fr)`;
-        paperStyle.gridTemplateRows = `repeat(${rows}, 1fr)`;
-        paperStyle.gridGap = `${actualSpacing}mm`;
-        
-        // 创建行和单元格
-        for (let i = 0; i < rows; i++) {
-            for (let j = 0; j < cols; j++) {
-                const cell = document.createElement('div');
-                cell.className = 'label-cell';
-                
-                // 设置单元格样式
-                cell.style.width = '100%';
-                cell.style.height = '100%';
-                cell.style.fontSize = `${fontSize}px`;
-                
-                // 根据当前内容类型设置内容
-                if (currentContentType === 'text') {
-                    cell.textContent = contentInput.value;
-                } else if (currentContentType === 'table') {
-                    cell.innerHTML = formatTableContent(getTableContent());
-                } else if (currentContentType === 'image-text') {
-                    cell.innerHTML = formatTableContent(getImageTextContent());
-                } else if (currentContentType === 'certificate') {
-                    cell.innerHTML = getCertificateContent();
-                    
-                    // 强制更新印章样式
-                    const stampCircle = cell.querySelector('.stamp-circle');
-                    if (stampCircle) {
-                        stampCircle.style.width = '60px';
-                        stampCircle.style.height = '60px';
-                        stampCircle.style.border = '2px solid rgba(255, 0, 0, 0.7)';
-                        stampCircle.style.borderRadius = '50%';
-                        stampCircle.style.display = 'flex';
-                        stampCircle.style.alignItems = 'center';
-                        stampCircle.style.justifyContent = 'center';
-                        stampCircle.style.transform = 'rotate(15deg)';
-                        stampCircle.style.color = 'rgba(255, 0, 0, 0.8)';
-                        stampCircle.style.fontWeight = 'bold';
-                        stampCircle.style.fontSize = '0.9em';
-                    }
-                }
-                
-                // 将单元格添加到纸张
-                labelPaper.appendChild(cell);
+        // 创建单元格
+        for (let i = 0; i < rows * cols; i++) {
+            const cell = document.createElement('div');
+            cell.className = 'label-cell';
+            cell.style.cssText = `
+                width: ${cellWidth}mm;
+                height: ${cellHeight}mm;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                font-size: ${fontSize}px;
+                border: 1px dashed #ddd;
+                box-sizing: border-box;
+                overflow: visible;
+                white-space: nowrap;
+                padding: 0;
+                margin: 0;
+            `;
+            
+            // 根据当前内容类型设置内容
+            if (currentContentType === 'text') {
+                cell.textContent = contentInput.value;
+            } else if (currentContentType === 'table') {
+                const content = document.createElement('div');
+                content.style.cssText = `
+                    width: 100%;
+                    text-align: center;
+                    white-space: nowrap;
+                    overflow: visible;
+                `;
+                content.innerHTML = formatTableContent(getTableContent());
+                cell.appendChild(content);
+            } else if (currentContentType === 'image-text') {
+                cell.innerHTML = formatTableContent(getImageTextContent());
+            } else if (currentContentType === 'certificate') {
+                cell.innerHTML = getCertificateContent();
             }
+            
+            labelPaper.appendChild(cell);
         }
     }
 
@@ -598,6 +598,18 @@ document.addEventListener('DOMContentLoaded', function() {
         
         const printWindow = window.open('', '_blank');
         const fontSize = fontSizeInput.value;
+
+        // 将尺寸单位统一转换为毫米
+        const convertToMM = (size) => {
+            const value = parseFloat(size);
+            if (size.includes('cm')) {
+                return value * 10;
+            }
+            return value;
+        };
+
+        const paperWidth = convertToMM(isLandscape ? size.height : size.width);
+        const paperHeight = convertToMM(isLandscape ? size.width : size.height);
         
         let html = `
             <html>
@@ -606,16 +618,18 @@ document.addEventListener('DOMContentLoaded', function() {
                 <title>打印</title>
                 <style>
                     @page {
-                        size: ${isLandscape ? size.height : size.width} ${isLandscape ? size.width : size.height};
+                        size: ${paperWidth}mm ${paperHeight}mm;
                         margin: 0;
                     }
                     body {
                         margin: 0;
                         padding: 0;
+                        width: ${paperWidth}mm;
+                        height: ${paperHeight}mm;
                     }
                     .page {
-                        width: ${isLandscape ? size.height : size.width};
-                        height: ${isLandscape ? size.width : size.height};
+                        width: ${paperWidth}mm;
+                        height: ${paperHeight}mm;
                         display: grid;
                         grid-template-columns: repeat(${cols}, 1fr);
                         grid-template-rows: repeat(${rows}, 1fr);
@@ -630,120 +644,48 @@ document.addEventListener('DOMContentLoaded', function() {
                         justify-content: center;
                         text-align: center;
                         font-size: ${fontSize}px;
-                        padding: 5px;
-                        border: 1px dashed #ddd;
+                        padding: 0;
+                        margin: 0;
+                        box-sizing: border-box;
+                        overflow: visible;
+                        white-space: nowrap;
                     }
                     .table-content {
                         width: 100%;
                         display: flex;
                         flex-direction: column;
-                    }
-                    .table-content-row {
-                        padding: 3px 0;
-                        white-space: nowrap;
-                        overflow: hidden;
-                        text-overflow: ellipsis;
-                    }
-                    .image-container {
-                        width: 100%;
-                        margin-bottom: 0.5rem;
-                        display: flex;
-                        justify-content: center;
                         align-items: center;
-                    }
-                    .label-image {
-                        max-width: 90%;
-                        max-height: 120px;
-                        object-fit: contain;
-                    }
-                    .image-text-cell {
-                        flex-direction: column;
-                    }
-                    .certificate-preview {
-                        border: 1px solid #000 !important;
-                        padding: 10px !important;
-                        display: flex;
-                        flex-direction: column;
-                        text-align: left;
-                    }
-                    .certificate-header {
-                        text-align: center !important;
-                        border-bottom: 1px solid #000 !important;
-                        margin-bottom: 10px !important;
-                        padding-bottom: 5px !important;
-                    }
-                    .certificate-header h3 {
-                        margin: 0 auto !important;
-                        text-align: center !important;
-                        display: block !important;
-                        width: 100% !important;
-                        font-size: 1.3em !important;
-                        font-weight: bold !important;
-                    }
-                    .certificate-body {
-                        flex: 1;
-                        display: flex;
-                        flex-direction: column;
-                        justify-content: flex-start;
-                        min-height: fit-content;
-                    }
-                    .certificate-row {
-                        display: flex;
-                        margin-bottom: 5px;
-                        line-height: 1.4;
-                    }
-                    .certificate-row p {
+                        justify-content: center;
                         margin: 0;
                         padding: 0;
-                        line-height: 1.4;
                     }
-                    .inspector-signature {
-                        display: flex !important;
-                        justify-content: space-between !important;
-                        align-items: center !important;
-                        margin-top: 10px !important;
-                    }
-                    .stamp-circle {
-                        width: 60px !important;
-                        height: 60px !important;
-                        border: 2px solid rgba(255, 0, 0, 0.7) !important;
-                        border-radius: 50% !important;
-                        display: flex !important;
-                        align-items: center !important;
-                        justify-content: center !important;
-                        transform: rotate(15deg) !important;
-                        color: rgba(255, 0, 0, 0.8) !important;
-                        font-weight: bold !important;
-                        font-size: 0.9em !important;
-                    }
-                    .label {
-                        width: 6rem;
-                        flex-shrink: 0;
-                        font-weight: 500;
-                    }
-                    .value {
-                        flex: 1;
+                    .table-content-row {
+                        width: 100%;
+                        text-align: center;
+                        white-space: nowrap;
+                        overflow: visible;
+                        margin: 0;
+                        padding: 0;
+                        line-height: 1;
                     }
                     @media print {
-                        .certificate-preview {
-                            border: 1px solid #000 !important;
-                            padding: 10px !important;
+                        html, body {
+                            margin: 0 !important;
+                            padding: 0 !important;
+                            width: ${paperWidth}mm !important;
+                            height: ${paperHeight}mm !important;
                         }
-                        .certificate-header {
-                            border-bottom: 1px solid #000 !important;
-                        }
-                        .certificate-footer {
-                            border-top: 1px dashed #000 !important;
+                        .page {
+                            margin: 0 !important;
+                            padding: ${marginTop}mm ${marginRight}mm ${marginBottom}mm ${marginLeft}mm !important;
+                            width: ${paperWidth}mm !important;
+                            height: ${paperHeight}mm !important;
+                            -webkit-print-color-adjust: exact;
+                            print-color-adjust: exact;
                         }
                         .cell {
-                            border: none !important;
-                        }
-                        .cell .certificate-preview {
-                            border: 1px solid #000 !important;
-                        }
-                        .stamp-circle {
-                            border: 2px solid rgba(255, 0, 0, 0.7) !important;
-                            color: rgba(255, 0, 0, 0.8) !important;
+                            transform-origin: center center;
+                            transform: scale(1);
                         }
                     }
                 </style>
@@ -768,11 +710,9 @@ document.addEventListener('DOMContentLoaded', function() {
                     const tableContent = getTableContent();
                     for (let i = 0; i < rows * cols; i++) {
                         html += `<div class="cell"><div class="table-content">`;
-                        
                         tableContent.forEach(rowText => {
                             html += `<div class="table-content-row">${rowText}</div>`;
                         });
-                        
                         html += `</div></div>`;
                     }
                     break;
@@ -867,14 +807,19 @@ document.addEventListener('DOMContentLoaded', function() {
             html += '</div>';
         }
 
-        html += '</body></html>';
+        html += `
+            <script>
+                window.onload = function() {
+                    window.print();
+                    setTimeout(function() {
+                        window.close();
+                    }, 500);
+                };
+            </script>
+            </body></html>`;
+            
         printWindow.document.write(html);
         printWindow.document.close();
-        
-        setTimeout(() => {
-            printWindow.print();
-            printWindow.close();
-        }, 500);
     });
 
     // 初始化预览
@@ -882,7 +827,7 @@ document.addEventListener('DOMContentLoaded', function() {
 
     // 设置默认边距值，根据纸张类型
     function setDefaultMargins(paperSize) {
-        let defaultMargin = 2; // 默认边距设为2mm
+        let defaultMargin = 1; // 默认边距设为1mm
         
         marginTopInput.value = defaultMargin;
         marginRightInput.value = defaultMargin;
@@ -994,6 +939,34 @@ document.addEventListener('DOMContentLoaded', function() {
         html += '</div>';
         return html;
     }
+
+    // 修改打印样式
+    const printStyles = `
+        @media print {
+            @page {
+                size: attr(data-size);
+                margin: 0;
+            }
+            body {
+                margin: 0;
+                padding: 0;
+            }
+            #labelPaper {
+                width: 100% !important;
+                height: 100% !important;
+            }
+            .label-cell {
+                border: none !important;
+                overflow: visible !important;
+                white-space: nowrap !important;
+            }
+        }
+    `;
+
+    // 添加打印样式到页面
+    const styleSheet = document.createElement('style');
+    styleSheet.textContent = printStyles;
+    document.head.appendChild(styleSheet);
 });
 
 // 计算器功能
