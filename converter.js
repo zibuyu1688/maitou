@@ -1,43 +1,4 @@
 document.addEventListener('DOMContentLoaded', function() {
-    // 获取模态框相关元素
-    const scysLink = document.getElementById('scysLink');
-    const scysModal = document.getElementById('scysModal');
-    const closeModal = document.getElementById('closeModal');
-
-    // 打开模态框
-    if (scysLink) {
-        scysLink.addEventListener('click', function() {
-            scysModal.classList.add('show');
-            document.body.style.overflow = 'hidden'; // 防止背景滚动
-        });
-    }
-
-    // 关闭模态框
-    if (closeModal) {
-        closeModal.addEventListener('click', function() {
-            scysModal.classList.remove('show');
-            document.body.style.overflow = '';
-        });
-    }
-
-    // 点击模态框外部关闭
-    if (scysModal) {
-        scysModal.addEventListener('click', function(e) {
-            if (e.target === scysModal) {
-                scysModal.classList.remove('show');
-                document.body.style.overflow = '';
-            }
-        });
-    }
-
-    // ESC键关闭模态框
-    document.addEventListener('keydown', function(e) {
-        if (e.key === 'Escape' && scysModal && scysModal.classList.contains('show')) {
-            scysModal.classList.remove('show');
-            document.body.style.overflow = '';
-        }
-    });
-
     // 选项卡切换功能
     const tabBtns = document.querySelectorAll('.tab-btn');
     const panels = document.querySelectorAll('.converter-panel');

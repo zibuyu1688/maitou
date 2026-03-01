@@ -82,11 +82,6 @@ document.addEventListener('DOMContentLoaded', function() {
     const customWidth = document.getElementById('customWidth');
     const customHeight = document.getElementById('customHeight');
 
-    // 生财有术模态框
-    const scysLink = document.getElementById('scysLink');
-    const scysModal = document.getElementById('scysModal');
-    const closeModal = document.getElementById('closeModal');
-    
     // 页边距和行间距功能
     const spacingInput = document.getElementById('spacing');
     
@@ -327,34 +322,6 @@ document.addEventListener('DOMContentLoaded', function() {
         businessCard: { width: '9cm', height: '5cm' },
         postcard: { width: '14.8cm', height: '10cm' }
     };
-
-    // 打开模态框
-    scysLink.addEventListener('click', function() {
-        scysModal.classList.add('show');
-        document.body.style.overflow = 'hidden'; // 防止背景滚动
-    });
-
-    // 关闭模态框
-    closeModal.addEventListener('click', function() {
-        scysModal.classList.remove('show');
-        document.body.style.overflow = '';
-    });
-
-    // 点击模态框外部关闭
-    scysModal.addEventListener('click', function(e) {
-        if (e.target === scysModal) {
-            scysModal.classList.remove('show');
-            document.body.style.overflow = '';
-        }
-    });
-
-    // ESC键关闭模态框
-    document.addEventListener('keydown', function(e) {
-        if (e.key === 'Escape' && scysModal.classList.contains('show')) {
-            scysModal.classList.remove('show');
-            document.body.style.overflow = '';
-        }
-    });
 
     // 显示/隐藏下拉菜单
     function toggleDropdown(dropdown) {
