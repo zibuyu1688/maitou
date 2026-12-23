@@ -1,507 +1,428 @@
 <!DOCTYPE html>
+
 <html lang="zh-CN">
 <head>
-        <!-- Google tag (gtag.js) -->
-        <script async src="https://www.googletagmanager.com/gtag/js?id=G-DLVYL2KWW2"></script>
-        <script>
+<!-- Google tag (gtag.js) -->
+<script async="" src="https://www.googletagmanager.com/gtag/js?id=G-DLVYL2KWW2"></script>
+<script>
             window.dataLayer = window.dataLayer || [];
             function gtag(){dataLayer.push(arguments);}
             gtag('js', new Date());
 
             gtag('config', 'G-DLVYL2KWW2');
         </script>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Print Mark Generator | Mark Print Tool | Shipping Label Maker</title>
-    <meta name="description" content="Free online print mark generator and shipping label maker. Create and print marks, labels for packages, shipping marks. Easy to use mark printing tool.">
-    <meta name="keywords" content="print mark, mark print, shipping label, label maker, print label, package mark, mark generator">
-    <meta name="robots" content="index, follow">
-    <meta property="og:title" content="Print Mark Generator | Shipping Label Maker">
-    <meta property="og:description" content="Free online print mark generator and shipping label maker. Create and print marks easily.">
-    <meta property="og:type" content="website">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="styles.css">
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" name="viewport"/>
+<title>Print Mark Generator | Mark Print Tool | Shipping Label Maker</title>
+<meta content="Free online print mark generator and shipping label maker. Create and print marks, labels for packages, shipping marks. Easy to use mark printing tool." name="description"/>
+<meta content="print mark, mark print, shipping label, label maker, print label, package mark, mark generator" name="keywords"/>
+<meta content="index, follow" name="robots"/>
+<meta content="Print Mark Generator | Shipping Label Maker" property="og:title"/>
+<meta content="Free online print mark generator and shipping label maker. Create and print marks easily." property="og:description"/>
+<meta content="website" property="og:type"/>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="editor.css" rel="stylesheet"/>
+    <link href="navigation.css" rel="stylesheet">
 </head>
 <body>
-    <!-- 导航栏 -->
-    <nav class="navbar">
-        <a href="index.html" class="navbar-logo">
-            <img src="logo.png" alt="Mark Print Logo">
-            <span>Mark Print  唛头侠</span>
-        </a>
-        <div class="navbar-links">
-            <a href="index.html" class="navbar-link active">
-                <i class="fas fa-home"></i> 首页
-            </a>
-            <a href="converter.html" class="converter-btn">
-                <i class="fas fa-exchange-alt"></i> 度量衡转换
-            </a>
-            <a href="https://www.aitool365.com" class="ai365-link" target="_blank" rel="noopener">
-                <i class="fas fa-robot"></i> AI365 导航
-            </a>
-            <a href="https://www.niumaku.top" class="niumaku-link" target="_blank" rel="noopener">
-                <i class="fas fa-toolbox"></i> 牛马工具库
-            </a>
-            <!-- 语言切换器 -->
-            <div class="lang-switcher" id="langSwitcher">
-                <div class="lang-option active" data-lang="zh-CN">
-                    <span>中文</span>
-                </div>
-                <div class="lang-option" data-lang="en">
-                    <span>EN</span>
-                </div>
-            </div>
-        </div>
-    </nav>
+<!-- 导航栏 -->
+<nav class="pm-nav" aria-label="主导航">
+    <a class="pm-brand" href="index.html"><b aria-hidden="true"></b>PrintMark</a>
+    <div class="pm-tools">
+        <a href="converter.html">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16l-4-4M20 17H4l4 4"/></svg>单位换算</a>
+        <a href="https://www.easypaper.me/" target="_blank" rel="noopener noreferrer" title="EasyPaper · 纸张模板（新窗口打开）" aria-label="纸张模板 · EasyPaper，新窗口打开">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H5v18h14V8z M14 3v6h5M9 13h6M9 17h6"/></svg>纸张模板</a>
+        <a href="https://www.aitool365.com" target="_blank" rel="noopener noreferrer" title="AI365 · 电商导航（新窗口打开）" aria-label="电商导航 · AI365，新窗口打开">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h2l3 11h10l3-8H6 M10 20h.1M17 20h.1"/></svg>电商导航</a>
+    </div>
+    <div class="pm-languages">
+        <a href="index.html" hreflang="zh-CN" lang="zh-CN" aria-current="page">中文</a>
+        <a href="index-en.html" hreflang="en" lang="en">EN</a>
+    </div>
+</nav>
+<div class="container">
+<div class="app-wrapper">
+<header><h1>唛头打印</h1><a href="#preview">查看预览 ↓</a></header>
+<div class="main-content">
+<div class="left-panel">
+<div class="card">
 
-    <div class="container">
-        <div class="app-wrapper">
-            <div class="app-header">
-                <h1>Print Mark Generator | 唛头打印工具</h1>
-                <p class="app-subtitle">快速创建、自定义和打印装箱唛头</p>
-            </div>
+<div class="card-body">
+<div class="settings-group"><h2><small>01</small>唛头内容</h2>
 
-            <div class="main-content">
-                <div class="left-panel">
-                    <div class="card">
-                        <div class="card-header">
-                            <i class="fas fa-sliders-h"></i>
-                            <div>
-                                <h2 class="card-title">参数设置</h2>
-                                <span class="section-subtitle">自定义您的唛头打印参数</span>
-                            </div>
-                        </div>
-                        <div class="card-body">
-                            <div class="settings-group">
-                                <h3 class="settings-group-title">
-                                    <i class="fas fa-file-alt"></i> 内容与纸张
-                                </h3>
-                                <div class="content-tabs">
-                                    <button class="content-tab active" data-content-type="text">
+<div class="content-tabs">
+<button class="content-tab active" data-content-type="text">
                                         文字版
                                     </button>
-                                    <button class="content-tab" data-content-type="table">
+<button class="content-tab" data-content-type="table">
                                         表格版
                                     </button>
-                                    <button class="content-tab" data-content-type="image-text">
+<button class="content-tab" data-content-type="image-text">
                                         图文版
                                     </button>
-                                    <button class="content-tab" data-content-type="certificate">
+<button class="content-tab" data-content-type="certificate">
                                         合格证
                                     </button>
-                                </div>
-                                <div class="input-group content-panel active" id="text-content-panel">
-                                    <label for="content"> 唛头内容：</label>
-                                    <textarea id="content" placeholder="请在此输入唛头内容..."></textarea>
-                                </div>
-                                <div class="input-group content-panel" id="table-content-panel" style="display: none;">
-                                    <label for="tableContent">表格版唛头内容：</label>
-                                    <div class="input-group">
-                                        <textarea id="bulkPasteArea" placeholder="在此粘贴多行唛头内容，点击下方按钮自动处理..." style="margin-bottom: 0.75rem;"></textarea>
-                                        <button type="button" id="processBulkBtn" class="btn btn-primary" style="margin-bottom: 1rem;">
-                                            <i class="fas fa-magic"></i> 自动处理
+</div>
+<div class="input-group content-panel active" id="text-content-panel">
+<div class="actions"><label for="content">多行文字</label><button id="sample">填入示例</button></div>
+<textarea id="content" placeholder="输入或粘贴唛头，每行按原样排版"></textarea>
+</div>
+<div class="input-group content-panel" id="table-content-panel" style="display: none;">
+<label for="tableContent">表格版唛头内容</label>
+<div class="input-group">
+<textarea id="bulkPasteArea" placeholder="在此粘贴多行唛头内容，点击下方按钮自动处理..." style="margin-bottom: 0.75rem;"></textarea>
+<button class="btn btn-primary" id="processBulkBtn" style="margin-bottom: 1rem;" type="button">
+<i class="fas fa-magic"></i> 自动处理
                                         </button>
-                                    </div>
-                                    <div class="table-input-container">
-                                        <div class="table-row">
-                                            <input type="text" class="table-cell-input" placeholder="请输入第1行内容..." maxlength="20">
-                                        </div>
-                                        <div class="table-row">
-                                            <input type="text" class="table-cell-input" placeholder="请输入第2行内容..." maxlength="20">
-                                        </div>
-                                        <div class="table-row">
-                                            <input type="text" class="table-cell-input" placeholder="请输入第3行内容..." maxlength="20">
-                                        </div>
-                                        <div class="table-controls">
-                                            <button type="button" id="addRowBtn" class="btn btn-sm">
-                                                <i class="fas fa-plus"></i> 增加行
+</div>
+<div class="table-input-container">
+<div class="table-row">
+<input class="table-cell-input" placeholder="请输入第1行内容..." type="text"/>
+</div>
+<div class="table-row">
+<input class="table-cell-input" placeholder="请输入第2行内容..." type="text"/>
+</div>
+<div class="table-row">
+<input class="table-cell-input" placeholder="请输入第3行内容..." type="text"/>
+</div>
+<div class="table-controls">
+<button class="btn btn-sm" id="addRowBtn" type="button">
+<i class="fas fa-plus"></i> 增加行
                                             </button>
-                                            <button type="button" id="removeRowBtn" class="btn btn-sm">
-                                                <i class="fas fa-minus"></i> 删除行
+<button class="btn btn-sm" id="removeRowBtn" type="button">
+<i class="fas fa-minus"></i> 删除行
                                             </button>
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="input-group content-panel" id="image-text-content-panel" style="display: none;">
-                                    <label>图文版唛头内容：</label>
-                                    <div class="image-text-container">
-                                        <div class="image-position-toggle">
-                                            <span>图片位置：</span>
-                                            <div class="position-options">
-                                                <div class="position-option">
-                                                    <input type="radio" id="imageTop" name="imagePosition" value="top" checked>
-                                                    <label for="imageTop">图片在上方</label>
-                                                </div>
-                                                <div class="position-option">
-                                                    <input type="radio" id="imageBottom" name="imagePosition" value="bottom">
-                                                    <label for="imageBottom">图片在下方</label>
-                                                </div>
-                                            </div>
-                                        </div>
-                                        <div class="image-upload-section">
-                                            <label for="imageUpload" class="image-upload-label">
-                                                <div class="upload-placeholder" id="uploadPlaceholder">
-                                                    <i class="fas fa-cloud-upload-alt"></i>
-                                                    <span>点击上传图片</span>
-                                                </div>
-                                                <img id="previewImage" style="display: none; max-width: 100%; max-height: 150px;">
-                                            </label>
-                                            <input type="file" id="imageUpload" accept="image/*" style="display: none;">
-                                            <div class="image-controls">
-                                                <button type="button" id="removeImageBtn" class="btn btn-sm" style="display: none;">
-                                                    <i class="fas fa-trash"></i> 删除图片
+</div>
+</div>
+</div>
+<div class="input-group content-panel" id="image-text-content-panel" style="display: none;">
+<label>图文版唛头内容</label>
+<div class="image-text-container">
+<div class="image-position-toggle">
+<span>图片位置：</span>
+<div class="position-options">
+<div class="position-option">
+<input checked="" id="imageTop" name="imagePosition" type="radio" value="top"/>
+<label for="imageTop">图片在上方</label>
+</div>
+<div class="position-option">
+<input id="imageBottom" name="imagePosition" type="radio" value="bottom"/>
+<label for="imageBottom">图片在下方</label>
+</div>
+</div>
+</div>
+<div class="image-upload-section">
+<label class="image-upload-label" for="imageUpload">
+<div class="upload-placeholder" id="uploadPlaceholder">
+<i class="fas fa-cloud-upload-alt"></i>
+<span>点击上传图片</span>
+</div>
+<img id="previewImage" style="display: none; max-width: 100%; max-height: 150px;"/>
+</label>
+<input accept="image/*" id="imageUpload" style="display: none;" type="file"/>
+<div class="image-controls">
+<button class="btn btn-sm" id="removeImageBtn" style="display: none;" type="button">
+<i class="fas fa-trash"></i> 删除图片
                                                 </button>
-                                            </div>
-                                        </div>
-                                        <div class="text-input-section">
-                                            <div class="input-group">
-                                                <textarea id="imageTextBulkPasteArea" placeholder="在此粘贴多行唛头内容，点击下方按钮自动处理..." style="margin-bottom: 0.75rem;"></textarea>
-                                                <button type="button" id="processImageTextBulkBtn" class="btn btn-primary" style="margin-bottom: 1rem;">
-                                                    <i class="fas fa-magic"></i> 自动处理
+</div>
+</div>
+<div class="text-input-section">
+<div class="input-group">
+<textarea id="imageTextBulkPasteArea" placeholder="在此粘贴多行唛头内容，点击下方按钮自动处理..." style="margin-bottom: 0.75rem;"></textarea>
+<button class="btn btn-primary" id="processImageTextBulkBtn" style="margin-bottom: 1rem;" type="button">
+<i class="fas fa-magic"></i> 自动处理
                                                 </button>
-                                            </div>
-                                            <div class="table-input-container">
-                                                <div class="table-row">
-                                                    <input type="text" class="table-cell-input" placeholder="请输入图文版第1行内容..." maxlength="20">
-                                                </div>
-                                                <div class="table-row">
-                                                    <input type="text" class="table-cell-input" placeholder="请输入图文版第2行内容..." maxlength="20">
-                                                </div>
-                                                <div class="table-row">
-                                                    <input type="text" class="table-cell-input" placeholder="请输入图文版第3行内容..." maxlength="20">
-                                                </div>
-                                                <div class="table-controls">
-                                                    <button type="button" id="addImageTextRowBtn" class="btn btn-sm">
-                                                        <i class="fas fa-plus"></i> 增加行
+</div>
+<div class="table-input-container">
+<div class="table-row">
+<input class="table-cell-input" placeholder="请输入图文版第1行内容..." type="text"/>
+</div>
+<div class="table-row">
+<input class="table-cell-input" placeholder="请输入图文版第2行内容..." type="text"/>
+</div>
+<div class="table-row">
+<input class="table-cell-input" placeholder="请输入图文版第3行内容..." type="text"/>
+</div>
+<div class="table-controls">
+<button class="btn btn-sm" id="addImageTextRowBtn" type="button">
+<i class="fas fa-plus"></i> 增加行
                                                     </button>
-                                                    <button type="button" id="removeImageTextRowBtn" class="btn btn-sm">
-                                                        <i class="fas fa-minus"></i> 删除行
+<button class="btn btn-sm" id="removeImageTextRowBtn" type="button">
+<i class="fas fa-minus"></i> 删除行
                                                     </button>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="input-group content-panel" id="certificate-content-panel" style="display: none;">
-                                    <label>合格证内容：</label>
-                                    <div class="certificate-container">
-                                        <div class="certificate-header">
-                                            <h3 class="certificate-title" style="text-align: center; margin: 0 auto; display: block; width: 100%;">合格证</h3>
-                                        </div>
-                                        <div class="certificate-content">
-                                            <div class="certificate-row">
-                                                <label for="companyName">公司名称：</label>
-                                                <input type="text" id="companyName" class="certificate-input" placeholder="请输入公司名称">
-                                            </div>
-                                            <div class="certificate-row">
-                                                <label for="productName">产品名称：</label>
-                                                <input type="text" id="productName" class="certificate-input" placeholder="请输入产品名称">
-                                            </div>
-                                            <div class="certificate-row">
-                                                <label for="productModel">产品型号：</label>
-                                                <input type="text" id="productModel" class="certificate-input" placeholder="请输入产品型号">
-                                            </div>
-                                            <div class="certificate-row">
-                                                <label for="productMaterial">材质：</label>
-                                                <input type="text" id="productMaterial" class="certificate-input" placeholder="请输入产品材质">
-                                            </div>
-                                            <div class="certificate-row">
-                                                <label for="inspectorNumber">检验员：</label>
-                                                <input type="text" id="inspectorNumber" class="certificate-input" value="01">
-                                            </div>
-                                            <div class="certificate-row">
-                                                <label for="productionDate">出厂日期：</label>
-                                                <input type="date" id="productionDate" class="certificate-input">
-                                            </div>
-                                            <div class="certificate-footer">
-                                                <p>本产品经过检验，符合相关标准，准予出厂。</p>
-                                                <div class="inspector-signature">
-                                                    <span>检验员：01</span>
-                                                    <div class="certificate-stamp">
-                                                        <div class="stamp-text">
-                                                            <span>质量合格</span>
-                                                        </div>
-                                                    </div>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="input-group">
-                                    <label for="paperSize">纸张尺寸：</label>
-                                    <select id="paperSize">
-                                        <optgroup label="快递面单尺寸">
-                                            <option value="express">快递面单 (76mm x 130mm)</option>
-                                            <option value="express10x15">快递面单 (10cm x 15cm)</option>
-                                            <option value="express15x15">快递面单 (15cm x 15cm)</option>
-                                        </optgroup>
-                                        <optgroup label="标准纸张尺寸">
-                                            <option value="a4">A4 (21cm x 29.7cm)</option>
-                                            <option value="a5">A5 (14.8cm x 21cm)</option>
-                                            <option value="a6">A6 (10.5cm x 14.8cm)</option>
-                                            <option value="b5">B5 (17.6cm x 25cm)</option>
-                                        </optgroup>
-                                        <optgroup label="常用卡片尺寸">
-                                            <option value="businessCard">名片 (9cm x 5cm)</option>
-                                            <option value="postcard">明信片 (14.8cm x 10cm)</option>
-                                        </optgroup>
-                                        <optgroup label="自定义尺寸">
-                                            <option value="custom">自定义尺寸</option>
-                                        </optgroup>
-                                    </select>
-                                    <div id="customSizeInputs" style="display: none; margin-top: 0.75rem;">
-                                        <div class="custom-size-grid">
-                                            <div class="custom-size-input">
-                                                <label for="customWidth">宽度 (cm)：</label>
-                                                <input type="number" id="customWidth" min="1" max="100" step="0.1" value="10" class="number-input">
-                                            </div>
-                                            <div class="custom-size-input">
-                                                <label for="customHeight">高度 (cm)：</label>
-                                                <input type="number" id="customHeight" min="1" max="100" step="0.1" value="10" class="number-input">
-                                            </div>
-                                        </div>
-                                    </div>
-                                    <div class="orientation-toggle">
-                                        <div class="orientation-option">
-                                            <input type="radio" id="portrait" name="orientation" value="portrait" checked>
-                                            <label for="portrait">竖版</label>
-                                        </div>
-                                        <div class="orientation-option">
-                                            <input type="radio" id="landscape" name="orientation" value="landscape">
-                                            <label for="landscape">横版</label>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="input-group content-panel" id="certificate-content-panel" style="display: none;">
+<label>合格证内容</label>
+<div class="certificate-container">
+<div class="certificate-header">
+<h3 class="certificate-title" style="text-align: center; margin: 0 auto; display: block; width: 100%;">合格证</h3>
+</div>
+<div class="certificate-content">
+<div class="certificate-row">
+<label for="companyName">公司名称</label>
+<input class="certificate-input" id="companyName" placeholder="请输入公司名称" type="text"/>
+</div>
+<div class="certificate-row">
+<label for="productName">产品名称</label>
+<input class="certificate-input" id="productName" placeholder="请输入产品名称" type="text"/>
+</div>
+<div class="certificate-row">
+<label for="productModel">产品型号</label>
+<input class="certificate-input" id="productModel" placeholder="请输入产品型号" type="text"/>
+</div>
+<div class="certificate-row">
+<label for="productMaterial">材质</label>
+<input class="certificate-input" id="productMaterial" placeholder="请输入产品材质" type="text"/>
+</div>
+<div class="certificate-row">
+<label for="inspectorNumber">检验员</label>
+<input class="certificate-input" id="inspectorNumber" type="text" value="01"/>
+</div>
+<div class="certificate-row">
+<label for="productionDate">出厂日期</label>
+<input class="certificate-input" id="productionDate" type="date"/>
+</div>
+<div class="certificate-footer">
+<p>本产品经过检验，符合相关标准，准予出厂。</p>
+<div class="inspector-signature">
+<span>检验员：01</span>
+<div class="certificate-stamp">
+<div class="stamp-text">
+<span>质量合格</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
 
-                            <div class="settings-group">
-                                <h3 class="settings-group-title">
-                                    <i class="fas fa-th"></i> 布局设置
-                                </h3>
-                                <div class="grid-settings">
-                                    <div class="input-group">
-                                        <label for="rows">每页行数：</label>
-                                        <div class="number-input-wrapper">
-                                            <input type="number" id="rows" min="1" max="10" value="1" class="number-input">
-                                            <button type="button" class="number-dropdown-btn" id="rowsDropdownBtn" aria-label="展开行数选项" title="展开行数选项">
-                                                <i class="fas fa-chevron-down"></i>
-                                            </button>
-                                            <div class="number-dropdown" id="rowsDropdown">
-                                                <div class="number-dropdown-item" data-value="1">1</div>
-                                                <div class="number-dropdown-item" data-value="2">2</div>
-                                                <div class="number-dropdown-item" data-value="3">3</div>
-                                                <div class="number-dropdown-item" data-value="4">4</div>
-                                                <div class="number-dropdown-item" data-value="5">5</div>
-                                                <div class="number-dropdown-item" data-value="6">6</div>
-                                                <div class="number-dropdown-item" data-value="7">7</div>
-                                                <div class="number-dropdown-item" data-value="8">8</div>
-                                                <div class="number-dropdown-item" data-value="9">9</div>
-                                                <div class="number-dropdown-item" data-value="10">10</div>
-                                            </div>
-                                        </div>
-                                    </div>
-                                    <div class="input-group">
-                                        <label for="cols">每页列数：</label>
-                                        <div class="number-input-wrapper">
-                                            <input type="number" id="cols" min="1" max="10" value="1" class="number-input">
-                                            <button type="button" class="number-dropdown-btn" id="colsDropdownBtn" aria-label="展开列数选项" title="展开列数选项">
-                                                <i class="fas fa-chevron-down"></i>
-                                            </button>
-                                            <div class="number-dropdown" id="colsDropdown">
-                                                <div class="number-dropdown-item" data-value="1">1</div>
-                                                <div class="number-dropdown-item" data-value="2">2</div>
-                                                <div class="number-dropdown-item" data-value="3">3</div>
-                                                <div class="number-dropdown-item" data-value="4">4</div>
-                                                <div class="number-dropdown-item" data-value="5">5</div>
-                                                <div class="number-dropdown-item" data-value="6">6</div>
-                                                <div class="number-dropdown-item" data-value="7">7</div>
-                                                <div class="number-dropdown-item" data-value="8">8</div>
-                                                <div class="number-dropdown-item" data-value="9">9</div>
-                                                <div class="number-dropdown-item" data-value="10">10</div>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                                
-                                <div class="input-group">
-                                    <label for="spacing">行列间距：</label>
-                                    <div class="number-input-wrapper">
-                                        <input type="number" id="spacing" min="0" max="20" value="1" class="number-input" step="0.5">
-                                        <span class="unit-indicator">mm</span>
-                                    </div>
-                                    <div class="spacing-note">注：单行单列时默认为0mm</div>
-                                </div>
-                                
-                                <h4 class="sub-settings-title">页边距设置</h4>
-                                <div class="margin-settings">
-                                    <div class="margin-row">
-                                        <div class="margin-input-group">
-                                            <label for="marginTop">上边距：</label>
-                                            <div class="number-input-wrapper">
-                                                <input type="number" id="marginTop" min="1" max="50" value="1" class="number-input" step="1">
-                                                <span class="unit-indicator">mm</span>
-                                            </div>
-                                        </div>
-                                        <div class="margin-input-group">
-                                            <label for="marginRight">右边距：</label>
-                                            <div class="number-input-wrapper">
-                                                <input type="number" id="marginRight" min="1" max="50" value="1" class="number-input" step="1">
-                                                <span class="unit-indicator">mm</span>
-                                            </div>
-                                        </div>
-                                    </div>
-                                    <div class="margin-row">
-                                        <div class="margin-input-group">
-                                            <label for="marginBottom">下边距：</label>
-                                            <div class="number-input-wrapper">
-                                                <input type="number" id="marginBottom" min="1" max="50" value="1" class="number-input" step="1">
-                                                <span class="unit-indicator">mm</span>
-                                            </div>
-                                        </div>
-                                        <div class="margin-input-group">
-                                            <label for="marginLeft">左边距：</label>
-                                            <div class="number-input-wrapper">
-                                                <input type="number" id="marginLeft" min="1" max="50" value="1" class="number-input" step="1">
-                                                <span class="unit-indicator">mm</span>
-                                            </div>
-                                        </div>
-                                    </div>
-                                    <div class="margin-controls">
-                                        <button type="button" id="resetMarginBtn" class="btn btn-sm">
-                                            <i class="fas fa-undo"></i> 重置默认边距
+<div class="font-size-control"><label for="fontSize">字号</label>
+<input aria-label="字号" id="fontSize" max="300" min="8" type="range" value="20"/>
+<span id="fontSizeValue">20px</span>
+<button id="fit">自动适配</button></div></div><div class="settings-group paper">
+<div class="actions"><h2><small>02</small><label for="paperSize">纸张尺寸</label></h2><div id="units"><button data-unit="mm">mm</button><button data-unit="cm">cm</button><button data-unit="in">英寸</button></div></div>
+<select id="paperSize"></select><div id="quick"></div>
+<div id="customSizeInputs" style="display: none; margin-top: 0.75rem;">
+<div class="custom-size-grid">
+<div class="custom-size-input">
+<label for="customWidth">宽度 (cm)</label>
+<input class="number-input" id="customWidth" max="100" min="1" required="" step="any" type="number" value="10"/>
+</div>
+<div class="custom-size-input">
+<label for="customHeight">高度 (cm)</label>
+<input class="number-input" id="customHeight" max="100" min="1" required="" step="any" type="number" value="10"/>
+</div>
+</div>
+</div>
+<div class="orientation-toggle">
+<div class="orientation-option">
+<input checked="" id="portrait" name="orientation" type="radio" value="portrait"/>
+<label for="portrait">原始方向</label>
+</div>
+<div class="orientation-option">
+<input id="landscape" name="orientation" type="radio" value="landscape"/>
+<label for="landscape">旋转 90°</label>
+</div>
+</div>
+</div>
+<details class="settings-group"><summary><small>03</small>排版与边距</summary>
+
+<div class="grid-settings">
+<div class="input-group">
+<label for="rows">每页行数</label>
+<div class="number-input-wrapper">
+<input class="number-input" id="rows" max="10" min="1" required="" type="number" value="1"/>
+<button aria-label="展开行数选项" class="number-dropdown-btn" id="rowsDropdownBtn" title="展开行数选项" type="button">
+<i class="fas fa-chevron-down"></i>
+</button>
+<div class="number-dropdown" id="rowsDropdown">
+<div class="number-dropdown-item" data-value="1">1</div>
+<div class="number-dropdown-item" data-value="2">2</div>
+<div class="number-dropdown-item" data-value="3">3</div>
+<div class="number-dropdown-item" data-value="4">4</div>
+<div class="number-dropdown-item" data-value="5">5</div>
+<div class="number-dropdown-item" data-value="6">6</div>
+<div class="number-dropdown-item" data-value="7">7</div>
+<div class="number-dropdown-item" data-value="8">8</div>
+<div class="number-dropdown-item" data-value="9">9</div>
+<div class="number-dropdown-item" data-value="10">10</div>
+</div>
+</div>
+</div>
+<div class="input-group">
+<label for="cols">每页列数</label>
+<div class="number-input-wrapper">
+<input class="number-input" id="cols" max="10" min="1" required="" type="number" value="1"/>
+<button aria-label="展开列数选项" class="number-dropdown-btn" id="colsDropdownBtn" title="展开列数选项" type="button">
+<i class="fas fa-chevron-down"></i>
+</button>
+<div class="number-dropdown" id="colsDropdown">
+<div class="number-dropdown-item" data-value="1">1</div>
+<div class="number-dropdown-item" data-value="2">2</div>
+<div class="number-dropdown-item" data-value="3">3</div>
+<div class="number-dropdown-item" data-value="4">4</div>
+<div class="number-dropdown-item" data-value="5">5</div>
+<div class="number-dropdown-item" data-value="6">6</div>
+<div class="number-dropdown-item" data-value="7">7</div>
+<div class="number-dropdown-item" data-value="8">8</div>
+<div class="number-dropdown-item" data-value="9">9</div>
+<div class="number-dropdown-item" data-value="10">10</div>
+</div>
+</div>
+</div>
+</div>
+<div class="input-group">
+<label for="spacing">行列间距</label>
+<div class="number-input-wrapper">
+<input class="number-input" id="spacing" max="20" min="0" required="" step="0.5" type="number" value="1"/>
+<span class="unit-indicator">mm</span>
+</div>
+
+</div>
+<h4 class="sub-settings-title">页边距设置</h4>
+<div class="margin-settings">
+<div class="margin-row">
+<div class="margin-input-group">
+<label for="marginTop">上边距</label>
+<div class="number-input-wrapper">
+<input class="number-input" id="marginTop" max="50" min="0" required="" step="any" type="number" value="1"/>
+<span class="unit-indicator">mm</span>
+</div>
+</div>
+<div class="margin-input-group">
+<label for="marginRight">右边距</label>
+<div class="number-input-wrapper">
+<input class="number-input" id="marginRight" max="50" min="0" required="" step="any" type="number" value="1"/>
+<span class="unit-indicator">mm</span>
+</div>
+</div>
+</div>
+<div class="margin-row">
+<div class="margin-input-group">
+<label for="marginBottom">下边距</label>
+<div class="number-input-wrapper">
+<input class="number-input" id="marginBottom" max="50" min="0" required="" step="any" type="number" value="1"/>
+<span class="unit-indicator">mm</span>
+</div>
+</div>
+<div class="margin-input-group">
+<label for="marginLeft">左边距</label>
+<div class="number-input-wrapper">
+<input class="number-input" id="marginLeft" max="50" min="0" required="" step="any" type="number" value="1"/>
+<span class="unit-indicator">mm</span>
+</div>
+</div>
+</div>
+<div class="margin-controls">
+<button class="btn btn-sm" id="resetMarginBtn" type="button">
+<i class="fas fa-undo"></i> 重置默认边距
                                         </button>
-                                        <div class="margin-note">注：标准纸张默认2cm，其他默认1cm</div>
-                                    </div>
-                                </div>
-                            </div>
 
-                            <div class="settings-group">
-                                <h3 class="settings-group-title">
-                                    <i class="fas fa-font"></i> 字体设置
-                                </h3>
-                                <div class="input-group">
-                                    <label for="fontSize">字体大小：</label>
-                                    <div class="font-size-control">
-                                        <input type="range" id="fontSize" min="12" max="300" value="20">
-                                        <span id="fontSizeValue">20px</span>
-                                    </div>
-                                </div>
-                            </div>
+</div>
+</div>
+</details>
 
-                            <div class="settings-group">
-                                <h3 class="settings-group-title">
-                                    <i class="fas fa-print"></i> 打印设置
-                                </h3>
-                                <div class="print-settings">
-                                    <div class="input-group">
-                                        <label for="copies">打印份数：</label>
-                                        <div class="number-input-wrapper">
-                                            <input type="number" id="copies" min="1" max="100" value="1" class="number-input">
-                                            <button type="button" class="number-dropdown-btn" id="copiesDropdownBtn" aria-label="展开打印份数选项" title="展开打印份数选项">
-                                                <i class="fas fa-chevron-down"></i>
-                                            </button>
-                                            <div class="number-dropdown" id="copiesDropdown">
-                                                <div class="number-dropdown-item" data-value="1">1</div>
-                                                <div class="number-dropdown-item" data-value="5">5</div>
-                                                <div class="number-dropdown-item" data-value="10">10</div>
-                                                <div class="number-dropdown-item" data-value="15">15</div>
-                                                <div class="number-dropdown-item" data-value="20">20</div>
-                                                <div class="number-dropdown-item" data-value="25">25</div>
-                                                <div class="number-dropdown-item" data-value="30">30</div>
-                                                <div class="number-dropdown-item" data-value="35">35</div>
-                                                <div class="number-dropdown-item" data-value="50">50</div>
-                                                <div class="number-dropdown-item" data-value="60">60</div>
-                                                <div class="number-dropdown-item" data-value="70">70</div>
-                                                <div class="number-dropdown-item" data-value="80">80</div>
-                                                <div class="number-dropdown-item" data-value="90">90</div>
-                                                <div class="number-dropdown-item" data-value="100">100</div>
-                                            </div>
-                                        </div>
-                                    </div>
-                                    <div class="input-group">
-                                        <button type="button" id="printBtn" class="btn btn-primary btn-lg btn-block">
-                                            <i class="fas fa-print"></i> Print | 打印
-                                        </button>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <div class="right-panel">
-                    <div class="card">
-                        <div class="card-header">
-                            <i class="fas fa-eye"></i>
-                            <div>
-                                <h2 class="card-title">预览效果</h2>
-                                <span class="section-subtitle">实时查看打印效果</span>
-                            </div>
-                        </div>
-                        <div class="preview-box">
-                            <div id="labelPaper" class="label-paper">
-                                <div class="label-cell">
-                                    <!-- 预览内容 -->
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-    <div class="tools-container">
-        <!-- 计算器工具 -->
-        <div class="calculator-container" style="display: none;">
-            <input type="text" class="calculator-display" readonly>
-            <div class="calculator-grid">
-                <button class="calc-btn" data-action="clear">C</button>
-                <button class="calc-btn" data-action="backspace">⌫</button>
-                <button class="calc-btn operator">÷</button>
-                <button class="calc-btn operator">×</button>
-                <button class="calc-btn" data-value="7">7</button>
-                <button class="calc-btn" data-value="8">8</button>
-                <button class="calc-btn" data-value="9">9</button>
-                <button class="calc-btn operator">-</button>
-                <button class="calc-btn" data-value="4">4</button>
-                <button class="calc-btn" data-value="5">5</button>
-                <button class="calc-btn" data-value="6">6</button>
-                <button class="calc-btn operator">+</button>
-                <button class="calc-btn" data-value="1">1</button>
-                <button class="calc-btn" data-value="2">2</button>
-                <button class="calc-btn" data-value="3">3</button>
-                <button class="calc-btn" data-value="0">0</button>
-                <button class="calc-btn" data-value=".">.</button>
-                <button class="calc-btn equal">=</button>
-            </div>
-            
-            <!-- 语音控制部分 -->
-            <div class="voice-control">
-                <h4><i class="fas fa-microphone"></i> 语音控制</h4>
-                <div class="control-group">
-                    <label>启用语音</label>
-                    <label class="switch">
-                        <input type="checkbox" class="speech-toggle">
-                        <span class="slider round"></span>
-                    </label>
-                </div>
-                <div class="control-group">
-                    <label>音量</label>
-                    <input type="range" min="0" max="1" step="0.1" value="1" class="volume-slider">
-                </div>
-                <div class="control-group">
-                    <label>语言</label>
-                    <select class="language-select">
-                        <option value="zh-CN">中文</option>
-                        <option value="en-US">English</option>
-                    </select>
-                </div>
-            </div>
-        </div>
-    </div>
-    <script src="script.js"></script>
-    <script src="language.js"></script>
-</body>
-</html> 
+
+</div>
+</div>
+</div>
+<div class="right-panel">
+<div class="card" id="preview"><div class="actions"><h2>实时预览</h2><output id="dimensions"></output></div>
+
+<div class="preview-box"><div id="sheet"><div class="label-paper" id="labelPaper"></div></div></div>
+<div id="status" role="status"></div><div class="print-settings">
+<div class="input-group">
+<label for="copies">打印份数</label>
+<div class="number-input-wrapper">
+<input class="number-input" id="copies" max="100" min="1" required="" type="number" value="1"/>
+<button aria-label="展开打印份数选项" class="number-dropdown-btn" id="copiesDropdownBtn" title="展开打印份数选项" type="button">
+<i class="fas fa-chevron-down"></i>
+</button>
+<div class="number-dropdown" id="copiesDropdown">
+<div class="number-dropdown-item" data-value="1">1</div>
+<div class="number-dropdown-item" data-value="5">5</div>
+<div class="number-dropdown-item" data-value="10">10</div>
+<div class="number-dropdown-item" data-value="15">15</div>
+<div class="number-dropdown-item" data-value="20">20</div>
+<div class="number-dropdown-item" data-value="25">25</div>
+<div class="number-dropdown-item" data-value="30">30</div>
+<div class="number-dropdown-item" data-value="35">35</div>
+<div class="number-dropdown-item" data-value="50">50</div>
+<div class="number-dropdown-item" data-value="60">60</div>
+<div class="number-dropdown-item" data-value="70">70</div>
+<div class="number-dropdown-item" data-value="80">80</div>
+<div class="number-dropdown-item" data-value="90">90</div>
+<div class="number-dropdown-item" data-value="100">100</div>
+</div>
+</div>
+</div>
+<div class="input-group">
+<button class="btn btn-primary btn-lg btn-block" id="printBtn" type="button">打印 / 保存 PDF</button>
+</div>
+</div><p>打印时请选择相同纸型，缩放设为 100%，关闭页眉页脚。</p></div>
+</div>
+</div>
+</div>
+</div>
+<div class="tools-container">
+<!-- 计算器工具 -->
+<div class="calculator-container" style="display: none;">
+<input class="calculator-display" readonly="" type="text"/>
+<div class="calculator-grid">
+<button class="calc-btn" data-action="clear">C</button>
+<button class="calc-btn" data-action="backspace">⌫</button>
+<button class="calc-btn operator">÷</button>
+<button class="calc-btn operator">×</button>
+<button class="calc-btn" data-value="7">7</button>
+<button class="calc-btn" data-value="8">8</button>
+<button class="calc-btn" data-value="9">9</button>
+<button class="calc-btn operator">-</button>
+<button class="calc-btn" data-value="4">4</button>
+<button class="calc-btn" data-value="5">5</button>
+<button class="calc-btn" data-value="6">6</button>
+<button class="calc-btn operator">+</button>
+<button class="calc-btn" data-value="1">1</button>
+<button class="calc-btn" data-value="2">2</button>
+<button class="calc-btn" data-value="3">3</button>
+<button class="calc-btn" data-value="0">0</button>
+<button class="calc-btn" data-value=".">.</button>
+<button class="calc-btn equal">=</button>
+</div>
+<!-- 语音控制部分 -->
+<div class="voice-control">
+<h4><i class="fas fa-microphone"></i> 语音控制</h4>
+<div class="control-group">
+<label>启用语音</label>
+<label class="switch">
+<input class="speech-toggle" type="checkbox"/>
+<span class="slider round"></span>
+</label>
+</div>
+<div class="control-group">
+<label>音量</label>
+<input class="volume-slider" max="1" min="0" step="0.1" type="range" value="1"/>
+</div>
+<div class="control-group">
+<label>语言</label>
+<select class="language-select">
+<option value="zh-CN">中文</option>
+<option value="en-US">English</option>
+</select>
+</div>
+</div>
+</div>
+</div>
+<script src="script.js"></script>
+
+<div id="printPages"></div></body>
+</html>

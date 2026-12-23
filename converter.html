@@ -12,8 +12,8 @@
         </script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>度量衡转换 | Mark Print Tool</title>
-    <meta name="description" content="度量衡转换工具，支持数字大小写、长度、重量、体积等单位转换和计算。">
+    <title>单位换算 | PrintMark</title>
+    <meta name="description" content="单位换算工具，支持数字大小写、长度、重量、体积等单位转换和计算。">
     <meta name="keywords" content="度量衡转换, 单位换算, 数字大小写, 长度换算, 重量换算, 面积换算, 体积换算">
     <meta name="robots" content="index, follow">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
@@ -22,40 +22,30 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="styles.css">
     <link rel="stylesheet" href="converter.css">
+    <link href="navigation.css" rel="stylesheet">
 </head>
 <body>
     <!-- 导航栏 -->
-    <nav class="navbar">
-        <a href="index.html" class="navbar-logo">
-            <img src="logo.png" alt="Mark Print Logo">
-            <span>Mark Print 唛头侠</span>
-        </a>
-        <div class="navbar-links">
-            <a href="index.html" class="navbar-link home-btn">
-                <i class="fas fa-home"></i> 首页
-            </a>
-            <a href="converter.html" class="converter-btn active">
-                <i class="fas fa-exchange-alt"></i> 度量衡转换
-            </a>
-            <a href="https://www.aitool365.com" class="ai365-link" target="_blank" rel="noopener">
-                <i class="fas fa-robot"></i> AI365 导航
-            </a>
-            <!-- 语言切换器 -->
-            <div class="lang-switcher" id="langSwitcher">
-                <div class="lang-option active" data-lang="zh-CN">
-                    <span>中文</span>
-                </div>
-                <div class="lang-option" data-lang="en">
-                    <span>EN</span>
-                </div>
-            </div>
-        </div>
-    </nav>
+    <nav class="pm-nav" aria-label="主导航">
+    <a class="pm-brand" href="index.html"><b aria-hidden="true"></b>PrintMark</a>
+    <div class="pm-tools">
+        <a href="index.html">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8V3h12v5M6 17H3V8h18v9h-3M6 14h12v7H6z M17 11h1"/></svg>唛头打印</a>
+        <a href="https://www.easypaper.me/" target="_blank" rel="noopener noreferrer" title="EasyPaper · 纸张模板（新窗口打开）" aria-label="纸张模板 · EasyPaper，新窗口打开">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H5v18h14V8z M14 3v6h5M9 13h6M9 17h6"/></svg>纸张模板</a>
+        <a href="https://www.aitool365.com" target="_blank" rel="noopener noreferrer" title="AI365 · 电商导航（新窗口打开）" aria-label="电商导航 · AI365，新窗口打开">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h2l3 11h10l3-8H6 M10 20h.1M17 20h.1"/></svg>电商导航</a>
+    </div>
+    <div class="pm-languages">
+        <a href="converter.html" hreflang="zh-CN" lang="zh-CN" aria-current="page">中文</a>
+        <a href="converter-en.html" hreflang="en" lang="en">EN</a>
+    </div>
+</nav>
 
     <div class="container">
         <div class="app-wrapper">
             <div class="app-header">
-                <h1>度量衡转换工具</h1>
+                <h1>单位换算工具</h1>
                 <p class="app-subtitle">数字大小写、长度、重量、面积和体积单位换算</p>
             </div>
 
@@ -376,22 +366,22 @@
                                     <button class="calc-btn" data-type="backspace"><span>⌫</span></button>
                                     <button class="calc-btn" data-type="percent"><span>%</span></button>
                                     <button class="calc-btn operator" data-type="operator" data-value="/"><span>/</span></button>
-                                    
+
                                     <button class="calc-btn number" data-type="number" data-value="7"><span>7</span></button>
                                     <button class="calc-btn number" data-type="number" data-value="8"><span>8</span></button>
                                     <button class="calc-btn number" data-type="number" data-value="9"><span>9</span></button>
                                     <button class="calc-btn operator" data-type="operator" data-value="*"><span>*</span></button>
-                                    
+
                                     <button class="calc-btn number" data-type="number" data-value="4"><span>4</span></button>
                                     <button class="calc-btn number" data-type="number" data-value="5"><span>5</span></button>
                                     <button class="calc-btn number" data-type="number" data-value="6"><span>6</span></button>
                                     <button class="calc-btn operator" data-type="operator" data-value="-"><span>-</span></button>
-                                    
+
                                     <button class="calc-btn number" data-type="number" data-value="1"><span>1</span></button>
                                     <button class="calc-btn number" data-type="number" data-value="2"><span>2</span></button>
                                     <button class="calc-btn number" data-type="number" data-value="3"><span>3</span></button>
                                     <button class="calc-btn operator" data-type="operator" data-value="+"><span>+</span></button>
-                                    
+
                                     <button class="calc-btn number" data-type="number" data-value="0"><span>0</span></button>
                                     <button class="calc-btn" data-type="decimal" data-value="."><span>.</span></button>
                                     <button class="calc-btn equal" data-type="equal"><span>=</span></button>
@@ -403,9 +393,9 @@
             </div>
         </div>
     </div>
-    
+
     <script src="script.js"></script>
     <script src="converter.js"></script>
-    <script src="language.js"></script>
+
 </body>
-</html> 
+</html>
