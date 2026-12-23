@@ -27,29 +27,24 @@
 <link href="editor.css" rel="stylesheet"/>
 <script src="https://www.paypal.com/sdk/js?client-id=BAAsMpPRBD2_mhqyuNLa_urjcCkvalmWyKF_pTie8fqh8pel4wqkcRryR4U7BdmQfiJHKTScoVjYYQrM94&amp;components=hosted-buttons&amp;disable-funding=venmo¤cy=USD">
 </script>
+    <link href="navigation.css" rel="stylesheet">
 </head>
 <body>
 <!-- Navigation Bar -->
-<nav class="navbar">
-<a class="navbar-logo" href="index-en.html"><strong><b></b>PrintMark</strong></a>
-<div class="navbar-links">
-
-<a class="converter-btn" href="converter-en.html">
-<i class="fas fa-exchange-alt"></i> Unit Converter
-            </a>
-<a class="ai365-link" href="https://www.aitool365.com" rel="noopener" target="_blank">
-<i class="fas fa-robot"></i> Biz AI Tools
-            </a>
-<!-- Language Switcher -->
-<div class="lang-switcher" id="langSwitcher">
-<a class="lang-option" data-lang="zh-CN" href="index.html">
-<span>中文</span>
-</a>
-<a class="lang-option active" data-lang="en" href="index-en.html">
-<span>EN</span>
-</a>
-</div>
-</div>
+<nav class="pm-nav" aria-label="Main navigation">
+    <a class="pm-brand" href="index-en.html"><b aria-hidden="true"></b>PrintMark</a>
+    <div class="pm-tools">
+        <a href="converter-en.html">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16l-4-4M20 17H4l4 4"/></svg>Unit Converter</a>
+        <a href="https://www.easypaper.me/" target="_blank" rel="noopener noreferrer" title="EasyPaper · Paper Templates (opens in new tab)" aria-label="Paper Templates · EasyPaper, opens in new tab">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H5v18h14V8z M14 3v6h5M9 13h6M9 17h6"/></svg>Paper Templates</a>
+        <a href="https://www.aitool365.com" target="_blank" rel="noopener noreferrer" title="AI365 · Seller Tools (opens in new tab)" aria-label="Seller Tools · AI365, opens in new tab">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h2l3 11h10l3-8H6 M10 20h.1M17 20h.1"/></svg>Seller Tools</a>
+    </div>
+    <div class="pm-languages">
+        <a href="index.html" hreflang="zh-CN" lang="zh-CN">中文</a>
+        <a href="index-en.html" hreflang="en" lang="en" aria-current="page">EN</a>
+    </div>
 </nav>
 <div class="container">
 <div class="app-wrapper">
@@ -388,4 +383,4 @@
 <script src="script.js"></script>
 
 <div id="printPages"></div></body>
-</html> 
+</html>

@@ -22,35 +22,25 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="styles.css">
     <link rel="stylesheet" href="converter.css">
+    <link href="navigation.css" rel="stylesheet">
 </head>
 <body>
     <!-- Navigation Bar -->
-    <nav class="navbar">
-        <a href="index-en.html" class="navbar-logo">
-            <img src="logo.png" alt="Mark Print Logo">
-            <span>Mark Print</span>
-        </a>
-        <div class="navbar-links">
-            <a href="index-en.html" class="navbar-link home-btn">
-                <i class="fas fa-home"></i> Home
-            </a>
-            <a href="converter-en.html" class="converter-btn active">
-                <i class="fas fa-exchange-alt"></i> Unit Converter
-            </a>
-            <a href="https://www.aitool365.com" class="ai365-link" target="_blank" rel="noopener">
-                <i class="fas fa-robot"></i> Biz AI Tools
-            </a>
-            <!-- Language Switcher -->
-            <div class="lang-switcher" id="langSwitcher">
-                <div class="lang-option" data-lang="zh-CN">
-                    <span>中文</span>
-                </div>
-                <div class="lang-option active" data-lang="en">
-                    <span>EN</span>
-                </div>
-            </div>
-        </div>
-    </nav>
+    <nav class="pm-nav" aria-label="Main navigation">
+    <a class="pm-brand" href="index-en.html"><b aria-hidden="true"></b>PrintMark</a>
+    <div class="pm-tools">
+        <a href="index-en.html">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8V3h12v5M6 17H3V8h18v9h-3M6 14h12v7H6z M17 11h1"/></svg>Label Maker</a>
+        <a href="https://www.easypaper.me/" target="_blank" rel="noopener noreferrer" title="EasyPaper · Paper Templates (opens in new tab)" aria-label="Paper Templates · EasyPaper, opens in new tab">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H5v18h14V8z M14 3v6h5M9 13h6M9 17h6"/></svg>Paper Templates</a>
+        <a href="https://www.aitool365.com" target="_blank" rel="noopener noreferrer" title="AI365 · Seller Tools (opens in new tab)" aria-label="Seller Tools · AI365, opens in new tab">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h2l3 11h10l3-8H6 M10 20h.1M17 20h.1"/></svg>Seller Tools</a>
+    </div>
+    <div class="pm-languages">
+        <a href="converter.html" hreflang="zh-CN" lang="zh-CN">中文</a>
+        <a href="converter-en.html" hreflang="en" lang="en" aria-current="page">EN</a>
+    </div>
+</nav>
 
     <div class="container">
         <div class="app-wrapper">
@@ -274,6 +264,6 @@
 
     <script src="script.js"></script>
     <script src="converter.js"></script>
-    <script src="language.js"></script>
+
 </body>
-</html> 
+</html>
